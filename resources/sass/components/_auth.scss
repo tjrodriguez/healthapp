@@ -1,0 +1,89 @@
+.login-page {
+    @include flex-center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, $primary-color 0%, #0056b3 100%);
+
+    &__container {
+        background-color: $white;
+        padding: $spacing-2xl;
+        border-radius: $border-radius-md;
+        box-shadow: $shadow-lg;
+        width: 100%;
+        max-width: 400px;
+        margin: $spacing-lg;
+    }
+
+    &__header {
+        text-align: center;
+        margin-bottom: $spacing-xl;
+
+        h1 {
+            margin: 0 0 $spacing-sm 0;
+            color: $gray-600;
+            font-size: $font-size-3xl;
+        }
+
+        p {
+            margin: 0;
+            color: $gray-500;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-lg;
+    }
+
+    &__form-group {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-xs;
+
+        label {
+            font-weight: $font-weight-medium;
+            color: $gray-600;
+            font-size: $font-size-sm;
+        }
+
+        input {
+            @include input-field;
+            padding: 12px;
+        }
+    }
+
+    &__error {
+        color: $danger-color;
+        font-size: $font-size-sm;
+        margin-top: $spacing-xs;
+    }
+
+    &__submit {
+        @include button($primary-color);
+        padding: 12px;
+        font-size: $font-size-base;
+        width: 100%;
+        margin-top: $spacing-sm;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: $spacing-lg;
+        color: $gray-500;
+        font-size: $font-size-sm;
+
+        a {
+            color: $primary-color;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

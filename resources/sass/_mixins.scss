@@ -1,0 +1,131 @@
+// Card Mixin
+@mixin card {
+    background-color: $white;
+    padding: $spacing-lg;
+    border-radius: $border-radius-md;
+    box-shadow: $shadow;
+}
+
+// Button Mixin
+@mixin button($bg-color: $primary-color, $text-color: $white) {
+    padding: $spacing-sm $spacing-lg;
+    background-color: $bg-color;
+    color: $text-color;
+    border: none;
+    border-radius: $border-radius;
+    cursor: pointer;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    transition: opacity $transition;
+
+    &:hover {
+        opacity: 0.9;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+// Status Badge Mixin
+@mixin status-badge($bg-color, $text-color) {
+    padding: 4px 8px;
+    border-radius: $border-radius-pill;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    background-color: $bg-color;
+    color: $text-color;
+    text-transform: capitalize;
+    display: inline-block;
+}
+
+// Flex Center Mixin
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Flex Between Mixin
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Grid Auto Fit Mixin
+@mixin grid-auto-fit($min-width: 200px) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+    gap: $spacing-lg;
+}
+
+// Input Field Mixin
+@mixin input-field {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid $gray-400;
+    border-radius: $border-radius;
+    font-size: $font-size-sm;
+    font-family: $font-family;
+
+    &:focus {
+        outline: none;
+        border-color: $primary-color;
+    }
+}
+
+// Modal Overlay Mixin
+@mixin modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+// Table Styles Mixin
+@mixin table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+        background-color: $light-color;
+        border-bottom: 2px solid $gray-300;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid $gray-300;
+        
+        &:hover {
+            background-color: $gray-100;
+        }
+    }
+}
+
+// Responsive Breakpoint Mixins
+@mixin respond-to($breakpoint) {
+    @if $breakpoint == 'sm' {
+        @media (min-width: $breakpoint-sm) { @content; }
+    }
+    @else if $breakpoint == 'md' {
+        @media (min-width: $breakpoint-md) { @content; }
+    }
+    @else if $breakpoint == 'lg' {
+        @media (min-width: $breakpoint-lg) { @content; }
+    }
+    @else if $breakpoint == 'xl' {
+        @media (min-width: $breakpoint-xl) { @content; }
+    }
+}

@@ -1,0 +1,141 @@
+.doctor-schedule {
+    padding: $spacing-lg;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: $gray-100;
+    min-height: 100vh;
+
+    &__header {
+        @include card;
+        @include flex-between;
+        margin-bottom: $spacing-xl;
+
+        &-content {
+            h1 {
+                margin: 0 0 $spacing-sm 0;
+                color: $gray-600;
+            }
+
+            p {
+                margin: 0;
+                color: $gray-500;
+            }
+        }
+
+        &-back {
+            @include button($secondary-color);
+        }
+    }
+
+    &__content {
+        @include card;
+    }
+
+    &__content-header {
+        @include flex-between;
+        margin-bottom: $spacing-lg;
+
+        h3 {
+            margin: 0;
+        }
+    }
+
+    &__btn-add {
+        @include button($success-color);
+    }
+
+    &__schedule-list {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+
+    &__schedule-card {
+        padding: $spacing-md;
+        border: 1px solid $gray-300;
+        border-radius: $border-radius-md;
+        background-color: $white;
+
+        &--unavailable {
+            opacity: 0.6;
+            background-color: $gray-100;
+        }
+    }
+
+    &__schedule-row {
+        @include flex-between;
+        margin-bottom: $spacing-sm;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__schedule-info {
+        flex: 1;
+
+        h4 {
+            margin: 0 0 $spacing-xs 0;
+            color: $gray-600;
+        }
+
+        p {
+            margin: 0;
+            color: $gray-500;
+            font-size: $font-size-sm;
+        }
+    }
+
+    &__schedule-actions {
+        display: flex;
+        gap: $spacing-sm;
+    }
+
+    &__btn-edit {
+        @include button($primary-color);
+        padding: 6px 12px;
+        font-size: $font-size-xs;
+    }
+
+    &__btn-delete {
+        @include button($danger-color);
+        padding: 6px 12px;
+        font-size: $font-size-xs;
+    }
+
+    &__loading {
+        text-align: center;
+        padding: $spacing-2xl;
+    }
+
+    &__empty {
+        text-align: center;
+        padding: $spacing-2xl;
+        color: $gray-500;
+    }
+
+    // Form Modal
+    &__form {
+        .modal__form-group {
+            margin-bottom: $spacing-md;
+
+            label {
+                display: block;
+                margin-bottom: $spacing-xs;
+                font-weight: $font-weight-medium;
+                color: $gray-600;
+            }
+
+            input,
+            select {
+                @include input-field;
+            }
+        }
+
+        &-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: $spacing-md;
+        }
+    }
+}

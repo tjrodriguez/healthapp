@@ -1,0 +1,28 @@
+// Import Variables and Mixins
+@import 'variables';
+@import 'mixins';
+
+// Base styles
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-family;
+    margin: 0;
+    padding: 0;
+    color: $gray-600;
+    background-color: $gray-100;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+// Import Component Styles
+@import 'components/admin-dashboard';
+@import 'components/patient-dashboard';
+@import 'components/doctor-dashboard';
+@import 'components/auth';
+@import 'components/book-appointment';
+@import 'components/doctor-schedule';

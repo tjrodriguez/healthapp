@@ -1,0 +1,205 @@
+.patient-dashboard {
+    padding: $spacing-lg;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: $gray-100;
+    min-height: 100vh;
+
+    &__header {
+        @include card;
+        @include flex-between;
+        margin-bottom: $spacing-xl;
+
+        &-content {
+            h1 {
+                margin: 0 0 $spacing-sm 0;
+                color: $gray-600;
+                font-size: $font-size-2xl;
+            }
+
+            p {
+                margin: 0;
+                color: $gray-500;
+            }
+        }
+
+        &-logout {
+            @include button($danger-color);
+        }
+    }
+
+    &__stats-grid {
+        @include grid-auto-fit(200px);
+        margin-bottom: $spacing-xl;
+    }
+
+    &__stat-card {
+        @include card;
+        border-left: 4px solid;
+
+        &--primary {
+            border-left-color: $primary-color;
+        }
+
+        &--warning {
+            border-left-color: $warning-color;
+        }
+
+        &--success {
+            border-left-color: $success-color;
+        }
+
+        &--info {
+            border-left-color: $info-color;
+        }
+
+        h4 {
+            margin: 0 0 $spacing-sm 0;
+            color: $gray-500;
+            font-size: $font-size-sm;
+        }
+
+        p {
+            margin: 0;
+            font-size: $font-size-2xl;
+            font-weight: $font-weight-bold;
+            color: $gray-600;
+        }
+    }
+
+    &__actions {
+        margin-bottom: $spacing-lg;
+    }
+
+    &__btn-book {
+        @include button($success-color);
+        padding: 12px 24px;
+        font-size: $font-size-base;
+        box-shadow: $shadow;
+    }
+
+    &__filters {
+        margin-bottom: $spacing-lg;
+        display: flex;
+        gap: $spacing-sm;
+        flex-wrap: wrap;
+    }
+
+    &__filter-btn {
+        @include button($white, $gray-600);
+        padding: 8px 16px;
+        border: 1px solid $gray-400;
+        text-transform: capitalize;
+
+        &--active {
+            background-color: $primary-color;
+            color: $white;
+            border-color: $primary-color;
+        }
+    }
+
+    &__appointments {
+        @include card;
+
+        h3 {
+            margin: 0 0 $spacing-lg 0;
+        }
+    }
+
+    &__loading,
+    &__empty {
+        text-align: center;
+        padding: $spacing-2xl;
+        color: $gray-500;
+    }
+
+    &__appointment-list {
+        display: grid;
+        gap: $spacing-md;
+    }
+
+    &__appointment-card {
+        padding: $spacing-lg;
+        border: 1px solid $gray-200;
+        border-radius: $border-radius-md;
+        background-color: #fafafa;
+        transition: box-shadow $transition;
+        cursor: pointer;
+
+        &:hover {
+            box-shadow: $shadow-md;
+        }
+    }
+
+    &__appointment-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__appointment-details {
+        flex: 1;
+
+        h4 {
+            margin: 0 0 $spacing-sm 0;
+            color: $gray-600;
+            font-size: $font-size-lg;
+        }
+
+        p {
+            margin: $spacing-xs 0;
+            color: $gray-500;
+            font-size: $font-size-sm;
+
+            strong {
+                color: $gray-600;
+            }
+        }
+    }
+
+    &__appointment-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: $spacing-sm;
+    }
+
+    &__status-badge {
+        &--confirmed {
+            @include status-badge($status-confirmed, $status-confirmed-text);
+        }
+
+        &--pending {
+            @include status-badge($status-pending, $status-pending-text);
+        }
+
+        &--completed {
+            @include status-badge($status-completed, $status-completed-text);
+        }
+
+        &--cancelled {
+            @include status-badge($status-cancelled, $status-cancelled-text);
+        }
+    }
+
+    &__btn-cancel {
+        @include button($danger-color);
+        padding: 6px 12px;
+        font-size: $font-size-xs;
+    }
+
+    // Details Modal
+    &__modal-details {
+        .modal__content {
+            p {
+                margin: $spacing-sm 0;
+                line-height: 1.6;
+
+                strong {
+                    color: $gray-600;
+                }
+            }
+        }
+    }
+}

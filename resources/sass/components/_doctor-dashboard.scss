@@ -1,0 +1,136 @@
+.doctor-dashboard {
+    padding: $spacing-lg;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: $gray-100;
+    min-height: 100vh;
+
+    &__header {
+        @include card;
+        @include flex-between;
+        margin-bottom: $spacing-xl;
+
+        &-content {
+            h1 {
+                margin: 0 0 $spacing-sm 0;
+                color: $gray-600;
+            }
+
+            p {
+                margin: 0;
+                color: $gray-500;
+            }
+        }
+
+        &-logout {
+            @include button($danger-color);
+        }
+    }
+
+    &__profile {
+        @include card;
+        margin-bottom: $spacing-lg;
+
+        h3 {
+            margin: 0 0 $spacing-md 0;
+            color: $gray-600;
+        }
+
+        p {
+            margin: 0;
+            color: $gray-500;
+        }
+    }
+
+    &__schedule-section {
+        @include card;
+        margin-bottom: $spacing-lg;
+
+        h3 {
+            margin: 0 0 $spacing-sm 0;
+        }
+
+        p {
+            color: $gray-500;
+            margin: 0 0 $spacing-md 0;
+        }
+    }
+
+    &__btn-schedule {
+        @include button($primary-color);
+        margin-top: $spacing-sm;
+    }
+
+    &__appointments {
+        @include card;
+
+        h3 {
+            margin: 0 0 $spacing-lg 0;
+        }
+    }
+
+    &__loading {
+        padding: $spacing-lg;
+        text-align: center;
+    }
+
+    &__empty {
+        color: $gray-500;
+    }
+
+    &__appointment-list {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+
+    &__appointment-card {
+        padding: $spacing-md;
+        border: 1px solid $gray-400;
+        border-radius: $border-radius;
+
+        p {
+            margin: $spacing-xs 0;
+
+            strong {
+                color: $gray-600;
+            }
+        }
+    }
+
+    &__status-badge {
+        &--confirmed {
+            @include status-badge($status-confirmed, $status-confirmed-text);
+        }
+
+        &--pending {
+            @include status-badge($status-pending, $status-pending-text);
+        }
+
+        &--completed {
+            @include status-badge($status-completed, $status-completed-text);
+        }
+
+        &--cancelled {
+            @include status-badge($status-cancelled, $status-cancelled-text);
+        }
+    }
+
+    &__appointment-actions {
+        margin-top: $spacing-sm;
+        display: flex;
+        gap: $spacing-sm;
+    }
+
+    &__btn-confirm {
+        @include button($success-color);
+        padding: 6px 12px;
+        font-size: $font-size-sm;
+    }
+
+    &__btn-cancel {
+        @include button($danger-color);
+        padding: 6px 12px;
+        font-size: $font-size-sm;
+    }
+}
