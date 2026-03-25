@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import Breadcrumbs from '../Common/Breadcrumbs';
+import { Card, Badge, LoadingSpinner, Button } from '../Common';
 
 function DoctorArchive() {
     const navigate = useNavigate();
@@ -120,17 +122,24 @@ function DoctorArchive() {
             <main className="doctor-dashboard__main">
                 <header className="doctor-dashboard__topbar">
                     <div>
+                        <Breadcrumbs
+                            items={[
+                                { label: 'Home', to: '/doctor/dashboard' },
+                                { label: 'Archive' },
+                            ]}
+                        />
                         <h1>Archived Appointments</h1>
                         <p>View archived appointments from doctor and admin actions.</p>
                     </div>
+                    <span className="care-theme-tag">Records Management</span>
                 </header>
 
                 <section className="doctor-dashboard__content-card">
                     <div className="doctor-dashboard__content-header">
                         <h3>Archive List</h3>
-                        <button type="button" className="doctor-dashboard__btn-schedule" onClick={loadArchivedAppointments}>
-                            Refresh
-                        </button>
+                        <Button type="button" variant="primary" onClick={loadArchivedAppointments} disabled={loading}>
+                            {loading ? 'Loading...' : 'Refresh'}
+                        </Button>
                     </div>
 
                     <div className="doctor-dashboard__filters-row">
@@ -170,42 +179,42 @@ function DoctorArchive() {
                     </div>
 
                     <div className="doctor-dashboard__table-container">
-                        <table className="doctor-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Patient</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Reason</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {loading ? (
+                        {loading ? (
+                            <div style={{ padding: '40px', textAlign: 'center' }}>
+                                <LoadingSpinner size="lg" message="Loading archived appointments..." />
+                            </div>
+                        ) : visibleAppointments.length === 0 ? (
+                            <div style={{ padding: '40px', textAlign: 'center', color: '#666' }}>
+                                No archived appointments match your filters.
+                            </div>
+                        ) : (
+                            <table className="doctor-dashboard__table">
+                                <thead>
                                     <tr>
-                                        <td colSpan="5" className="doctor-dashboard__empty-row">Loading archived appointments...</td>
+                                        <th>Patient</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Reason</th>
                                     </tr>
-                                ) : visibleAppointments.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="5" className="doctor-dashboard__empty-row">No archived appointments match your filters.</td>
-                                    </tr>
-                                ) : (
-                                    visibleAppointments.map((appointment) => (
+                                </thead>
+                                <tbody>
+                                    {visibleAppointments.map((appointment) => (
                                         <tr key={appointment.id}>
                                             <td>{appointment.patient?.user?.name || '-'}</td>
                                             <td>{formatDate(appointment.appointment_date)}</td>
                                             <td>{formatTime12Hour(appointment.appointment_time)}</td>
                                             <td>
-                                                <span className={`doctor-dashboard__status-badge--${appointment.status}`}>
+                                                <Badge variant={appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning'}>
                                                     {appointment.status}
-                                                </span>
+                                                </Badge>
                                             </td>
                                             <td>{appointment.reason || '-'}</td>
                                         </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
                     </div>
                 </section>
             </main>

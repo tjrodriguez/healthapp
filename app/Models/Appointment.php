@@ -17,12 +17,15 @@ class Appointment extends Model
         'notes',
         'prescription',
         'diagnosis',
+        'archived_at',
+        'archived_by',
         'archived_by_admin_at',
         'archived_by_doctor_at',
     ];
 
     protected $casts = [
         'appointment_date' => 'datetime',
+        'archived_at' => 'datetime',
         'archived_by_admin_at' => 'datetime',
         'archived_by_doctor_at' => 'datetime',
     ];
@@ -68,10 +71,25 @@ class Appointment extends Model
             && Schema::hasColumn('appointments', 'archived_by_doctor_at');
     }
 
+    public static function hasArchiveAuditColumns(): bool
+    {
+        return Schema::hasColumn('appointments', 'archived_at')
+            && Schema::hasColumn('appointments', 'archived_by');
+    }
+
     public static function autoArchiveInactiveRecords(): int
     {
         if (!self::hasArchiveColumns()) {
             return 0;
+        }
+
+        $updates = [
+            'archived_by_admin_at' => now(),
+        ];
+
+        if (self::hasArchiveAuditColumns()) {
+            $updates['archived_at'] = now();
+            $updates['archived_by'] = 'system:auto-archive';
         }
 
         return static::query()
@@ -83,8 +101,6 @@ class Appointment extends Model
                             ->whereNotIn('status', ['pending', 'confirmed', 'rescheduled']);
                     });
             })
-            ->update([
-                'archived_by_admin_at' => now(),
-            ]);
+            ->update($updates);
     }
 }

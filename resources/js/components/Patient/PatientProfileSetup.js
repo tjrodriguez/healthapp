@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import { Card, Button, Alert, FormField } from '../Common';
 
 function PatientProfileSetup() {
     const navigate = useNavigate();
@@ -48,54 +49,48 @@ function PatientProfileSetup() {
     };
 
     return (
-        <div className="login-page">
-            <div className="login-page__container" style={{ maxWidth: '560px' }}>
-                <div className="login-page__header">
+        <div className="auth-screen">
+            <Card variant="elevated" className="auth-screen__card auth-screen__card--lg">
+                <div className="auth-screen__header auth-screen__header--left">
                     <h1>Complete Your Profile</h1>
                     <p>Help your doctor provide better care by filling in your medical details</p>
                 </div>
 
-                {error && <div className="login-page__error">{error}</div>}
+                {error && <Alert variant="danger" closeable onClose={() => setError('')}>{error}</Alert>}
 
-                <form onSubmit={handleSubmit} className="login-page__form">
+                <form onSubmit={handleSubmit} className="auth-screen__form" aria-label="Patient profile setup form">
 
-                    <p style={{ fontWeight: 'bold', marginBottom: '8px', color: '#555' }}>Personal Information</p>
+                    <h3 className="auth-screen__section-title">Personal Information</h3>
 
-                    <div className="login-page__form-group">
-                        <label>Full Name</label>
-                        <input
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="Your full name"
-                        />
-                    </div>
+                    <FormField
+                        label="Full Name"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your full name"
+                    />
 
-                    <div className="login-page__form-group">
-                        <label>Phone Number</label>
-                        <input
-                            type="tel"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            placeholder="e.g. 09xxxxxxxxx"
-                        />
-                    </div>
+                    <FormField
+                        label="Phone Number"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="e.g. 09xxxxxxxxx"
+                    />
 
-                    <div className="login-page__form-group">
-                        <label>Date of Birth</label>
-                        <input
-                            type="date"
-                            name="date_of_birth"
-                            value={formData.date_of_birth}
-                            onChange={handleChange}
-                        />
-                    </div>
+                    <FormField
+                        label="Date of Birth"
+                        type="date"
+                        name="date_of_birth"
+                        value={formData.date_of_birth}
+                        onChange={handleChange}
+                    />
 
-                    <div className="login-page__form-group">
-                        <label>Gender</label>
-                        <select name="gender" value={formData.gender} onChange={handleChange}>
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Gender</label>
+                        <select name="gender" value={formData.gender} onChange={handleChange} className="auth-screen__select">
                             <option value="">Select Gender</option>
                             <option value="male">Male</option>
                             <option value="female">Female</option>
@@ -103,23 +98,23 @@ function PatientProfileSetup() {
                         </select>
                     </div>
 
-                    <div className="login-page__form-group">
-                        <label>Address</label>
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Address</label>
                         <textarea
                             name="address"
                             value={formData.address}
                             onChange={handleChange}
                             placeholder="Your home address"
                             rows={2}
-                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #ddd', resize: 'vertical' }}
+                            className="auth-screen__textarea"
                         />
                     </div>
 
-                    <p style={{ fontWeight: 'bold', margin: '16px 0 8px', color: '#555' }}>Medical Information</p>
+                    <h3 className="auth-screen__section-title">Medical Information</h3>
 
-                    <div className="login-page__form-group">
-                        <label>Blood Group</label>
-                        <select name="blood_group" value={formData.blood_group} onChange={handleChange}>
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Blood Group</label>
+                        <select name="blood_group" value={formData.blood_group} onChange={handleChange} className="auth-screen__select">
                             <option value="">Select Blood Group</option>
                             {['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(bg => (
                                 <option key={bg} value={bg}>{bg}</option>
@@ -127,74 +122,73 @@ function PatientProfileSetup() {
                         </select>
                     </div>
 
-                    <div className="login-page__form-group">
-                        <label>Medical History</label>
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Medical History</label>
                         <textarea
                             name="medical_history"
                             value={formData.medical_history}
                             onChange={handleChange}
                             placeholder="List any past illnesses, surgeries, or chronic conditions"
                             rows={3}
-                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #ddd', resize: 'vertical' }}
+                            className="auth-screen__textarea"
                         />
                     </div>
 
-                    <div className="login-page__form-group">
-                        <label>Allergies</label>
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Allergies</label>
                         <textarea
                             name="allergies"
                             value={formData.allergies}
                             onChange={handleChange}
                             placeholder="List any known allergies (medications, food, etc.)"
                             rows={2}
-                            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #ddd', resize: 'vertical' }}
+                            className="auth-screen__textarea"
                         />
                     </div>
 
-                    <p style={{ fontWeight: 'bold', margin: '16px 0 8px', color: '#555' }}>Emergency Contact</p>
+                    <h3 className="auth-screen__section-title">Emergency Contact</h3>
 
-                    <div className="login-page__form-group">
-                        <label>Emergency Contact Name</label>
-                        <input
-                            type="text"
-                            name="emergency_contact_name"
-                            value={formData.emergency_contact_name}
-                            onChange={handleChange}
-                            placeholder="Full name of emergency contact"
-                        />
-                    </div>
+                    <FormField
+                        label="Emergency Contact Name"
+                        type="text"
+                        name="emergency_contact_name"
+                        value={formData.emergency_contact_name}
+                        onChange={handleChange}
+                        placeholder="Full name of emergency contact"
+                    />
 
-                    <div className="login-page__form-group">
-                        <label>Emergency Contact Phone</label>
-                        <input
-                            type="tel"
-                            name="emergency_contact_phone"
-                            value={formData.emergency_contact_phone}
-                            onChange={handleChange}
-                            placeholder="Emergency contact phone number"
-                        />
-                    </div>
+                    <FormField
+                        label="Emergency Contact Phone"
+                        type="tel"
+                        name="emergency_contact_phone"
+                        value={formData.emergency_contact_phone}
+                        onChange={handleChange}
+                        placeholder="Emergency contact phone number"
+                    />
 
-                    <div style={{ display: 'flex', gap: '12px', marginTop: '8px' }}>
-                        <button
+                    <div className="auth-screen__actions auth-screen__actions--split">
+                        <Button
                             type="button"
+                            variant="secondary"
                             onClick={handleSkip}
                             disabled={loading}
-                            style={{ flex: 1, padding: '12px', background: '#e0e0e0', color: '#333', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: '500' }}
+                            className="auth-screen__action-btn"
                         >
                             Skip for Now
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                             type="submit"
+                            variant="primary"
+                            loading={loading}
                             disabled={loading}
-                            className="login-page__submit"
-                            style={{ flex: 2 }}
+                            fullWidth
+                            className="auth-screen__action-btn auth-screen__action-btn--primary"
                         >
                             {loading ? 'Saving...' : 'Save & Continue'}
-                        </button>
+                        </Button>
                     </div>
                 </form>
-            </div>
+            </Card>
         </div>
     );
 }

@@ -2,6 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
+import Breadcrumbs from '../Common/Breadcrumbs';
+import PatientOverviewTab from './tabs/PatientOverviewTab';
+import PatientBookingTab from './tabs/PatientBookingTab';
+import PatientProfileTab from './tabs/PatientProfileTab';
+import PatientSettingsTab from './tabs/PatientSettingsTab';
 
 function PatientDashboard() {
     const { user, logout } = useAuth();
@@ -12,6 +17,7 @@ function PatientDashboard() {
     const [stats, setStats] = useState({});
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState('dashboard');
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [filter, setFilter] = useState('all');
     const [selectedAppointment, setSelectedAppointment] = useState(null);
     const [showDetails, setShowDetails] = useState(false);
@@ -35,11 +41,35 @@ function PatientDashboard() {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), 1);
     });
+    const [profileLoading, setProfileLoading] = useState(false);
+    const [profileError, setProfileError] = useState('');
+    const [profileSuccess, setProfileSuccess] = useState('');
+    const [profileData, setProfileData] = useState({
+        phone: user?.phone || '',
+        blood_group: user?.patient?.blood_group || '',
+        medical_history: user?.patient?.medical_history || '',
+        allergies: user?.patient?.allergies || '',
+        emergency_contact_name: user?.patient?.emergency_contact_name || '',
+        emergency_contact_phone: user?.patient?.emergency_contact_phone || '',
+    });
     const isDashboardFetchingRef = useRef(false);
     const isSpecializationsFetchingRef = useRef(false);
     const isDoctorsFetchingRef = useRef(false);
     const lastSlotsParamsRef = useRef('');
     const accessForbiddenRef = useRef(false);
+
+    const getApiErrorMessage = (error, fallbackMessage) => {
+        if (!error?.response) {
+            return 'Network issue detected. Please check your connection and try again.';
+        }
+
+        const apiMessage = error.response?.data?.message;
+        const validationErrors = error.response?.data?.errors
+            ? Object.values(error.response.data.errors).flat().join(', ')
+            : '';
+
+        return validationErrors || apiMessage || fallbackMessage;
+    };
 
     const formatTime12Hour = (timeValue) => {
         if (!timeValue) return '-';
@@ -70,12 +100,6 @@ function PatientDashboard() {
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
-    };
-
-    const getWeekDayFromDateInput = (dateInput) => {
-        const [year, month, day] = (dateInput || '').split('-').map(Number);
-        if (!year || !month || !day) return null;
-        return new Date(year, month - 1, day).getDay();
     };
 
     const redirectByRole = useCallback((role) => {
@@ -111,11 +135,7 @@ function PatientDashboard() {
     }, [logout, navigate, redirectByRole]);
 
     const loadDashboardData = useCallback(async (withLoading = true) => {
-        if (accessForbiddenRef.current) {
-            return;
-        }
-
-        if (isDashboardFetchingRef.current) {
+        if (accessForbiddenRef.current || isDashboardFetchingRef.current) {
             return;
         }
 
@@ -133,7 +153,6 @@ function PatientDashboard() {
             setStats(dashboardRes.data.data?.stats || {});
         } catch (error) {
             console.error('Failed to load dashboard data:', error);
-
             if (error.response?.status === 403) {
                 await handleForbiddenAccess();
             }
@@ -176,6 +195,7 @@ function PatientDashboard() {
             setDoctors(response.data.data || []);
         } catch (error) {
             console.error('Failed to load doctors:', error);
+            setBookingError('Unable to load doctors right now. Please retry.');
         } finally {
             isDoctorsFetchingRef.current = false;
         }
@@ -202,18 +222,11 @@ function PatientDashboard() {
 
             const uniqueSortedSlots = [...new Set(rawSlots)].sort((a, b) => toMinutes(a) - toMinutes(b));
 
-            if (uniqueSortedSlots.length <= 1) {
-                setBookingAvailableSlots(uniqueSortedSlots);
-                return;
-            }
-
-            const firstSlotMinutes = toMinutes(uniqueSortedSlots[0]);
-            const sessionSlots = uniqueSortedSlots.filter((slot) => ((toMinutes(slot) - firstSlotMinutes) % 90) === 0);
-
-            setBookingAvailableSlots(sessionSlots);
+            setBookingAvailableSlots(uniqueSortedSlots);
         } catch (error) {
             console.error('Failed to load booking slots:', error);
             setBookingAvailableSlots([]);
+            setBookingError(getApiErrorMessage(error, 'Unable to load available time slots for this date.'));
         } finally {
             setBookingSlotsLoading(false);
         }
@@ -282,14 +295,16 @@ function PatientDashboard() {
 
     const handleCancelAppointment = async (appointmentId) => {
         if (!confirm('Are you sure you want to cancel this appointment?')) return;
-        
+
         try {
             await api.delete(`/patient/appointments/${appointmentId}`);
-            loadDashboardData();
-            alert('Appointment cancelled successfully');
+            await loadDashboardData();
+            setBookingError('');
+            setBookingSuccess('Appointment cancelled successfully.');
         } catch (error) {
             console.error('Failed to cancel appointment:', error);
-            alert('Failed to cancel appointment');
+            setBookingSuccess('');
+            setBookingError(getApiErrorMessage(error, 'Failed to cancel appointment. Please try again.'));
         }
     };
 
@@ -297,7 +312,32 @@ function PatientDashboard() {
         setActiveTab('booking');
     };
 
-    const resetBookingForm = () => {
+    const handleProfileFieldChange = (field, value) => {
+        setProfileData(prev => ({ ...prev, [field]: value }));
+        setProfileError('');
+        setProfileSuccess('');
+    };
+
+    const handleProfileSubmit = async (e) => {
+        e.preventDefault();
+        setProfileLoading(true);
+        setProfileError('');
+        setProfileSuccess('');
+
+        try {
+            await api.put('/patient/profile', profileData);
+            setProfileSuccess('Profile updated successfully');
+            loadDashboardData();
+            setTimeout(() => setProfileSuccess(''), 3000);
+        } catch (error) {
+            const message = error.response?.data?.message || 'Failed to update profile';
+            setProfileError(message);
+        } finally {
+            setProfileLoading(false);
+        }
+    };
+
+    const resetBookingForm = (preserveFeedback = false) => {
         setEditingBookingId(null);
         setBookingForm({
             specialization_id: '',
@@ -307,14 +347,19 @@ function PatientDashboard() {
             reason: '',
         });
         setBookingAvailableSlots([]);
-        setBookingError('');
-        setBookingSuccess('');
+        if (!preserveFeedback) {
+            setBookingError('');
+            setBookingSuccess('');
+        }
         setIsCalendarSlotLocked(false);
     };
 
     const handleBookingSpecializationChange = async (value) => {
+        setBookingError('');
+        setBookingSuccess('');
         setBookingForm((prev) => ({ ...prev, specialization_id: value, doctor_id: '', appointment_date: '', appointment_time: '' }));
         setBookingAvailableSlots([]);
+        setCalendarAvailabilityByDate({});
         setIsCalendarSlotLocked(false);
         await loadDoctors(value || null);
     };
@@ -326,22 +371,11 @@ function PatientDashboard() {
 
         setBookingForm((prev) => {
             if (field === 'doctor_id') {
-                return {
-                    ...prev,
-                    doctor_id: value,
-                    appointment_date: '',
-                    appointment_time: '',
-                };
+                return { ...prev, doctor_id: value, appointment_date: '', appointment_time: '' };
             }
-
             if (field === 'appointment_date') {
-                return {
-                    ...prev,
-                    appointment_date: value,
-                    appointment_time: '',
-                };
+                return { ...prev, appointment_date: value, appointment_time: '' };
             }
-
             return { ...prev, [field]: value };
         });
     };
@@ -400,16 +434,8 @@ function PatientDashboard() {
                 doctorsForCalendar.forEach((doctor) => {
                     requests.push(
                         api.get(`/doctors/${doctor.id}/availability`, { params: { date: dateKey } })
-                            .then((response) => ({
-                                dateKey,
-                                doctor,
-                                slots: response.data.data || [],
-                            }))
-                            .catch(() => ({
-                                dateKey,
-                                doctor,
-                                slots: [],
-                            }))
+                            .then((response) => ({ dateKey, doctor, slots: response.data.data || [] }))
+                            .catch(() => ({ dateKey, doctor, slots: [] }))
                     );
                 });
             });
@@ -440,9 +466,23 @@ function PatientDashboard() {
         } catch (error) {
             console.error('Failed to load calendar availability:', error);
             setCalendarAvailabilityByDate({});
+            setBookingError(getApiErrorMessage(error, 'Could not refresh calendar availability. Please retry.'));
         } finally {
             setCalendarAvailabilityLoading(false);
         }
+    };
+
+    const handleRefreshBookingSlots = () => {
+        if (!bookingForm.doctor_id || !bookingForm.appointment_date) {
+            return;
+        }
+
+        lastSlotsParamsRef.current = '';
+        loadBookingAvailableSlots(bookingForm.doctor_id, bookingForm.appointment_date);
+    };
+
+    const handleRefreshCalendarAvailability = () => {
+        loadCalendarAvailability();
     };
 
     const handleBookingSubmit = async (e) => {
@@ -470,13 +510,9 @@ function PatientDashboard() {
             }
 
             await loadDashboardData();
-            resetBookingForm();
+            resetBookingForm(true);
         } catch (error) {
-            const errorMessage = error.response?.data?.message
-                || (error.response?.data?.errors
-                    ? Object.values(error.response.data.errors).flat().join(', ')
-                    : 'Failed to save booking');
-            setBookingError(errorMessage);
+            setBookingError(getApiErrorMessage(error, 'Failed to save booking. Please retry.'));
         } finally {
             setBookingSubmitting(false);
         }
@@ -498,9 +534,9 @@ function PatientDashboard() {
         setBookingSuccess('');
     };
 
-    const filteredAppointments = appointments.filter(apt => {
+    const filteredAppointments = appointments.filter((appointment) => {
         if (filter === 'all') return true;
-        return apt.status === filter;
+        return appointment.status === filter;
     });
 
     const viewDetails = (appointment) => {
@@ -526,16 +562,30 @@ function PatientDashboard() {
             return aDate - bDate;
         })
         .slice(0, 6);
+
     const brandInitial = (user?.name || 'P').trim().charAt(0).toUpperCase();
-    const topTitle = activeTab === 'booking' ? 'Booking' : 'Patient Dashboard';
+    const topTitle = activeTab === 'booking' ? 'Booking' : activeTab === 'profile' ? 'Profile' : activeTab === 'settings' ? 'Settings' : 'Patient Dashboard';
     const topSubtitle = activeTab === 'booking'
         ? 'Create, modify, and cancel your bookings'
+        : activeTab === 'profile'
+        ? 'View and manage your personal and medical information'
+        : activeTab === 'settings'
+        ? 'Manage account preferences and system options'
         : `Welcome, ${user?.name || 'Patient'}!`;
+    const topBreadcrumbs = activeTab === 'booking'
+        ? [{ label: 'Home', to: '/patient/dashboard' }, { label: 'Booking' }]
+        : activeTab === 'profile'
+        ? [{ label: 'Home', to: '/patient/dashboard' }, { label: 'Profile' }]
+        : activeTab === 'settings'
+        ? [{ label: 'Home', to: '/patient/dashboard' }, { label: 'Settings' }]
+        : [{ label: 'Home', to: '/patient/dashboard' }, { label: 'Dashboard' }];
+
     const todayDateKey = getLocalDateKey(new Date());
     const selectedBookingDoctor = doctors.find((doctor) => String(doctor.id) === String(bookingForm.doctor_id));
     const availableBookingWeekdayNames = (selectedBookingDoctor?.schedules || [])
         .filter((schedule) => isScheduleAvailable(schedule))
         .map((schedule) => schedule.day_of_week);
+
     const bookingMonthLabel = bookingCalendarMonth.toLocaleDateString(undefined, {
         month: 'long',
         year: 'numeric',
@@ -566,17 +616,21 @@ function PatientDashboard() {
 
     return (
         <div className="patient-dashboard">
-            <aside className="patient-dashboard__sidebar">
+            <aside className={`patient-dashboard__sidebar ${isSidebarOpen ? 'patient-dashboard__sidebar--open' : ''}`}>
                 <div className="patient-dashboard__brand">
                     <span className="patient-dashboard__brand-avatar" aria-hidden="true">{brandInitial}</span>
                     <span className="patient-dashboard__brand-name">{user?.name || 'Patient'}</span>
                 </div>
 
-                <nav className="patient-dashboard__nav">
+                <nav className="patient-dashboard__nav" aria-label="Patient dashboard sections">
                     <button
                         type="button"
                         className={`patient-dashboard__nav-item ${activeTab === 'dashboard' ? 'patient-dashboard__nav-item--active' : ''}`}
-                        onClick={() => setActiveTab('dashboard')}
+                        onClick={() => {
+                            setActiveTab('dashboard');
+                            setIsSidebarOpen(false);
+                        }}
+                        aria-current={activeTab === 'dashboard' ? 'page' : undefined}
                     >
                         <span className="patient-dashboard__nav-icon" />
                         Dashboard
@@ -584,427 +638,136 @@ function PatientDashboard() {
                     <button
                         type="button"
                         className={`patient-dashboard__nav-item ${activeTab === 'booking' ? 'patient-dashboard__nav-item--active' : ''}`}
-                        onClick={() => setActiveTab('booking')}
+                        onClick={() => {
+                            setActiveTab('booking');
+                            setIsSidebarOpen(false);
+                        }}
+                        aria-current={activeTab === 'booking' ? 'page' : undefined}
                     >
                         <span className="patient-dashboard__nav-icon" />
                         Booking
                     </button>
-                    <button type="button" className="patient-dashboard__nav-item" onClick={() => navigate('/patient/setup')}>
+                    <button
+                        type="button"
+                        className={`patient-dashboard__nav-item ${activeTab === 'profile' ? 'patient-dashboard__nav-item--active' : ''}`}
+                        onClick={() => {
+                            setActiveTab('profile');
+                            setIsSidebarOpen(false);
+                        }}
+                        aria-current={activeTab === 'profile' ? 'page' : undefined}
+                    >
                         <span className="patient-dashboard__nav-icon" />
-                        Settings
+                        Profile
                     </button>
+                        <button
+                            type="button"
+                            className={`patient-dashboard__nav-item ${activeTab === 'settings' ? 'patient-dashboard__nav-item--active' : ''}`}
+                            onClick={() => {
+                                setActiveTab('settings');
+                                setIsSidebarOpen(false);
+                            }}
+                            aria-current={activeTab === 'settings' ? 'page' : undefined}
+                        >
+                            <span className="patient-dashboard__nav-icon" />
+                            Settings
+                        </button>
                 </nav>
 
-                <button onClick={logout} className="patient-dashboard__logout-btn">
-                    Logout
-                </button>
+                <button type="button" onClick={logout} className="patient-dashboard__logout-btn" aria-label="Logout from patient account">Logout</button>
             </aside>
 
-            <main className="patient-dashboard__main">
+            <main className="patient-dashboard__main" role="main">
                 <header className="patient-dashboard__topbar">
+                    <button
+                        type="button"
+                        className="patient-dashboard__sidebar-toggle"
+                        aria-label="Toggle patient sidebar navigation"
+                        aria-expanded={isSidebarOpen}
+                        onClick={() => setIsSidebarOpen((prev) => !prev)}
+                    >
+                        ☰
+                    </button>
                     <div>
+                        <Breadcrumbs items={topBreadcrumbs} />
                         <h1>{topTitle}</h1>
                         <p>{topSubtitle}</p>
                     </div>
+                    <span className="care-theme-tag">Patient Care</span>
                 </header>
 
                 {activeTab === 'dashboard' && (
-                <>
-                <div className="patient-dashboard__stats-grid patient-dashboard__stats-grid--four">
-                    <div className="patient-dashboard__kpi-card">
-                        <div className="patient-dashboard__kpi-title">TOTAL APPOINTMENTS</div>
-                        <div className="patient-dashboard__kpi-value">{stats.total_appointments || 0}</div>
-                        <div className="patient-dashboard__kpi-subtitle">All time</div>
-                    </div>
-                    <div className="patient-dashboard__kpi-card">
-                        <div className="patient-dashboard__kpi-title">UPCOMING</div>
-                        <div className="patient-dashboard__kpi-value">{stats.upcoming_appointments || 0}</div>
-                        <div className="patient-dashboard__kpi-subtitle">Pending & confirmed</div>
-                    </div>
-                    <div className="patient-dashboard__kpi-card">
-                        <div className="patient-dashboard__kpi-title">COMPLETED</div>
-                        <div className="patient-dashboard__kpi-value">{stats.completed_appointments || 0}</div>
-                        <div className="patient-dashboard__kpi-subtitle">Finished consultations</div>
-                    </div>
-                    <div className="patient-dashboard__kpi-card">
-                        <div className="patient-dashboard__kpi-title">CANCELLED</div>
-                        <div className="patient-dashboard__kpi-value">{stats.cancelled_appointments || 0}</div>
-                        <div className="patient-dashboard__kpi-subtitle">Cancelled bookings</div>
-                    </div>
-                </div>
-
-                <div className="patient-dashboard__content-grid">
-                    <section className="patient-dashboard__content-card">
-                        <div className="patient-dashboard__content-header">
-                            <h3>My Appointments</h3>
-                            <button onClick={handleBookAppointment} className="patient-dashboard__btn-book">
-                                + Book New Appointment
-                            </button>
-                        </div>
-
-                        <div className="patient-dashboard__filters-row">
-                            {['all', 'pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'].map(status => (
-                                <button
-                                    key={status}
-                                    onClick={() => setFilter(status)}
-                                    className={`patient-dashboard__filter-btn ${filter === status ? 'patient-dashboard__filter-btn--active' : ''}`}
-                                >
-                                    {status}
-                                </button>
-                            ))}
-                        </div>
-
-                        <div className="patient-dashboard__table-container">
-                            <table className="patient-dashboard__table">
-                                <thead>
-                                    <tr>
-                                        <th>Doctor</th>
-                                        <th>Specialization</th>
-                                        <th>Date</th>
-                                        <th>Time</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {loading ? (
-                                        <tr>
-                                            <td colSpan="6" className="patient-dashboard__empty-row">Loading appointments...</td>
-                                        </tr>
-                                    ) : filteredAppointments.length === 0 ? (
-                                        <tr>
-                                            <td colSpan="6" className="patient-dashboard__empty-row">No appointments found</td>
-                                        </tr>
-                                    ) : (
-                                        filteredAppointments.map((appointment) => (
-                                            <tr key={appointment.id} onClick={() => viewDetails(appointment)} className="patient-dashboard__table-row-clickable">
-                                                <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
-                                                <td>{appointment.doctor?.specialization?.name || '-'}</td>
-                                                <td>{formatDate(appointment.appointment_date)}</td>
-                                                <td>{formatTime12Hour(appointment.appointment_time)}</td>
-                                                <td>
-                                                    <span className={`patient-dashboard__status-badge--${appointment.status}`}>
-                                                        {appointment.status}
-                                                    </span>
-                                                </td>
-                                                <td>
-                                                    {(appointment.status === 'pending' || appointment.status === 'confirmed') ? (
-                                                        <button
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                handleCancelAppointment(appointment.id);
-                                                            }}
-                                                            className="patient-dashboard__btn-cancel"
-                                                        >
-                                                            Cancel
-                                                        </button>
-                                                    ) : (
-                                                        <button
-                                                            onClick={(e) => {
-                                                                e.stopPropagation();
-                                                                viewDetails(appointment);
-                                                            }}
-                                                            className="patient-dashboard__btn-view"
-                                                        >
-                                                            View
-                                                        </button>
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        ))
-                                    )}
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-
-                    <section className="patient-dashboard__upcoming-card">
-                        <h3>Upcoming</h3>
-                        {upcomingAppointments.length === 0 ? (
-                            <p className="patient-dashboard__empty-note">No upcoming appointments.</p>
-                        ) : (
-                            <ul className="patient-dashboard__upcoming-list">
-                                {upcomingAppointments.map((appointment) => (
-                                    <li key={`upcoming-${appointment.id}`} className="patient-dashboard__upcoming-item" onClick={() => viewDetails(appointment)}>
-                                        <div>
-                                            <div className="patient-dashboard__upcoming-time">{formatDate(appointment.appointment_date)} {formatTime12Hour(appointment.appointment_time)}</div>
-                                            <div className="patient-dashboard__upcoming-doctor">Dr. {appointment.doctor?.user?.name || '-'}</div>
-                                        </div>
-                                        <span className={`patient-dashboard__status-badge--${appointment.status}`}>
-                                            {appointment.status}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                    </section>
-                </div>
-                </>
+                    <PatientOverviewTab
+                        stats={stats}
+                        loading={loading}
+                        filteredAppointments={filteredAppointments}
+                        upcomingAppointments={upcomingAppointments}
+                        filter={filter}
+                        setFilter={setFilter}
+                        handleBookAppointment={handleBookAppointment}
+                        viewDetails={viewDetails}
+                        handleCancelAppointment={handleCancelAppointment}
+                        formatDate={formatDate}
+                        formatTime12Hour={formatTime12Hour}
+                    />
                 )}
 
                 {activeTab === 'booking' && (
-                <div className="patient-dashboard__booking-grid">
-                    <section className="patient-dashboard__content-card">
-                        <div className="patient-dashboard__content-header">
-                            <h3>{editingBookingId ? 'Modify Booking' : 'New Booking'}</h3>
-                            {editingBookingId && (
-                                <button type="button" className="patient-dashboard__btn-view" onClick={resetBookingForm}>
-                                    Cancel Edit
-                                </button>
-                            )}
-                        </div>
+                    <PatientBookingTab
+                        editingBookingId={editingBookingId}
+                        resetBookingForm={resetBookingForm}
+                        bookingError={bookingError}
+                        setBookingError={setBookingError}
+                        bookingSuccess={bookingSuccess}
+                        setBookingSuccess={setBookingSuccess}
+                        handleBookingSubmit={handleBookingSubmit}
+                        bookingForm={bookingForm}
+                        handleBookingSpecializationChange={handleBookingSpecializationChange}
+                        handleBookingFieldChange={handleBookingFieldChange}
+                        specializations={specializations}
+                        doctors={doctors}
+                        availableBookingWeekdayNames={availableBookingWeekdayNames}
+                        bookingSlotsLoading={bookingSlotsLoading}
+                        bookingAvailableSlots={bookingAvailableSlots}
+                        isCalendarSlotLocked={isCalendarSlotLocked}
+                        formatTime12Hour={formatTime12Hour}
+                        handleUnlockSlotSelection={handleUnlockSlotSelection}
+                        bookingSubmitting={bookingSubmitting}
+                        bookingMonthLabel={bookingMonthLabel}
+                        setBookingCalendarMonth={setBookingCalendarMonth}
+                        handleBookingDateSelect={handleBookingDateSelect}
+                        todayDateKey={todayDateKey}
+                        bookingCalendarDays={bookingCalendarDays}
+                        availableAppointmentCountByDate={availableAppointmentCountByDate}
+                        calendarAvailabilityLoading={calendarAvailabilityLoading}
+                        availableAppointmentsOnSelectedBookingDate={availableAppointmentsOnSelectedBookingDate}
+                        handleAvailableSlotClick={handleAvailableSlotClick}
+                        handleRefreshBookingSlots={handleRefreshBookingSlots}
+                        handleRefreshCalendarAvailability={handleRefreshCalendarAvailability}
+                        appointments={appointments}
+                        formatDate={formatDate}
+                        handleEditBooking={handleEditBooking}
+                        handleCancelAppointment={handleCancelAppointment}
+                    />
+                )}
 
-                        {bookingError && <p className="patient-dashboard__form-error">{bookingError}</p>}
-                        {bookingSuccess && <p className="patient-dashboard__form-success">{bookingSuccess}</p>}
+                {activeTab === 'profile' && (
+                    <PatientProfileTab
+                        profileError={profileError}
+                        setProfileError={setProfileError}
+                        profileSuccess={profileSuccess}
+                        setProfileSuccess={setProfileSuccess}
+                        handleProfileSubmit={handleProfileSubmit}
+                        profileData={profileData}
+                        handleProfileFieldChange={handleProfileFieldChange}
+                        profileLoading={profileLoading}
+                    />
+                )}
 
-                        <form className="patient-dashboard__booking-form" onSubmit={handleBookingSubmit}>
-                            <label>Specialization</label>
-                            <select
-                                value={bookingForm.specialization_id}
-                                onChange={(e) => handleBookingSpecializationChange(e.target.value)}
-                                disabled={!!editingBookingId}
-                                required
-                            >
-                                <option value="">Select Specialization</option>
-                                {specializations.map((specialization) => (
-                                    <option key={specialization.id} value={specialization.id}>{specialization.name}</option>
-                                ))}
-                            </select>
-
-                            <label>Doctor</label>
-                            <select
-                                value={bookingForm.doctor_id}
-                                onChange={(e) => handleBookingFieldChange('doctor_id', e.target.value)}
-                                disabled={!bookingForm.specialization_id || !!editingBookingId}
-                                required
-                            >
-                                <option value="">Select Doctor</option>
-                                {doctors.map((doctor) => (
-                                    <option key={doctor.id} value={doctor.id}>
-                                        Dr. {doctor.user?.name} - {doctor.specialization?.name}
-                                    </option>
-                                ))}
-                            </select>
-                            {!!bookingForm.doctor_id && availableBookingWeekdayNames.length > 0 && (
-                                <p className="patient-dashboard__form-hint">Available weekdays: {availableBookingWeekdayNames.join(', ')}</p>
-                            )}
-                            {!!bookingForm.doctor_id && availableBookingWeekdayNames.length === 0 && (
-                                <p className="patient-dashboard__form-hint">This doctor has no active weekly schedule configured.</p>
-                            )}
-                            <p className="patient-dashboard__form-hint">Select the appointment date from the calendar panel.</p>
-                            <p className="patient-dashboard__form-hint">Submitting this form creates a pending appointment request for doctor approval.</p>
-                            <p className="patient-dashboard__form-hint">Specialization selection also filters available appointments shown in the calendar.</p>
-
-                            <label>Selected Date</label>
-                            <input
-                                type="text"
-                                value={bookingForm.appointment_date || 'Choose a date from calendar'}
-                                disabled
-                                readOnly
-                            />
-
-                            <label>Time</label>
-                            <select
-                                value={bookingForm.appointment_time}
-                                onChange={(e) => handleBookingFieldChange('appointment_time', e.target.value)}
-                                disabled={!bookingForm.doctor_id || !bookingForm.appointment_date || bookingSlotsLoading || bookingAvailableSlots.length === 0 || isCalendarSlotLocked}
-                                required
-                            >
-                                <option value="">{bookingSlotsLoading ? 'Loading available slots...' : 'Select 1 Hour 30 Minutes Time Slot'}</option>
-                                {bookingAvailableSlots.map((slot) => (
-                                    <option key={slot} value={slot}>{formatTime12Hour(slot)}</option>
-                                ))}
-                            </select>
-                            {isCalendarSlotLocked && !!bookingForm.appointment_time && (
-                                <p className="patient-dashboard__form-hint">
-                                    Selected from calendar: {formatTime12Hour(bookingForm.appointment_time)}{' '}
-                                    <button
-                                        type="button"
-                                        className="patient-dashboard__btn-view"
-                                        onClick={handleUnlockSlotSelection}
-                                    >
-                                        Change slot
-                                    </button>
-                                </p>
-                            )}
-                            {!!bookingForm.doctor_id && !!bookingForm.appointment_date && !bookingSlotsLoading && bookingAvailableSlots.length === 0 && (
-                                <p className="patient-dashboard__form-hint">No available slots for selected date.</p>
-                            )}
-
-                            <label>Reason</label>
-                            <textarea
-                                rows="3"
-                                value={bookingForm.reason}
-                                onChange={(e) => handleBookingFieldChange('reason', e.target.value)}
-                                required
-                            />
-
-                            <button type="submit" className="patient-dashboard__btn-book" disabled={bookingSubmitting || !bookingForm.appointment_date || !bookingForm.appointment_time}>
-                                {bookingSubmitting ? 'Saving...' : (editingBookingId ? 'Update Request' : 'Request Appointment')}
-                            </button>
-                        </form>
-                    </section>
-
-                    <section className="patient-dashboard__upcoming-card">
-                        <div className="patient-dashboard__calendar-header">
-                            <h3>{bookingMonthLabel}</h3>
-                            <div className="patient-dashboard__calendar-nav">
-                                <button
-                                    type="button"
-                                    className="patient-dashboard__calendar-nav-btn"
-                                    onClick={() => setBookingCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
-                                >
-                                    ‹
-                                </button>
-                                <button
-                                    type="button"
-                                    className="patient-dashboard__calendar-nav-btn"
-                                    onClick={() => {
-                                        const now = new Date();
-                                        setBookingCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
-                                        handleBookingDateSelect(todayDateKey);
-                                    }}
-                                >
-                                    Today
-                                </button>
-                                <button
-                                    type="button"
-                                    className="patient-dashboard__calendar-nav-btn"
-                                    onClick={() => setBookingCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
-                                >
-                                    ›
-                                </button>
-                            </div>
-                        </div>
-
-                        <div className="patient-dashboard__calendar-weekdays">
-                            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
-                                <div key={day} className="patient-dashboard__calendar-weekday">{day}</div>
-                            ))}
-                        </div>
-
-                        <div className="patient-dashboard__calendar-grid">
-                            {bookingCalendarDays.map((day) => {
-                                const count = availableAppointmentCountByDate[day.key] || 0;
-                                const isSelected = bookingForm.appointment_date === day.key;
-                                const isDisabled = day.isPast;
-                                return (
-                                    <button
-                                        type="button"
-                                        key={day.key}
-                                        disabled={isDisabled}
-                                        onClick={() => handleBookingDateSelect(day.key)}
-                                        className={`patient-dashboard__calendar-day ${!day.inCurrentMonth ? 'patient-dashboard__calendar-day--outside' : ''} ${isSelected ? 'patient-dashboard__calendar-day--selected' : ''} ${isDisabled ? 'patient-dashboard__calendar-day--disabled' : ''}`}
-                                    >
-                                        <span className="patient-dashboard__calendar-day-number">{day.date.getDate()}</span>
-                                        {count > 0 && <span className="patient-dashboard__calendar-day-count">{count}</span>}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        <div className="patient-dashboard__calendar-selected-list">
-                            <h4>{bookingForm.appointment_date ? `Available Appointments on ${bookingForm.appointment_date}` : 'Select a date'}</h4>
-                            {calendarAvailabilityLoading && (
-                                <p className="patient-dashboard__empty-note">Loading available appointments...</p>
-                            )}
-                            {!bookingForm.appointment_date ? (
-                                <p className="patient-dashboard__empty-note">Choose a calendar day to view available appointments.</p>
-                            ) : availableAppointmentsOnSelectedBookingDate.length === 0 ? (
-                                <p className="patient-dashboard__empty-note">No available appointments on this date.</p>
-                            ) : (
-                                <ul className="patient-dashboard__upcoming-list">
-                                    {availableAppointmentsOnSelectedBookingDate.map((appointment, index) => (
-                                        <li key={`available-${appointment.doctorId}-${appointment.time}-${index}`}>
-                                            <button
-                                                type="button"
-                                                className="patient-dashboard__upcoming-item"
-                                                onClick={() => handleAvailableSlotClick(appointment)}
-                                            >
-                                            <div>
-                                                <div className="patient-dashboard__upcoming-time">{formatTime12Hour(appointment.time)}</div>
-                                                <div className="patient-dashboard__upcoming-doctor">Dr. {appointment.doctorName} • {appointment.specializationName}</div>
-                                            </div>
-                                                <span className="patient-dashboard__status-badge--confirmed">
-                                                    {bookingForm.appointment_date
-                                                    && bookingForm.doctor_id === `${appointment.doctorId}`
-                                                    && bookingForm.appointment_time === appointment.time
-                                                        ? 'Selected'
-                                                        : 'Available'}
-                                                </span>
-                                            </button>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
-                    </section>
-
-                    <section className="patient-dashboard__content-card patient-dashboard__booking-list-card">
-                        <div className="patient-dashboard__content-header">
-                            <h3>Manage Bookings</h3>
-                        </div>
-                        <div className="patient-dashboard__table-container">
-                            <table className="patient-dashboard__table">
-                                <thead>
-                                    <tr>
-                                        <th>Doctor</th>
-                                        <th>Date</th>
-                                        <th>Time</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {appointments.length === 0 ? (
-                                        <tr>
-                                            <td colSpan="5" className="patient-dashboard__empty-row">No bookings found</td>
-                                        </tr>
-                                    ) : (
-                                        appointments.map((appointment) => (
-                                            <tr key={`manage-${appointment.id}`}>
-                                                <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
-                                                <td>{formatDate(appointment.appointment_date)}</td>
-                                                <td>{formatTime12Hour(appointment.appointment_time)}</td>
-                                                <td>
-                                                    <span className={`patient-dashboard__status-badge--${appointment.status}`}>
-                                                        {appointment.status}
-                                                    </span>
-                                                </td>
-                                                <td>
-                                                    <div className="patient-dashboard__booking-actions">
-                                                        {(appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && (
-                                                            <button
-                                                                type="button"
-                                                                className="patient-dashboard__btn-view"
-                                                                onClick={() => handleEditBooking(appointment)}
-                                                            >
-                                                                Modify
-                                                            </button>
-                                                        )}
-                                                        {(appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && (
-                                                            <button
-                                                                type="button"
-                                                                className="patient-dashboard__btn-cancel"
-                                                                onClick={() => handleCancelAppointment(appointment.id)}
-                                                            >
-                                                                Delete
-                                                            </button>
-                                                        )}
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))
-                                    )}
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-                </div>
+                {activeTab === 'settings' && (
+                    <PatientSettingsTab />
                 )}
             </main>
 
-            {/* Appointment Details Modal */}
             {showDetails && selectedAppointment && (
                 <div className="modal__overlay" onClick={() => setShowDetails(false)}>
                     <div className="modal__content" onClick={(e) => e.stopPropagation()}>
@@ -1020,9 +783,7 @@ function PatientDashboard() {
                             {selectedAppointment.diagnosis && <p><strong>Diagnosis:</strong> {selectedAppointment.diagnosis}</p>}
                             {selectedAppointment.prescription && <p><strong>Prescription:</strong> {selectedAppointment.prescription}</p>}
                         </div>
-                        <button onClick={() => setShowDetails(false)} className="modal__btn-close">
-                            Close
-                        </button>
+                        <button onClick={() => setShowDetails(false)} className="modal__btn-close">Close</button>
                     </div>
                 </div>
             )}

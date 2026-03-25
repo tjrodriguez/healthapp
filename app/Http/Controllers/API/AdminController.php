@@ -250,7 +250,9 @@ class AdminController extends Controller
      */
     public function getAppointments(Request $request)
     {
-        Appointment::autoArchiveInactiveRecords();
+        if (!$request->boolean('archived')) {
+            Appointment::autoArchiveInactiveRecords();
+        }
 
         $query = Appointment::with(['patient.user', 'doctor.user', 'doctor.specialization']);
         $hasArchiveColumns = $this->hasArchiveColumns();
@@ -324,9 +326,16 @@ class AdminController extends Controller
             ], 404);
         }
 
-        $appointment->update([
+        $updates = [
             'archived_by_admin_at' => now(),
-        ]);
+        ];
+
+        if (Appointment::hasArchiveAuditColumns()) {
+            $updates['archived_at'] = now();
+            $updates['archived_by'] = 'admin:' . auth()->id();
+        }
+
+        $appointment->update($updates);
 
         return response()->json([
             'success' => true,
@@ -356,10 +365,17 @@ class AdminController extends Controller
             ], 404);
         }
 
-        $appointment->update([
+        $updates = [
             'archived_by_admin_at' => null,
             'archived_by_doctor_at' => null,
-        ]);
+        ];
+
+        if (Appointment::hasArchiveAuditColumns()) {
+            $updates['archived_at'] = null;
+            $updates['archived_by'] = null;
+        }
+
+        $appointment->update($updates);
 
         return response()->json([
             'success' => true,

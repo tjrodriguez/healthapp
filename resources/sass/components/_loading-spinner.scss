@@ -1,0 +1,125 @@
+/**
+ * Loading Spinner Component Styles
+ * Loading indicator for async operations
+ */
+
+.care-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-md;
+    padding: $spacing-lg;
+
+    // Sizes
+    &--sm {
+        .care-spinner__circle {
+            width: 24px;
+            height: 24px;
+            border-width: 2px;
+        }
+
+        .care-spinner__message {
+            font-size: $font-size-xs;
+        }
+    }
+
+    &--md {
+        .care-spinner__circle {
+            width: 40px;
+            height: 40px;
+            border-width: 3px;
+        }
+
+        .care-spinner__message {
+            font-size: $font-size-sm;
+        }
+    }
+
+    &--lg {
+        .care-spinner__circle {
+            width: 60px;
+            height: 60px;
+            border-width: 4px;
+        }
+
+        .care-spinner__message {
+            font-size: $font-size-base;
+        }
+    }
+
+    // Variants
+    &--spin {
+        .care-spinner__circle {
+            animation: spin 1s linear infinite;
+        }
+    }
+
+    &--pulse {
+        .care-spinner__circle {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+    }
+
+    // Fullscreen
+    &--fullscreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba($white, 0.95);
+        z-index: 9999;
+        width: 100%;
+        height: 100%;
+    }
+
+    // Circle/Spinner Element
+    &__circle {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba($primary-color, 0.3);
+        border-top-color: $primary-color;
+        border-radius: 50%;
+    }
+
+    // Message
+    &__message {
+        color: $gray-600;
+        font-weight: $font-weight-medium;
+        text-align: center;
+        margin: 0;
+    }
+
+    // Animations
+    @keyframes spin {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 0.6;
+        }
+        50% {
+            opacity: 1;
+        }
+    }
+}
+
+// Screen reader only class
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

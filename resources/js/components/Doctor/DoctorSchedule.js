@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import Breadcrumbs from '../Common/Breadcrumbs';
+import { LoadingSpinner, Button, Alert } from '../Common';
 
 const DOCTOR_SYNC_EVENT = 'doctor-appointments-updated';
 
@@ -336,7 +338,16 @@ function DoctorSchedule() {
             <div style={{ maxWidth: '1360px', margin: '0 auto' }}>
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', gap: '12px', flexWrap: 'wrap' }}>
-                    <h1 style={{ color: '#1a202c', margin: 0, fontSize: '30px', fontWeight: '700', letterSpacing: '-0.01em' }}>Doctor Appointments & Schedule</h1>
+                    <div>
+                        <Breadcrumbs
+                            items={[
+                                { label: 'Home', to: '/doctor/dashboard' },
+                                { label: activeTab === 'appointments' ? 'Appointments Calendar' : 'Manage Schedules' },
+                            ]}
+                        />
+                        <h1 style={{ color: '#1a202c', margin: 0, fontSize: '30px', fontWeight: '700', letterSpacing: '-0.01em' }}>Doctor Appointments & Schedule</h1>
+                        <span className="care-theme-tag">Care Coordination</span>
+                    </div>
                     <button
                         onClick={() => navigate('/doctor/dashboard')}
                         style={{
@@ -356,31 +367,9 @@ function DoctorSchedule() {
                 </div>
 
                 {/* Alert Messages */}
-                {error && (
-                    <div style={{
-                        padding: '15px 20px',
-                        backgroundColor: '#f4d2cf',
-                        color: '#c45145',
-                        borderRadius: '8px',
-                        marginBottom: '20px',
-                        border: '1px solid #e8b5af'
-                    }}>
-                        {error}
-                    </div>
-                )}
+                {error && <Alert variant="danger" closeable onClose={() => setError('')}>{error}</Alert>}
 
-                {success && (
-                    <div style={{
-                        padding: '15px 20px',
-                        backgroundColor: '#d9f0e2',
-                        color: '#2c8a63',
-                        borderRadius: '8px',
-                        marginBottom: '20px',
-                        border: '1px solid #b8e0ca'
-                    }}>
-                        {success}
-                    </div>
-                )}
+                {success && <Alert variant="success" closeable onClose={() => setSuccess('')}>{success}</Alert>}
 
                 {/* Tab Navigation */}
                 <div style={{

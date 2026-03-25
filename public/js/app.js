@@ -118,7 +118,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -129,6 +131,8 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
 
 
 
@@ -251,119 +255,135 @@ function AdminArchive() {
     return 'admin-dashboard__status-badge--pending';
   };
   var brandInitial = ((user === null || user === void 0 ? void 0 : user.name) || 'A').trim().charAt(0).toUpperCase();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
     className: "admin-dashboard",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("aside", {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("aside", {
       className: "admin-dashboard__sidebar",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "admin-dashboard__brand",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
           className: "admin-dashboard__brand-avatar",
           "aria-hidden": "true",
           children: brandInitial
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
           className: "admin-dashboard__brand-name",
           children: (user === null || user === void 0 ? void 0 : user.name) || 'Admin'
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("nav", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("nav", {
         className: "admin-dashboard__nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
           type: "button",
           className: "admin-dashboard__nav-item",
           onClick: function onClick() {
             return navigate('/admin/dashboard');
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
             className: "admin-dashboard__nav-icon"
           }), "Dashboard"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
           type: "button",
           className: "admin-dashboard__nav-item admin-dashboard__nav-item--active",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
             className: "admin-dashboard__nav-icon"
           }), "Archive"]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
         onClick: logout,
         className: "admin-dashboard__logout-btn",
         children: "Logout"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("main", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("main", {
       className: "admin-dashboard__main",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("header", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("header", {
         className: "admin-dashboard__topbar",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            items: [{
+              label: 'Home',
+              to: '/admin/dashboard'
+            }, {
+              label: 'Archive'
+            }]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h1", {
             children: "Appointment Archive"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             children: "Admin-managed archive list with restore control."
           })]
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+          className: "care-theme-tag",
+          children: "Governance"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           className: "admin-dashboard__content-header",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
             children: "Archived Appointments"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Button, {
             type: "button",
-            className: "admin-dashboard__btn-add",
+            variant: "primary",
             onClick: loadArchivedAppointments,
-            children: "Refresh"
+            disabled: loading,
+            children: loading ? 'Loading...' : 'Refresh'
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
           className: "admin-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("table", {
+          children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+            style: {
+              padding: '40px',
+              textAlign: 'center'
+            },
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.LoadingSpinner, {
+              size: "lg",
+              message: "Loading archived appointments..."
+            })
+          }) : appointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+            style: {
+              padding: '40px',
+              textAlign: 'center',
+              color: '#666'
+            },
+            children: "No archived appointments found."
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("table", {
             className: "admin-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("thead", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Patient"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Doctor"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Date"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Status"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Actions"
                 })]
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tbody", {
-              children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                  colSpan: "6",
-                  className: "admin-dashboard__empty-row",
-                  children: "Loading archived appointments..."
-                })
-              }) : appointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                  colSpan: "6",
-                  className: "admin-dashboard__empty-row",
-                  children: "No archived appointments found."
-                })
-              }) : appointments.map(function (appointment) {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("tbody", {
+              children: appointments.map(function (appointment) {
                 var _appointment$patient, _appointment$doctor;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("tr", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: ((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("td", {
                     children: ["Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: formatDate(appointment.appointment_date)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: formatTime12Hour(appointment.appointment_time)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                      className: getStatusClass(appointment.status),
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Badge, {
+                      variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
                       children: appointment.status || 'pending'
                     })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Button, {
                       type: "button",
-                      className: "admin-dashboard__action-btn",
+                      variant: "secondary",
+                      size: "sm",
                       onClick: function onClick() {
                         return handleUnarchiveAppointment(appointment.id);
                       },
@@ -398,7 +418,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _tabs_AdminDashboardTab__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./tabs/AdminDashboardTab */ "./resources/js/components/Admin/tabs/AdminDashboardTab.js");
+/* harmony import */ var _tabs_AdminActivityLogsTab__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./tabs/AdminActivityLogsTab */ "./resources/js/components/Admin/tabs/AdminActivityLogsTab.js");
+/* harmony import */ var _tabs_AdminUsersTab__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./tabs/AdminUsersTab */ "./resources/js/components/Admin/tabs/AdminUsersTab.js");
+/* harmony import */ var _tabs_AdminDoctorsTab__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./tabs/AdminDoctorsTab */ "./resources/js/components/Admin/tabs/AdminDoctorsTab.js");
+/* harmony import */ var _tabs_AdminSpecializationsTab__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./tabs/AdminSpecializationsTab */ "./resources/js/components/Admin/tabs/AdminSpecializationsTab.js");
+/* harmony import */ var _tabs_AdminAppointmentsTab__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./tabs/AdminAppointmentsTab */ "./resources/js/components/Admin/tabs/AdminAppointmentsTab.js");
+/* harmony import */ var _tabs_AdminArchiveTab__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./tabs/AdminArchiveTab */ "./resources/js/components/Admin/tabs/AdminArchiveTab.js");
+/* harmony import */ var _tabs_AdminReportsTab__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./tabs/AdminReportsTab */ "./resources/js/components/Admin/tabs/AdminReportsTab.js");
+/* harmony import */ var _tabs_AdminSettingsTab__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./tabs/AdminSettingsTab */ "./resources/js/components/Admin/tabs/AdminSettingsTab.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -419,6 +449,16 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -467,88 +507,92 @@ function AdminDashboard() {
     _useState18 = _slicedToArray(_useState17, 2),
     activeTab = _useState18[0],
     setActiveTab = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    userRoleFilter = _useState20[0],
-    setUserRoleFilter = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('newest'),
+    isSidebarOpen = _useState20[0],
+    setIsSidebarOpen = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState22 = _slicedToArray(_useState21, 2),
-    userSort = _useState22[0],
-    setUserSort = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    userRoleFilter = _useState22[0],
+    setUserRoleFilter = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('newest'),
     _useState24 = _slicedToArray(_useState23, 2),
-    userSearch = _useState24[0],
-    setUserSearch = _useState24[1];
+    userSort = _useState24[0],
+    setUserSort = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState26 = _slicedToArray(_useState25, 2),
-    doctorSearch = _useState26[0],
-    setDoctorSearch = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+    userSearch = _useState26[0],
+    setUserSearch = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState28 = _slicedToArray(_useState27, 2),
-    appointmentStatusFilter = _useState28[0],
-    setAppointmentStatusFilter = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('date_desc'),
+    doctorSearch = _useState28[0],
+    setDoctorSearch = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState30 = _slicedToArray(_useState29, 2),
-    appointmentSort = _useState30[0],
-    setAppointmentSort = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+    appointmentStatusFilter = _useState30[0],
+    setAppointmentStatusFilter = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('date_desc'),
     _useState32 = _slicedToArray(_useState31, 2),
-    archiveStatusFilter = _useState32[0],
-    setArchiveStatusFilter = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('date_desc'),
+    appointmentSort = _useState32[0],
+    setAppointmentSort = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState34 = _slicedToArray(_useState33, 2),
-    archiveSort = _useState34[0],
-    setArchiveSort = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+    archiveStatusFilter = _useState34[0],
+    setArchiveStatusFilter = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('date_desc'),
+    _useState36 = _slicedToArray(_useState35, 2),
+    archiveSort = _useState36[0],
+    setArchiveSort = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
       var now = new Date();
       return new Date(now.getFullYear(), now.getMonth(), 1);
     }),
-    _useState36 = _slicedToArray(_useState35, 2),
-    calendarMonth = _useState36[0],
-    setCalendarMonth = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState38 = _slicedToArray(_useState37, 2),
-    calendarAppointments = _useState38[0],
-    setCalendarAppointments = _useState38[1];
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    calendarMonth = _useState38[0],
+    setCalendarMonth = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState40 = _slicedToArray(_useState39, 2),
-    calendarLoading = _useState40[0],
-    setCalendarLoading = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+    calendarAppointments = _useState40[0],
+    setCalendarAppointments = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState42 = _slicedToArray(_useState41, 2),
+    calendarLoading = _useState42[0],
+    setCalendarLoading = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
       return new Date().toISOString().slice(0, 10);
     }),
-    _useState42 = _slicedToArray(_useState41, 2),
-    selectedCalendarDate = _useState42[0],
-    setSelectedCalendarDate = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState44 = _slicedToArray(_useState43, 2),
-    upcomingAppointments = _useState44[0],
-    setUpcomingAppointments = _useState44[1];
+    selectedCalendarDate = _useState44[0],
+    setSelectedCalendarDate = _useState44[1];
   var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState46 = _slicedToArray(_useState45, 2),
-    recentUsersForLogs = _useState46[0],
-    setRecentUsersForLogs = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    upcomingAppointments = _useState46[0],
+    setUpcomingAppointments = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState48 = _slicedToArray(_useState47, 2),
-    showUserModal = _useState48[0],
-    setShowUserModal = _useState48[1];
+    recentUsersForLogs = _useState48[0],
+    setRecentUsersForLogs = _useState48[1];
   var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState50 = _slicedToArray(_useState49, 2),
-    showEditModal = _useState50[0],
-    setShowEditModal = _useState50[1];
+    showUserModal = _useState50[0],
+    setShowUserModal = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    showEditModal = _useState52[0],
+    setShowEditModal = _useState52[1];
   var isDashboardFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   var isCalendarFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       id: null,
       name: '',
       email: '',
       password: '',
       phone: ''
     }),
-    _useState52 = _slicedToArray(_useState51, 2),
-    editUser = _useState52[0],
-    setEditUser = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    _useState54 = _slicedToArray(_useState53, 2),
+    editUser = _useState54[0],
+    setEditUser = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       name: '',
       email: '',
       password: '',
@@ -561,9 +605,32 @@ function AdminDashboard() {
       qualifications: '',
       consultation_fee: ''
     }),
-    _useState54 = _slicedToArray(_useState53, 2),
-    newUser = _useState54[0],
-    setNewUser = _useState54[1];
+    _useState56 = _slicedToArray(_useState55, 2),
+    newUser = _useState56[0],
+    setNewUser = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    showSpecModal = _useState58[0],
+    setShowSpecModal = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState60 = _slicedToArray(_useState59, 2),
+    editingSpec = _useState60[0],
+    setEditingSpec = _useState60[1];
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      name: '',
+      description: ''
+    }),
+    _useState62 = _slicedToArray(_useState61, 2),
+    newSpec = _useState62[0],
+    setNewSpec = _useState62[1];
+  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    specLoading = _useState64[0],
+    setSpecLoading = _useState64[1];
+  var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState66 = _slicedToArray(_useState65, 2),
+    specError = _useState66[0],
+    setSpecError = _useState66[1];
   var loadDashboard = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
     var _response$data$data, _response$data$data2, response, _t;
     return _regenerator().w(function (_context) {
@@ -1060,6 +1127,9 @@ function AdminDashboard() {
     key: 'doctors',
     label: 'Doctors'
   }, {
+    key: 'specializations',
+    label: 'Specializations'
+  }, {
     key: 'appointments',
     label: 'Appointments'
   }, {
@@ -1069,6 +1139,9 @@ function AdminDashboard() {
     key: 'activity-logs',
     label: 'Activity Logs'
   }, {
+    key: 'reports',
+    label: 'Reports'
+  }, {
     key: 'settings',
     label: 'Settings'
   }];
@@ -1076,16 +1149,19 @@ function AdminDashboard() {
     dashboard: 'Dashboard',
     users: 'Users',
     doctors: 'Doctors',
+    specializations: 'Specializations',
     appointments: 'Appointments',
     archive: 'Archive',
     'activity-logs': 'Activity Logs',
-    settings: 'Settings',
-    reports: 'Reports'
+    reports: 'Reports',
+    settings: 'Settings'
   };
   var handleTabChange = function handleTabChange(tab) {
     setActiveTab(tab);
+    setIsSidebarOpen(false);
     if (tab === 'users') loadUsers();
     if (tab === 'doctors') loadDoctors();
+    if (tab === 'specializations') loadSpecializations();
     if (tab === 'appointments') loadAppointments();
     if (tab === 'archive') loadArchivedAppointments();
     if (tab === 'activity-logs') {
@@ -1225,7 +1301,7 @@ function AdminDashboard() {
   }();
   var handleArchiveAppointment = /*#__PURE__*/function () {
     var _ref12 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee12(appointmentId) {
-      var _error$response6, _t12;
+      var _error$response6, _error$response7, status, _fallbackError$respon, _t12, _t13;
       return _regenerator().w(function (_context12) {
         while (1) switch (_context12.p = _context12.n) {
           case 0:
@@ -1251,17 +1327,46 @@ function AdminDashboard() {
               loadCalendarAppointments(calendarMonth);
               loadUpcomingAppointments();
             }
-            _context12.n = 4;
+            _context12.n = 8;
             break;
           case 3:
             _context12.p = 3;
             _t12 = _context12.v;
+            status = _t12 === null || _t12 === void 0 || (_error$response6 = _t12.response) === null || _error$response6 === void 0 ? void 0 : _error$response6.status;
+            if (!(status === 404)) {
+              _context12.n = 7;
+              break;
+            }
+            _context12.p = 4;
+            _context12.n = 5;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].put("/admin/appointments/".concat(appointmentId, "/archieve"));
+          case 5:
+            loadDashboard();
+            loadArchivedAppointmentsCount();
+            if (activeTab === 'appointments') {
+              loadAppointments();
+            }
+            if (activeTab === 'archive') {
+              loadArchivedAppointments();
+            }
+            if (activeTab === 'dashboard') {
+              loadCalendarAppointments(calendarMonth);
+              loadUpcomingAppointments();
+            }
+            return _context12.a(2);
+          case 6:
+            _context12.p = 6;
+            _t13 = _context12.v;
+            console.error('Failed to archive appointment:', _t13);
+            alert(((_fallbackError$respon = _t13.response) === null || _fallbackError$respon === void 0 || (_fallbackError$respon = _fallbackError$respon.data) === null || _fallbackError$respon === void 0 ? void 0 : _fallbackError$respon.message) || 'Failed to archive appointment');
+            return _context12.a(2);
+          case 7:
             console.error('Failed to archive appointment:', _t12);
-            alert(((_error$response6 = _t12.response) === null || _error$response6 === void 0 || (_error$response6 = _error$response6.data) === null || _error$response6 === void 0 ? void 0 : _error$response6.message) || 'Failed to archive appointment');
-          case 4:
+            alert(((_error$response7 = _t12.response) === null || _error$response7 === void 0 || (_error$response7 = _error$response7.data) === null || _error$response7 === void 0 ? void 0 : _error$response7.message) || 'Failed to archive appointment');
+          case 8:
             return _context12.a(2);
         }
-      }, _callee12, null, [[1, 3]]);
+      }, _callee12, null, [[4, 6], [1, 3]]);
     }));
     return function handleArchiveAppointment(_x4) {
       return _ref12.apply(this, arguments);
@@ -1269,7 +1374,7 @@ function AdminDashboard() {
   }();
   var handleUnarchiveAppointment = /*#__PURE__*/function () {
     var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee13(appointmentId) {
-      var _error$response7, _t13;
+      var _error$response8, _t14;
       return _regenerator().w(function (_context13) {
         while (1) switch (_context13.p = _context13.n) {
           case 0:
@@ -1290,9 +1395,9 @@ function AdminDashboard() {
             break;
           case 3:
             _context13.p = 3;
-            _t13 = _context13.v;
-            console.error('Failed to restore appointment:', _t13);
-            alert(((_error$response7 = _t13.response) === null || _error$response7 === void 0 || (_error$response7 = _error$response7.data) === null || _error$response7 === void 0 ? void 0 : _error$response7.message) || 'Failed to restore appointment');
+            _t14 = _context13.v;
+            console.error('Failed to restore appointment:', _t14);
+            alert(((_error$response8 = _t14.response) === null || _error$response8 === void 0 || (_error$response8 = _error$response8.data) === null || _error$response8 === void 0 ? void 0 : _error$response8.message) || 'Failed to restore appointment');
           case 4:
             return _context13.a(2);
         }
@@ -1302,8 +1407,142 @@ function AdminDashboard() {
       return _ref13.apply(this, arguments);
     };
   }();
+  var handleCreateSpecialization = /*#__PURE__*/function () {
+    var _ref14 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee14(e) {
+      var _error$response9, _t15;
+      return _regenerator().w(function (_context14) {
+        while (1) switch (_context14.p = _context14.n) {
+          case 0:
+            e.preventDefault();
+            if (newSpec.name.trim()) {
+              _context14.n = 1;
+              break;
+            }
+            setSpecError('Specialization name is required');
+            return _context14.a(2);
+          case 1:
+            _context14.p = 1;
+            _context14.n = 2;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].post('/admin/specializations', newSpec);
+          case 2:
+            loadSpecializations();
+            setNewSpec({
+              name: '',
+              description: ''
+            });
+            setShowSpecModal(false);
+            setSpecError('');
+            _context14.n = 4;
+            break;
+          case 3:
+            _context14.p = 3;
+            _t15 = _context14.v;
+            console.error('Failed to create specialization:', _t15);
+            setSpecError(((_error$response9 = _t15.response) === null || _error$response9 === void 0 || (_error$response9 = _error$response9.data) === null || _error$response9 === void 0 ? void 0 : _error$response9.message) || 'Failed to create specialization');
+          case 4:
+            return _context14.a(2);
+        }
+      }, _callee14, null, [[1, 3]]);
+    }));
+    return function handleCreateSpecialization(_x6) {
+      return _ref14.apply(this, arguments);
+    };
+  }();
+  var handleEditSpecialization = /*#__PURE__*/function () {
+    var _ref15 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee15(e) {
+      var _error$response0, _t16;
+      return _regenerator().w(function (_context15) {
+        while (1) switch (_context15.p = _context15.n) {
+          case 0:
+            e.preventDefault();
+            if (editingSpec.name.trim()) {
+              _context15.n = 1;
+              break;
+            }
+            setSpecError('Specialization name is required');
+            return _context15.a(2);
+          case 1:
+            _context15.p = 1;
+            _context15.n = 2;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].put("/admin/specializations/".concat(editingSpec.id), {
+              name: editingSpec.name,
+              description: editingSpec.description || ''
+            });
+          case 2:
+            loadSpecializations();
+            setEditingSpec(null);
+            setShowSpecModal(false);
+            setSpecError('');
+            _context15.n = 4;
+            break;
+          case 3:
+            _context15.p = 3;
+            _t16 = _context15.v;
+            console.error('Failed to update specialization:', _t16);
+            setSpecError(((_error$response0 = _t16.response) === null || _error$response0 === void 0 || (_error$response0 = _error$response0.data) === null || _error$response0 === void 0 ? void 0 : _error$response0.message) || 'Failed to update specialization');
+          case 4:
+            return _context15.a(2);
+        }
+      }, _callee15, null, [[1, 3]]);
+    }));
+    return function handleEditSpecialization(_x7) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  var handleDeleteSpecialization = /*#__PURE__*/function () {
+    var _ref16 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee16(specId) {
+      var _error$response1, _t17;
+      return _regenerator().w(function (_context16) {
+        while (1) switch (_context16.p = _context16.n) {
+          case 0:
+            if (confirm('Delete this specialization?')) {
+              _context16.n = 1;
+              break;
+            }
+            return _context16.a(2);
+          case 1:
+            _context16.p = 1;
+            _context16.n = 2;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"]["delete"]("/admin/specializations/".concat(specId));
+          case 2:
+            loadSpecializations();
+            _context16.n = 4;
+            break;
+          case 3:
+            _context16.p = 3;
+            _t17 = _context16.v;
+            console.error('Failed to delete specialization:', _t17);
+            alert(((_error$response1 = _t17.response) === null || _error$response1 === void 0 || (_error$response1 = _error$response1.data) === null || _error$response1 === void 0 ? void 0 : _error$response1.message) || 'Failed to delete specialization');
+          case 4:
+            return _context16.a(2);
+        }
+      }, _callee16, null, [[1, 3]]);
+    }));
+    return function handleDeleteSpecialization(_x8) {
+      return _ref16.apply(this, arguments);
+    };
+  }();
+  var handleOpenSpecForm = function handleOpenSpecForm() {
+    var spec = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    if (spec) {
+      setEditingSpec(_objectSpread({}, spec));
+    } else {
+      setEditingSpec(null);
+      setNewSpec({
+        name: '',
+        description: ''
+      });
+    }
+    setSpecError('');
+    setShowSpecModal(true);
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (activeTab === 'specializations') {
+      loadSpecializations();
+    }
+  }, [activeTab, loadSpecializations]);
   if (loading) {
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("div", {
       className: "admin-dashboard__loading",
       children: "Loading..."
     });
@@ -1377,813 +1616,178 @@ function AdminDashboard() {
   });
   var visibleAppointments = getSortedAppointments(appointments, appointmentSort);
   var brandInitial = ((user === null || user === void 0 ? void 0 : user.name) || 'A').trim().charAt(0).toUpperCase();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
     className: "admin-dashboard",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("aside", {
-      className: "admin-dashboard__sidebar",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("aside", {
+      className: "admin-dashboard__sidebar ".concat(isSidebarOpen ? 'admin-dashboard__sidebar--open' : ''),
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
         className: "admin-dashboard__brand",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("span", {
           className: "admin-dashboard__brand-avatar",
           "aria-hidden": "true",
           children: brandInitial
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("span", {
           className: "admin-dashboard__brand-name",
           children: (user === null || user === void 0 ? void 0 : user.name) || 'Admin'
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("nav", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("nav", {
         className: "admin-dashboard__nav",
+        "aria-label": "Admin dashboard sections",
         children: navItems.map(function (tab) {
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("button", {
+            type: "button",
             onClick: function onClick() {
               return handleTabChange(tab.key);
             },
             className: "admin-dashboard__nav-item ".concat(activeTab === tab.key ? 'admin-dashboard__nav-item--active' : ''),
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+            "aria-current": activeTab === tab.key ? 'page' : undefined,
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("span", {
               className: "admin-dashboard__nav-icon"
             }), tab.label]
           }, tab.key);
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
+        type: "button",
         onClick: logout,
         className: "admin-dashboard__logout-btn",
+        "aria-label": "Logout from admin account",
         children: "Logout"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("main", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("main", {
       className: "admin-dashboard__main",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("header", {
+      role: "main",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("header", {
         className: "admin-dashboard__topbar",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h1", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
+          type: "button",
+          className: "admin-dashboard__sidebar-toggle",
+          "aria-label": "Toggle admin sidebar navigation",
+          "aria-expanded": isSidebarOpen,
+          onClick: function onClick() {
+            return setIsSidebarOpen(function (prev) {
+              return !prev;
+            });
+          },
+          children: "\u2630"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_3__["default"], {
+            items: [{
+              label: 'Home',
+              to: '/admin/dashboard'
+            }, {
+              label: tabTitleMap[activeTab] || activeTab
+            }]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("h1", {
             children: tabTitleMap[activeTab] || activeTab
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("p", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("p", {
             children: ["Welcome, ", (user === null || user === void 0 ? void 0 : user.name) || 'Admin']
           })]
-        })
-      }), activeTab === 'dashboard' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__stats-grid admin-dashboard__stats-grid--four",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-            className: "admin-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-title",
-              children: "TOTAL USERS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-value",
-              children: formatCompact(stats.total_users)
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-subtitle",
-              children: "Total Users"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__kpi-footer",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("svg", {
-                viewBox: "0 0 100 24",
-                className: "admin-dashboard__sparkline",
-                "aria-hidden": "true",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("polyline", {
-                  points: "2,20 20,18 36,10 50,14 66,8 84,11 98,4",
-                  fill: "none"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                className: "admin-dashboard__kpi-trend",
-                children: "+12% last week"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-            className: "admin-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-title",
-              children: "PENDING APPOINTMENTS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-value",
-              children: stats.pending_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-subtitle",
-              children: "Pending"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__kpi-footer",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("svg", {
-                viewBox: "0 0 100 24",
-                className: "admin-dashboard__sparkline admin-dashboard__sparkline--orange",
-                "aria-hidden": "true",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("polyline", {
-                  points: "2,20 22,20 34,11 50,16 66,14 82,10 98,8",
-                  fill: "none"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                className: "admin-dashboard__kpi-trend admin-dashboard__kpi-trend--orange",
-                children: "+55% last week"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-            className: "admin-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-title",
-              children: "COMPLETED APPOINTMENTS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-value",
-              children: stats.completed_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-subtitle",
-              children: "Completed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__kpi-footer",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("svg", {
-                viewBox: "0 0 100 24",
-                className: "admin-dashboard__sparkline admin-dashboard__sparkline--green",
-                "aria-hidden": "true",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("polyline", {
-                  points: "2,16 18,18 34,6 50,13 66,10 82,11 98,9",
-                  fill: "none"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                className: "admin-dashboard__kpi-trend admin-dashboard__kpi-trend--green",
-                children: "+15% last week"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-            className: "admin-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-title",
-              children: "ARCHIVED APPOINTMENTS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-value",
-              children: archivedAppointmentsCount
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__kpi-subtitle",
-              children: "Admin archive records"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__kpi-footer",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("svg", {
-                viewBox: "0 0 100 24",
-                className: "admin-dashboard__sparkline",
-                "aria-hidden": "true",
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("polyline", {
-                  points: "2,18 22,17 38,15 54,13 70,12 84,10 98,9",
-                  fill: "none"
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                className: "admin-dashboard__kpi-trend",
-                children: "Managed archive"
-              })]
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__content-grid",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
-            className: "admin-dashboard__content-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__panel-title",
-              children: "RECENT APPOINTMENTS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__table-container",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
-                className: "admin-dashboard__table admin-dashboard__table--dashboard",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "PATIENT NAME"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "DOCTOR"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "DATE"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "TIME"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "STATUS"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                      children: "ACTIONS"
-                    })]
-                  })
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
-                  children: dashboardRows.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tr", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                      colSpan: "6",
-                      className: "admin-dashboard__empty-row",
-                      children: "No recent appointments"
-                    })
-                  }) : dashboardRows.map(function (apt) {
-                    var _apt$patient, _apt$doctor;
-                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                        children: ((_apt$patient = apt.patient) === null || _apt$patient === void 0 || (_apt$patient = _apt$patient.user) === null || _apt$patient === void 0 ? void 0 : _apt$patient.name) || '-'
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("td", {
-                        children: ["Dr. ", ((_apt$doctor = apt.doctor) === null || _apt$doctor === void 0 || (_apt$doctor = _apt$doctor.user) === null || _apt$doctor === void 0 ? void 0 : _apt$doctor.name) || '-']
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                        children: formatDate(apt.appointment_date)
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                        children: apt.time || '-'
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                          className: getStatusClass(apt.status),
-                          children: apt.status || 'pending'
-                        })
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("td", {
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                          type: "button",
-                          className: "admin-dashboard__action-btn",
-                          children: "View"
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                          type: "button",
-                          className: "admin-dashboard__action-btn admin-dashboard__action-btn--archive",
-                          onClick: function onClick() {
-                            return handleArchiveAppointment(apt.id);
-                          },
-                          children: "Archive"
-                        })]
-                      })]
-                    }, apt.id);
-                  })
-                })]
-              })
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
-            className: "admin-dashboard__calendar-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__calendar-header",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-                children: monthLabel
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                className: "admin-dashboard__calendar-nav",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                  type: "button",
-                  className: "admin-dashboard__calendar-nav-btn",
-                  onClick: function onClick() {
-                    return setCalendarMonth(function (prev) {
-                      return new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
-                    });
-                  },
-                  children: "\u2039"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                  type: "button",
-                  className: "admin-dashboard__calendar-nav-btn",
-                  onClick: function onClick() {
-                    var now = new Date();
-                    setCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
-                    setSelectedCalendarDate(now.toISOString().slice(0, 10));
-                  },
-                  children: "Today"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                  type: "button",
-                  className: "admin-dashboard__calendar-nav-btn",
-                  onClick: function onClick() {
-                    return setCalendarMonth(function (prev) {
-                      return new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
-                    });
-                  },
-                  children: "\u203A"
-                })]
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__calendar-weekdays",
-              children: weekdayLabels.map(function (day) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-                  className: "admin-dashboard__calendar-weekday",
-                  children: day
-                }, day);
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-              className: "admin-dashboard__calendar-grid",
-              children: calendarDays.map(function (day) {
-                var isSelected = day.key === selectedCalendarDate;
-                var isToday = day.key === todayKey;
-                var count = appointmentCountByDate[day.key] || 0;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
-                  type: "button",
-                  onClick: function onClick() {
-                    return setSelectedCalendarDate(day.key);
-                  },
-                  className: "admin-dashboard__calendar-day ".concat(!day.inCurrentMonth ? 'admin-dashboard__calendar-day--outside' : '', " ").concat(isSelected ? 'admin-dashboard__calendar-day--selected' : '', " ").concat(isToday ? 'admin-dashboard__calendar-day--today' : '', " ").concat(count > 0 ? 'admin-dashboard__calendar-day--has-events' : ''),
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                    className: "admin-dashboard__calendar-day-number",
-                    children: day.date.getDate()
-                  }), count > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                    className: "admin-dashboard__calendar-day-count",
-                    children: count
-                  })]
-                }, day.key);
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__calendar-appointments",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("h4", {
-                children: ["Appointments on ", selectedCalendarDate]
-              }), calendarLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-                className: "admin-dashboard__calendar-empty",
-                children: "Loading appointments..."
-              }) : selectedDateAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-                className: "admin-dashboard__calendar-empty",
-                children: "No appointments for this date."
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("ul", {
-                className: "admin-dashboard__calendar-list",
-                children: selectedDateAppointments.map(function (appointment) {
-                  var _appointment$patient2, _appointment$doctor2;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("li", {
-                    className: "admin-dashboard__calendar-item",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-                        className: "admin-dashboard__calendar-item-time",
-                        children: appointment.appointment_time || '-'
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                        className: "admin-dashboard__calendar-item-users",
-                        children: [((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-', " with Dr. ", ((_appointment$doctor2 = appointment.doctor) === null || _appointment$doctor2 === void 0 || (_appointment$doctor2 = _appointment$doctor2.user) === null || _appointment$doctor2 === void 0 ? void 0 : _appointment$doctor2.name) || '-']
-                      })]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                      className: getStatusClass(appointment.status),
-                      children: appointment.status || 'pending'
-                    })]
-                  }, appointment.id);
-                })
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-              className: "admin-dashboard__calendar-upcoming",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h4", {
-                children: "Upcoming"
-              }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-                className: "admin-dashboard__calendar-empty",
-                children: "No upcoming appointments."
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("ul", {
-                className: "admin-dashboard__calendar-list",
-                children: upcomingAppointments.map(function (appointment) {
-                  var _appointment$patient3, _appointment$doctor3;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("li", {
-                    className: "admin-dashboard__calendar-item",
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                        className: "admin-dashboard__calendar-item-time",
-                        children: [formatDate(appointment.appointment_date), " ", appointment.appointment_time || '']
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                        className: "admin-dashboard__calendar-item-users",
-                        children: [((_appointment$patient3 = appointment.patient) === null || _appointment$patient3 === void 0 || (_appointment$patient3 = _appointment$patient3.user) === null || _appointment$patient3 === void 0 ? void 0 : _appointment$patient3.name) || '-', " with Dr. ", ((_appointment$doctor3 = appointment.doctor) === null || _appointment$doctor3 === void 0 || (_appointment$doctor3 = _appointment$doctor3.user) === null || _appointment$doctor3 === void 0 ? void 0 : _appointment$doctor3.name) || '-']
-                      })]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                      className: getStatusClass(appointment.status),
-                      children: appointment.status || 'pending'
-                    })]
-                  }, "upcoming-".concat(appointment.id));
-                })
-              })]
-            })]
-          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("span", {
+          className: "care-theme-tag",
+          children: "Healthcare Operations"
         })]
-      }), activeTab === 'activity-logs' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
-        className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__panel-title",
-          children: "ACTIVITY LOGS"
-        }), activityLogs.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-          className: "admin-dashboard__calendar-empty",
-          children: "No recent activity."
-        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("ul", {
-          className: "admin-dashboard__activity-list",
-          children: activityLogs.slice(0, 10).map(function (entry) {
-            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("li", {
-              className: "admin-dashboard__activity-item",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                className: "admin-dashboard__activity-dot admin-dashboard__activity-dot--".concat(entry.type)
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-                className: "admin-dashboard__activity-content",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-                  children: entry.message
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("small", {
-                  children: formatDateTime(entry.createdAt)
-                })]
-              })]
-            }, entry.id);
-          })
-        })]
-      }), activeTab === 'users' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__content-header",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-            children: "Users Management"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-            onClick: function onClick() {
-              return setShowUserModal(true);
-            },
-            className: "admin-dashboard__btn-add",
-            children: "+ Add User"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__filters-row",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
-            type: "text",
-            value: userSearch,
-            onChange: function onChange(e) {
-              return setUserSearch(e.target.value);
-            },
-            className: "admin-dashboard__filter-input",
-            placeholder: "Search by name or email"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: userRoleFilter,
-            onChange: function onChange(e) {
-              return setUserRoleFilter(e.target.value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "all",
-              children: "All (Patients + Doctors)"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "patient",
-              children: "Patients only"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "doctor",
-              children: "Doctors only"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: userSort,
-            onChange: function onChange(e) {
-              return setUserSort(e.target.value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "newest",
-              children: "Newest first"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "oldest",
-              children: "Oldest first"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "name_asc",
-              children: "Name A-Z"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "name_desc",
-              children: "Name Z-A"
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
-            className: "admin-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Name"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Email"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Role"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Phone"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Actions"
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
-              children: sortedUsers.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                  colSpan: "5",
-                  className: "admin-dashboard__empty-row",
-                  children: "No users found"
-                })
-              }) : sortedUsers.map(function (user) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: user.name
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: user.email
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    style: {
-                      textTransform: 'capitalize'
-                    },
-                    children: user.role
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: user.phone || 'N/A'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("td", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                      onClick: function onClick() {
-                        return handleOpenEdit(user);
-                      },
-                      className: "admin-dashboard__btn-edit",
-                      children: "Edit"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                      onClick: function onClick() {
-                        return handleDeleteUser(user.id);
-                      },
-                      className: "admin-dashboard__btn-delete",
-                      children: "Delete"
-                    })]
-                  })]
-                }, user.id);
-              })
-            })]
-          })
-        })]
-      }), activeTab === 'doctors' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__content-header",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-            children: "Doctors"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
-            type: "text",
-            value: doctorSearch,
-            onChange: function onChange(e) {
-              return setDoctorSearch(e.target.value);
-            },
-            className: "admin-dashboard__filter-input",
-            placeholder: "Search doctor by name or email"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
-            className: "admin-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Name"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Email"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Phone"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Joined"
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
-              children: filteredDoctors.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                  colSpan: "4",
-                  className: "admin-dashboard__empty-row",
-                  children: "No doctors found"
-                })
-              }) : filteredDoctors.map(function (doctorItem) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: doctorItem.name
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: doctorItem.email
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: doctorItem.phone || 'N/A'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: formatDate(doctorItem.created_at)
-                  })]
-                }, doctorItem.id);
-              })
-            })]
-          })
-        })]
-      }), activeTab === 'appointments' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__content-header",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-            children: "Appointments"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-            type: "button",
-            className: "admin-dashboard__btn-add",
-            onClick: function onClick() {
-              return handleTabChange('archive');
-            },
-            children: "Open Archive"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__filters-row",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: appointmentStatusFilter,
-            onChange: function onChange(e) {
-              var value = e.target.value;
-              setAppointmentStatusFilter(value);
-              loadAppointments(value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "all",
-              children: "All statuses"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "pending",
-              children: "Pending"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "confirmed",
-              children: "Confirmed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "completed",
-              children: "Completed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "cancelled",
-              children: "Cancelled"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "rescheduled",
-              children: "Rescheduled"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: appointmentSort,
-            onChange: function onChange(e) {
-              return setAppointmentSort(e.target.value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "date_desc",
-              children: "Date newest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "date_asc",
-              children: "Date oldest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "status_asc",
-              children: "Status A-Z"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "status_desc",
-              children: "Status Z-A"
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
-            className: "admin-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Patient"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Doctor"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Date"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Status"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Actions"
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
-              children: visibleAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                  colSpan: "6",
-                  className: "admin-dashboard__empty-row",
-                  children: "No appointments found"
-                })
-              }) : visibleAppointments.map(function (appointment) {
-                var _appointment$patient4, _appointment$doctor4;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: ((_appointment$patient4 = appointment.patient) === null || _appointment$patient4 === void 0 || (_appointment$patient4 = _appointment$patient4.user) === null || _appointment$patient4 === void 0 ? void 0 : _appointment$patient4.name) || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("td", {
-                    children: ["Dr. ", ((_appointment$doctor4 = appointment.doctor) === null || _appointment$doctor4 === void 0 || (_appointment$doctor4 = _appointment$doctor4.user) === null || _appointment$doctor4 === void 0 ? void 0 : _appointment$doctor4.name) || '-']
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: formatDate(appointment.appointment_date)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: appointment.appointment_time || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                      className: getStatusClass(appointment.status),
-                      children: appointment.status || 'pending'
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                      type: "button",
-                      className: "admin-dashboard__action-btn admin-dashboard__action-btn--archive",
-                      onClick: function onClick() {
-                        return handleArchiveAppointment(appointment.id);
-                      },
-                      children: "Archive"
-                    })
-                  })]
-                }, appointment.id);
-              })
-            })]
-          })
-        })]
-      }), activeTab === 'archive' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "admin-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__content-header",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-            children: "Archived Appointments"
-          })
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "admin-dashboard__filters-row",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: archiveStatusFilter,
-            onChange: function onChange(e) {
-              var value = e.target.value;
-              setArchiveStatusFilter(value);
-              loadArchivedAppointments(value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "all",
-              children: "All statuses"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "pending",
-              children: "Pending"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "confirmed",
-              children: "Confirmed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "completed",
-              children: "Completed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "cancelled",
-              children: "Cancelled"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "rescheduled",
-              children: "Rescheduled"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
-            value: archiveSort,
-            onChange: function onChange(e) {
-              return setArchiveSort(e.target.value);
-            },
-            className: "admin-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "date_desc",
-              children: "Date newest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "date_asc",
-              children: "Date oldest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "status_asc",
-              children: "Status A-Z"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
-              value: "status_desc",
-              children: "Status Z-A"
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-          className: "admin-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
-            className: "admin-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Patient"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Doctor"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Date"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Status"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
-                  children: "Actions"
-                })]
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
-              children: getSortedAppointments(archivedAppointments, archiveSort).length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                  colSpan: "6",
-                  className: "admin-dashboard__empty-row",
-                  children: "No archived appointments found"
-                })
-              }) : getSortedAppointments(archivedAppointments, archiveSort).map(function (appointment) {
-                var _appointment$patient5, _appointment$doctor5;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: ((_appointment$patient5 = appointment.patient) === null || _appointment$patient5 === void 0 || (_appointment$patient5 = _appointment$patient5.user) === null || _appointment$patient5 === void 0 ? void 0 : _appointment$patient5.name) || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("td", {
-                    children: ["Dr. ", ((_appointment$doctor5 = appointment.doctor) === null || _appointment$doctor5 === void 0 || (_appointment$doctor5 = _appointment$doctor5.user) === null || _appointment$doctor5 === void 0 ? void 0 : _appointment$doctor5.name) || '-']
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: formatDate(appointment.appointment_date)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: appointment.appointment_time || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
-                      className: getStatusClass(appointment.status),
-                      children: appointment.status || 'pending'
-                    })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
-                      type: "button",
-                      className: "admin-dashboard__action-btn",
-                      onClick: function onClick() {
-                        return handleUnarchiveAppointment(appointment.id);
-                      },
-                      children: "Restore"
-                    })
-                  })]
-                }, "archived-".concat(appointment.id));
-              })
-            })]
-          })
-        })]
-      }), (activeTab === 'settings' || activeTab === 'reports') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "admin-dashboard__placeholder",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
-          children: activeTab.charAt(0).toUpperCase() + activeTab.slice(1)
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-          children: "This section is available in your admin panel."
-        })]
-      })]
-    }), showEditModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+      }), activeTab === 'dashboard' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminDashboardTab__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        formatCompact: formatCompact,
+        stats: stats,
+        archivedAppointmentsCount: archivedAppointmentsCount,
+        dashboardRows: dashboardRows,
+        formatDate: formatDate,
+        getStatusClass: getStatusClass,
+        handleArchiveAppointment: handleArchiveAppointment,
+        handleTabChange: handleTabChange,
+        monthLabel: monthLabel,
+        setCalendarMonth: setCalendarMonth,
+        setSelectedCalendarDate: setSelectedCalendarDate,
+        weekdayLabels: weekdayLabels,
+        calendarDays: calendarDays,
+        selectedCalendarDate: selectedCalendarDate,
+        todayKey: todayKey,
+        appointmentCountByDate: appointmentCountByDate,
+        calendarLoading: calendarLoading,
+        selectedDateAppointments: selectedDateAppointments,
+        upcomingAppointments: upcomingAppointments
+      }), activeTab === 'activity-logs' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminActivityLogsTab__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        activityLogs: activityLogs,
+        formatDateTime: formatDateTime
+      }), activeTab === 'users' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminUsersTab__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        setShowUserModal: setShowUserModal,
+        userSearch: userSearch,
+        setUserSearch: setUserSearch,
+        userRoleFilter: userRoleFilter,
+        setUserRoleFilter: setUserRoleFilter,
+        userSort: userSort,
+        setUserSort: setUserSort,
+        sortedUsers: sortedUsers,
+        handleOpenEdit: handleOpenEdit,
+        handleDeleteUser: handleDeleteUser
+      }), activeTab === 'doctors' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminDoctorsTab__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        doctorSearch: doctorSearch,
+        setDoctorSearch: setDoctorSearch,
+        filteredDoctors: filteredDoctors,
+        formatDate: formatDate
+      }), activeTab === 'specializations' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminSpecializationsTab__WEBPACK_IMPORTED_MODULE_8__["default"], {
+        handleOpenSpecForm: handleOpenSpecForm,
+        specError: specError,
+        setSpecError: setSpecError,
+        specLoading: specLoading,
+        specializations: specializations,
+        formatDate: formatDate,
+        handleDeleteSpecialization: handleDeleteSpecialization,
+        showSpecModal: showSpecModal,
+        setShowSpecModal: setShowSpecModal,
+        editingSpec: editingSpec,
+        handleEditSpecialization: handleEditSpecialization,
+        handleCreateSpecialization: handleCreateSpecialization,
+        setEditingSpec: setEditingSpec,
+        newSpec: newSpec,
+        setNewSpec: setNewSpec
+      }), activeTab === 'appointments' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminAppointmentsTab__WEBPACK_IMPORTED_MODULE_9__["default"], {
+        handleTabChange: handleTabChange,
+        appointmentStatusFilter: appointmentStatusFilter,
+        setAppointmentStatusFilter: setAppointmentStatusFilter,
+        loadAppointments: loadAppointments,
+        appointmentSort: appointmentSort,
+        setAppointmentSort: setAppointmentSort,
+        visibleAppointments: visibleAppointments,
+        formatDate: formatDate,
+        getStatusClass: getStatusClass,
+        handleArchiveAppointment: handleArchiveAppointment
+      }), activeTab === 'archive' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminArchiveTab__WEBPACK_IMPORTED_MODULE_10__["default"], {
+        archiveStatusFilter: archiveStatusFilter,
+        setArchiveStatusFilter: setArchiveStatusFilter,
+        loadArchivedAppointments: loadArchivedAppointments,
+        archiveSort: archiveSort,
+        setArchiveSort: setArchiveSort,
+        getSortedAppointments: getSortedAppointments,
+        archivedAppointments: archivedAppointments,
+        formatDate: formatDate,
+        getStatusClass: getStatusClass,
+        handleUnarchiveAppointment: handleUnarchiveAppointment
+      }), activeTab === 'reports' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminReportsTab__WEBPACK_IMPORTED_MODULE_11__["default"], {
+        appointments: appointments,
+        archivedAppointmentsCount: archivedAppointmentsCount,
+        doctors: doctors,
+        users: users
+      }), activeTab === 'settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_tabs_AdminSettingsTab__WEBPACK_IMPORTED_MODULE_12__["default"], {})]
+    }), showEditModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("div", {
       className: "modal__overlay",
       onClick: function onClick() {
         return setShowEditModal(false);
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
         className: "modal__content",
         onClick: function onClick(e) {
           return e.stopPropagation();
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("h3", {
           children: "Edit User"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("form", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("form", {
           onSubmit: handleEditUser,
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Name"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "text",
               value: editUser.name,
               onChange: function onChange(e) {
@@ -2193,11 +1797,11 @@ function AdminDashboard() {
               },
               required: true
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Email"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "email",
               value: editUser.email,
               onChange: function onChange(e) {
@@ -2207,13 +1811,13 @@ function AdminDashboard() {
               },
               required: true
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
-              children: ["New Password ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("small", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("label", {
+              children: ["New Password ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("small", {
                 children: "(leave blank to keep current)"
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "password",
               value: editUser.password,
               onChange: function onChange(e) {
@@ -2223,17 +1827,17 @@ function AdminDashboard() {
               },
               placeholder: "Enter new password",
               minLength: 8
-            }), editUser.password && editUser.password.length < 8 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("small", {
+            }), editUser.password && editUser.password.length < 8 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("small", {
               style: {
                 color: 'red'
               },
               children: "Password must be at least 8 characters"
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Phone"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "tel",
               value: editUser.phone,
               onChange: function onChange(e) {
@@ -2242,16 +1846,16 @@ function AdminDashboard() {
                 }));
               }
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__actions",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
               type: "button",
               onClick: function onClick() {
                 return setShowEditModal(false);
               },
               className: "modal__btn-cancel",
               children: "Cancel"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
               type: "submit",
               className: "modal__btn-submit",
               children: "Save Changes"
@@ -2259,25 +1863,25 @@ function AdminDashboard() {
           })]
         })]
       })
-    }), showUserModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+    }), showUserModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("div", {
       className: "modal__overlay",
       onClick: function onClick() {
         return setShowUserModal(false);
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
         className: "modal__content",
         onClick: function onClick(e) {
           return e.stopPropagation();
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("h3", {
           children: "Create New User"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("form", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("form", {
           onSubmit: handleCreateUser,
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Name"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "text",
               value: newUser.name,
               onChange: function onChange(e) {
@@ -2287,11 +1891,11 @@ function AdminDashboard() {
               },
               required: true
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Email"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "email",
               value: newUser.email,
               onChange: function onChange(e) {
@@ -2301,11 +1905,11 @@ function AdminDashboard() {
               },
               required: true
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Password"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "password",
               value: newUser.password,
               onChange: function onChange(e) {
@@ -2315,33 +1919,33 @@ function AdminDashboard() {
               },
               required: true
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Role"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("select", {
               value: newUser.role,
               onChange: function onChange(e) {
                 return setNewUser(_objectSpread(_objectSpread({}, newUser), {}, {
                   role: e.target.value
                 }));
               },
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("option", {
                 value: "patient",
                 children: "Patient"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("option", {
                 value: "doctor",
                 children: "Doctor"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("option", {
                 value: "admin",
                 children: "Admin"
               })]
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
               children: "Phone"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
               type: "tel",
               value: newUser.phone,
               onChange: function onChange(e) {
@@ -2350,12 +1954,12 @@ function AdminDashboard() {
                 }));
               }
             })]
-          }), newUser.role === 'doctor' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), newUser.role === 'doctor' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
               className: "modal__form-group",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
                 children: "Specialization *"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("select", {
                 value: newUser.specialization_id,
                 onChange: function onChange(e) {
                   return setNewUser(_objectSpread(_objectSpread({}, newUser), {}, {
@@ -2363,21 +1967,21 @@ function AdminDashboard() {
                   }));
                 },
                 required: true,
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("option", {
                   value: "",
                   children: "Select Specialization"
                 }), specializations.map(function (spec) {
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("option", {
                     value: spec.id,
                     children: spec.name
                   }, spec.id);
                 })]
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
               className: "modal__form-group",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
                 children: "License Number *"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
                 type: "text",
                 value: newUser.license_number,
                 onChange: function onChange(e) {
@@ -2387,11 +1991,11 @@ function AdminDashboard() {
                 },
                 required: true
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
               className: "modal__form-group",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
                 children: "Years of Experience"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
                 type: "number",
                 min: "0",
                 value: newUser.years_of_experience,
@@ -2401,11 +2005,11 @@ function AdminDashboard() {
                   }));
                 }
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
               className: "modal__form-group",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
                 children: "Qualifications"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("textarea", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("textarea", {
                 value: newUser.qualifications,
                 onChange: function onChange(e) {
                   return setNewUser(_objectSpread(_objectSpread({}, newUser), {}, {
@@ -2414,11 +2018,11 @@ function AdminDashboard() {
                 },
                 rows: "3"
               })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
               className: "modal__form-group",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("label", {
                 children: "Consultation Fee"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("input", {
                 type: "number",
                 min: "0",
                 step: "0.01",
@@ -2430,16 +2034,16 @@ function AdminDashboard() {
                 }
               })]
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsxs)("div", {
             className: "modal__actions",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
               type: "button",
               onClick: function onClick() {
                 return setShowUserModal(false);
               },
               className: "modal__btn-cancel",
               children: "Cancel"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("button", {
               type: "submit",
               className: "modal__btn-submit",
               children: "Create User"
@@ -2451,6 +2055,1787 @@ function AdminDashboard() {
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminDashboard);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminActivityLogsTab.js"
+/*!********************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminActivityLogsTab.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+function AdminActivityLogsTab(_ref) {
+  var activityLogs = _ref.activityLogs,
+    formatDateTime = _ref.formatDateTime;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+    className: "admin-activity-logs-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__panel-title",
+      children: "ACTIVITY LOGS"
+    }), activityLogs.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+      className: "admin-dashboard__calendar-empty",
+      children: "No recent activity."
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("ul", {
+      className: "admin-dashboard__activity-list",
+      children: activityLogs.slice(0, 10).map(function (entry) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("li", {
+          className: "admin-dashboard__activity-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__activity-dot admin-dashboard__activity-dot--".concat(entry.type)
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "admin-dashboard__activity-content",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+              children: entry.message
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("small", {
+              children: formatDateTime(entry.createdAt)
+            })]
+          })]
+        }, entry.id);
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminActivityLogsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminAppointmentsTab.js"
+/*!********************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminAppointmentsTab.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+function AdminAppointmentsTab(_ref) {
+  var handleTabChange = _ref.handleTabChange,
+    appointmentStatusFilter = _ref.appointmentStatusFilter,
+    setAppointmentStatusFilter = _ref.setAppointmentStatusFilter,
+    loadAppointments = _ref.loadAppointments,
+    appointmentSort = _ref.appointmentSort,
+    setAppointmentSort = _ref.setAppointmentSort,
+    visibleAppointments = _ref.visibleAppointments,
+    formatDate = _ref.formatDate,
+    getStatusClass = _ref.getStatusClass,
+    handleArchiveAppointment = _ref.handleArchiveAppointment;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-appointments-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__content-header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+        children: "Appointments"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+        type: "button",
+        className: "admin-dashboard__btn-add",
+        onClick: function onClick() {
+          return handleTabChange('archive');
+        },
+        children: "Open Archive"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__filters-row",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: appointmentStatusFilter,
+        onChange: function onChange(e) {
+          var value = e.target.value;
+          setAppointmentStatusFilter(value);
+          loadAppointments(value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "all",
+          children: "All statuses"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "pending",
+          children: "Pending"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "confirmed",
+          children: "Confirmed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "completed",
+          children: "Completed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "cancelled",
+          children: "Cancelled"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "rescheduled",
+          children: "Rescheduled"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: appointmentSort,
+        onChange: function onChange(e) {
+          return setAppointmentSort(e.target.value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "date_desc",
+          children: "Date newest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "date_asc",
+          children: "Date oldest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "status_asc",
+          children: "Status A-Z"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "status_desc",
+          children: "Status Z-A"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__table-container",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("table", {
+        className: "admin-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Patient"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Doctor"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Date"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Time"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Status"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Actions"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tbody", {
+          children: visibleAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+              colSpan: "6",
+              className: "admin-dashboard__empty-row",
+              children: "No appointments found"
+            })
+          }) : visibleAppointments.map(function (appointment) {
+            var _appointment$patient, _appointment$doctor;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: ((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("td", {
+                children: ["Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: formatDate(appointment.appointment_date)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: appointment.appointment_time || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                  className: getStatusClass(appointment.status),
+                  children: appointment.status || 'pending'
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                  type: "button",
+                  className: "admin-dashboard__action-btn admin-dashboard__action-btn--archive",
+                  onClick: function onClick() {
+                    return handleArchiveAppointment(appointment.id);
+                  },
+                  children: "Archive"
+                })
+              })]
+            }, appointment.id);
+          })
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminAppointmentsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminArchiveTab.js"
+/*!***************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminArchiveTab.js ***!
+  \***************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+function AdminArchiveTab(_ref) {
+  var archiveStatusFilter = _ref.archiveStatusFilter,
+    setArchiveStatusFilter = _ref.setArchiveStatusFilter,
+    loadArchivedAppointments = _ref.loadArchivedAppointments,
+    archiveSort = _ref.archiveSort,
+    setArchiveSort = _ref.setArchiveSort,
+    getSortedAppointments = _ref.getSortedAppointments,
+    archivedAppointments = _ref.archivedAppointments,
+    formatDate = _ref.formatDate,
+    getStatusClass = _ref.getStatusClass,
+    handleUnarchiveAppointment = _ref.handleUnarchiveAppointment;
+  var visibleArchived = getSortedAppointments(archivedAppointments, archiveSort);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-archive-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__content-header",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+        children: "Archived Appointments"
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__filters-row",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: archiveStatusFilter,
+        onChange: function onChange(e) {
+          var value = e.target.value;
+          setArchiveStatusFilter(value);
+          loadArchivedAppointments(value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "all",
+          children: "All statuses"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "pending",
+          children: "Pending"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "confirmed",
+          children: "Confirmed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "completed",
+          children: "Completed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "cancelled",
+          children: "Cancelled"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "rescheduled",
+          children: "Rescheduled"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: archiveSort,
+        onChange: function onChange(e) {
+          return setArchiveSort(e.target.value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "date_desc",
+          children: "Date newest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "date_asc",
+          children: "Date oldest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "status_asc",
+          children: "Status A-Z"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "status_desc",
+          children: "Status Z-A"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__table-container",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("table", {
+        className: "admin-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Patient"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Doctor"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Date"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Time"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Status"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Actions"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tbody", {
+          children: visibleArchived.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+              colSpan: "6",
+              className: "admin-dashboard__empty-row",
+              children: "No archived appointments found"
+            })
+          }) : visibleArchived.map(function (appointment) {
+            var _appointment$patient, _appointment$doctor;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: ((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("td", {
+                children: ["Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: formatDate(appointment.appointment_date)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: appointment.appointment_time || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                  className: getStatusClass(appointment.status),
+                  children: appointment.status || 'pending'
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                  type: "button",
+                  className: "admin-dashboard__action-btn",
+                  onClick: function onClick() {
+                    return handleUnarchiveAppointment(appointment.id);
+                  },
+                  children: "Restore"
+                })
+              })]
+            }, "archived-".concat(appointment.id));
+          })
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminArchiveTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminDashboardTab.js"
+/*!*****************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminDashboardTab.js ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+function AdminDashboardTab(_ref) {
+  var formatCompact = _ref.formatCompact,
+    stats = _ref.stats,
+    archivedAppointmentsCount = _ref.archivedAppointmentsCount,
+    dashboardRows = _ref.dashboardRows,
+    formatDate = _ref.formatDate,
+    getStatusClass = _ref.getStatusClass,
+    handleArchiveAppointment = _ref.handleArchiveAppointment,
+    handleTabChange = _ref.handleTabChange,
+    monthLabel = _ref.monthLabel,
+    setCalendarMonth = _ref.setCalendarMonth,
+    setSelectedCalendarDate = _ref.setSelectedCalendarDate,
+    weekdayLabels = _ref.weekdayLabels,
+    calendarDays = _ref.calendarDays,
+    selectedCalendarDate = _ref.selectedCalendarDate,
+    todayKey = _ref.todayKey,
+    appointmentCountByDate = _ref.appointmentCountByDate,
+    calendarLoading = _ref.calendarLoading,
+    selectedDateAppointments = _ref.selectedDateAppointments,
+    upcomingAppointments = _ref.upcomingAppointments;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    showSchedulingPanel = _useState2[0],
+    setShowSchedulingPanel = _useState2[1];
+  var essentialRows = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var priorityRows = dashboardRows.filter(function (appointment) {
+      return ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase());
+    });
+    if (priorityRows.length > 0) {
+      return priorityRows.slice(0, 3);
+    }
+    return dashboardRows.slice(0, 3);
+  }, [dashboardRows]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-dashboard-tab",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__stats-grid admin-dashboard__stats-grid--four",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-title",
+          children: "TOTAL USERS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-value",
+          children: formatCompact(stats.total_users)
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-subtitle",
+          children: "Total Users"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-footer",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__kpi-trend",
+            children: "+12% last week"
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-title",
+          children: "PENDING APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-value",
+          children: stats.pending_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-subtitle",
+          children: "Pending"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-footer",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__kpi-trend admin-dashboard__kpi-trend--orange",
+            children: "+55% last week"
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-title",
+          children: "COMPLETED APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-value",
+          children: stats.completed_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-subtitle",
+          children: "Completed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-footer",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__kpi-trend admin-dashboard__kpi-trend--green",
+            children: "+15% last week"
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-title",
+          children: "ARCHIVED APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-value",
+          children: archivedAppointmentsCount
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-subtitle",
+          children: "Admin archive records"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__kpi-footer",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__kpi-trend",
+            children: "Managed archive"
+          })
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+      className: "admin-dashboard__content-card admin-dashboard-tab__quick-actions-card",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "admin-dashboard__panel-title",
+        children: "ADMIN ACTIONS"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard-tab__quick-actions",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "admin-dashboard-tab__quick-action-btn",
+          onClick: function onClick() {
+            return handleTabChange('appointments');
+          },
+          children: "Manage Appointments"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "admin-dashboard-tab__quick-action-btn",
+          onClick: function onClick() {
+            return handleTabChange('users');
+          },
+          children: "Manage Users"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "admin-dashboard-tab__quick-action-btn",
+          onClick: function onClick() {
+            return handleTabChange('reports');
+          },
+          children: "Open Reports"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "admin-dashboard-tab__quick-action-btn admin-dashboard-tab__quick-action-btn--secondary",
+          onClick: function onClick() {
+            return setShowSchedulingPanel(function (previous) {
+              return !previous;
+            });
+          },
+          children: showSchedulingPanel ? 'Hide Scheduling Panel' : 'Show Scheduling Panel'
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__content-grid admin-dashboard-tab__content-grid",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+        className: "admin-dashboard__content-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__panel-title",
+          children: "PRIORITY APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__table-container",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("table", {
+            className: "admin-dashboard__table admin-dashboard__table--dashboard",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("thead", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "PATIENT NAME"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "DOCTOR"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "DATE"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "TIME"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "STATUS"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+                  children: "ACTIONS"
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tbody", {
+              children: essentialRows.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                  colSpan: "6",
+                  className: "admin-dashboard__empty-row",
+                  children: "No priority appointments"
+                })
+              }) : essentialRows.map(function (apt) {
+                var _apt$patient, _apt$doctor;
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                    children: ((_apt$patient = apt.patient) === null || _apt$patient === void 0 || (_apt$patient = _apt$patient.user) === null || _apt$patient === void 0 ? void 0 : _apt$patient.name) || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("td", {
+                    children: ["Dr. ", ((_apt$doctor = apt.doctor) === null || _apt$doctor === void 0 || (_apt$doctor = _apt$doctor.user) === null || _apt$doctor === void 0 ? void 0 : _apt$doctor.name) || '-']
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                    children: formatDate(apt.appointment_date)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                    children: apt.time || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                      className: getStatusClass(apt.status),
+                      children: apt.status || 'pending'
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                      type: "button",
+                      className: "admin-dashboard__action-btn admin-dashboard__action-btn--archive",
+                      onClick: function onClick() {
+                        return handleArchiveAppointment(apt.id);
+                      },
+                      children: "Archive"
+                    })
+                  })]
+                }, apt.id);
+              })
+            })]
+          })
+        })]
+      }), showSchedulingPanel && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("section", {
+        className: "admin-dashboard__calendar-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__calendar-header",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+            children: monthLabel
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "admin-dashboard__calendar-nav",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+              type: "button",
+              className: "admin-dashboard__calendar-nav-btn",
+              onClick: function onClick() {
+                return setCalendarMonth(function (prev) {
+                  return new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
+                });
+              },
+              children: "\u2039"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+              type: "button",
+              className: "admin-dashboard__calendar-nav-btn",
+              onClick: function onClick() {
+                var now = new Date();
+                setCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+                setSelectedCalendarDate(now.toISOString().slice(0, 10));
+              },
+              children: "Today"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+              type: "button",
+              className: "admin-dashboard__calendar-nav-btn",
+              onClick: function onClick() {
+                return setCalendarMonth(function (prev) {
+                  return new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
+                });
+              },
+              children: "\u203A"
+            })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__calendar-weekdays",
+          children: weekdayLabels.map(function (day) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "admin-dashboard__calendar-weekday",
+              children: day
+            }, day);
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+          className: "admin-dashboard__calendar-grid",
+          children: calendarDays.map(function (day) {
+            var isSelected = day.key === selectedCalendarDate;
+            var isToday = day.key === todayKey;
+            var count = appointmentCountByDate[day.key] || 0;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("button", {
+              type: "button",
+              onClick: function onClick() {
+                return setSelectedCalendarDate(day.key);
+              },
+              className: "admin-dashboard__calendar-day ".concat(!day.inCurrentMonth ? 'admin-dashboard__calendar-day--outside' : '', " ").concat(isSelected ? 'admin-dashboard__calendar-day--selected' : '', " ").concat(isToday ? 'admin-dashboard__calendar-day--today' : '', " ").concat(count > 0 ? 'admin-dashboard__calendar-day--has-events' : ''),
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                className: "admin-dashboard__calendar-day-number",
+                children: day.date.getDate()
+              }), count > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                className: "admin-dashboard__calendar-day-count",
+                children: count
+              })]
+            }, day.key);
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__calendar-appointments",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("h4", {
+            children: ["Appointments on ", selectedCalendarDate]
+          }), calendarLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+            className: "admin-dashboard__calendar-empty",
+            children: "Loading appointments..."
+          }) : selectedDateAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+            className: "admin-dashboard__calendar-empty",
+            children: "No appointments for this date."
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("ul", {
+            className: "admin-dashboard__calendar-list",
+            children: selectedDateAppointments.map(function (appointment) {
+              var _appointment$patient, _appointment$doctor;
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("li", {
+                className: "admin-dashboard__calendar-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                    className: "admin-dashboard__calendar-item-time",
+                    children: appointment.appointment_time || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "admin-dashboard__calendar-item-users",
+                    children: [((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-', " with Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                  className: getStatusClass(appointment.status),
+                  children: appointment.status || 'pending'
+                })]
+              }, appointment.id);
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__calendar-upcoming",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+            children: "Upcoming"
+          }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+            className: "admin-dashboard__calendar-empty",
+            children: "No upcoming appointments."
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("ul", {
+            className: "admin-dashboard__calendar-list",
+            children: upcomingAppointments.map(function (appointment) {
+              var _appointment$patient2, _appointment$doctor2;
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("li", {
+                className: "admin-dashboard__calendar-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "admin-dashboard__calendar-item-time",
+                    children: [formatDate(appointment.appointment_date), " ", appointment.appointment_time || '']
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+                    className: "admin-dashboard__calendar-item-users",
+                    children: [((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-', " with Dr. ", ((_appointment$doctor2 = appointment.doctor) === null || _appointment$doctor2 === void 0 || (_appointment$doctor2 = _appointment$doctor2.user) === null || _appointment$doctor2 === void 0 ? void 0 : _appointment$doctor2.name) || '-']
+                  })]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+                  className: getStatusClass(appointment.status),
+                  children: appointment.status || 'pending'
+                })]
+              }, "upcoming-".concat(appointment.id));
+            })
+          })]
+        })]
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminDashboardTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminDoctorsTab.js"
+/*!***************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminDoctorsTab.js ***!
+  \***************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+function AdminDoctorsTab(_ref) {
+  var doctorSearch = _ref.doctorSearch,
+    setDoctorSearch = _ref.setDoctorSearch,
+    filteredDoctors = _ref.filteredDoctors,
+    formatDate = _ref.formatDate;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-doctors-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__content-header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+        children: "Doctors"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+        type: "text",
+        value: doctorSearch,
+        onChange: function onChange(e) {
+          return setDoctorSearch(e.target.value);
+        },
+        className: "admin-dashboard__filter-input",
+        placeholder: "Search doctor by name or email"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__table-container",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("table", {
+        className: "admin-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Name"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Email"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Phone"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Joined"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tbody", {
+          children: filteredDoctors.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+              colSpan: "4",
+              className: "admin-dashboard__empty-row",
+              children: "No doctors found"
+            })
+          }) : filteredDoctors.map(function (doctorItem) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: doctorItem.name
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: doctorItem.email
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: doctorItem.phone || 'N/A'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: formatDate(doctorItem.created_at)
+              })]
+            }, doctorItem.id);
+          })
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminDoctorsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminReportsTab.js"
+/*!***************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminReportsTab.js ***!
+  \***************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+function AdminReportsTab(_ref) {
+  var appointments = _ref.appointments,
+    archivedAppointmentsCount = _ref.archivedAppointmentsCount,
+    doctors = _ref.doctors,
+    users = _ref.users;
+  var completedCount = appointments.filter(function (appointment) {
+    return appointment.status === 'completed';
+  }).length;
+  var pendingCount = appointments.filter(function (appointment) {
+    return appointment.status === 'pending';
+  }).length;
+  var confirmedCount = appointments.filter(function (appointment) {
+    return appointment.status === 'confirmed';
+  }).length;
+  var metricCards = [{
+    label: 'Total Appointments',
+    value: appointments.length + archivedAppointmentsCount,
+    tone: 'neutral'
+  }, {
+    label: 'Completed',
+    value: completedCount,
+    tone: 'success'
+  }, {
+    label: 'Pending',
+    value: pendingCount,
+    tone: 'warning'
+  }, {
+    label: 'Confirmed',
+    value: confirmedCount,
+    tone: 'info'
+  }];
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-reports-tab admin-dashboard__reports-container",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+      className: "admin-reports-tab__title",
+      children: "Reports & Analytics"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__stats-grid admin-reports-tab__stats-grid",
+      children: metricCards.map(function (metric) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__stat-card",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "admin-dashboard__stat-label",
+            children: metric.label
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+            className: "admin-dashboard__stat-value admin-reports-tab__metric-value admin-reports-tab__metric-value--".concat(metric.tone),
+            children: metric.value
+          })]
+        }, metric.label);
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__report-section",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+        children: "Appointment Distribution by Status"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "admin-dashboard__status-breakdown",
+        children: ['completed', 'confirmed', 'pending', 'cancelled', 'rescheduled'].map(function (status) {
+          var count = appointments.filter(function (a) {
+            return a.status === status;
+          }).length;
+          var total = appointments.length || 1;
+          var percentage = Math.round(count / total * 100);
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "admin-dashboard__status-row",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+              className: "admin-dashboard__status-name",
+              children: status.charAt(0).toUpperCase() + status.slice(1)
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+              className: "admin-dashboard__status-bar",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+                className: "admin-dashboard__status-bar-fill",
+                style: {
+                  width: "".concat(percentage, "%"),
+                  background: status === 'completed' ? 'var(--admin-reports-success, #2c8a63)' : status === 'confirmed' ? 'var(--admin-reports-info, #3d6f9f)' : status === 'pending' ? 'var(--admin-reports-warning, #b97a18)' : status === 'cancelled' ? 'var(--admin-reports-danger, #c45145)' : 'var(--admin-reports-muted, #8091a3)'
+                }
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "admin-dashboard__status-percent",
+              children: [percentage, "% (", count, ")"]
+            })]
+          }, status);
+        })
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__report-section",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+        children: "Top Doctors by Appointments"
+      }), doctors.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+        className: "admin-dashboard__empty-note",
+        children: "No doctor data available."
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "admin-dashboard__top-doctors",
+        children: doctors.map(function (doctor) {
+          return _objectSpread(_objectSpread({}, doctor), {}, {
+            appointmentCount: appointments.filter(function (a) {
+              return a.doctor_id === doctor.id;
+            }).length
+          });
+        }).sort(function (a, b) {
+          return b.appointmentCount - a.appointmentCount;
+        }).slice(0, 5).map(function (doctor, index) {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+            className: "admin-dashboard__doctor-row",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "admin-dashboard__rank",
+              children: ["#", index + 1]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+              className: "admin-dashboard__doctor-name",
+              children: doctor.name
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+              className: "admin-dashboard__doctor-count",
+              children: [doctor.appointmentCount, " appointments"]
+            })]
+          }, doctor.id);
+        })
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__report-section",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+        children: "User Statistics"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "admin-dashboard__user-stats",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__user-stat-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-label",
+            children: "Total Users"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-value",
+            children: users.length
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__user-stat-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-label",
+            children: "Patients"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-value",
+            children: users.filter(function (u) {
+              return u.role === 'patient';
+            }).length
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__user-stat-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-label",
+            children: "Doctors"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-value",
+            children: users.filter(function (u) {
+              return u.role === 'doctor';
+            }).length
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+          className: "admin-dashboard__user-stat-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-label",
+            children: "Admins"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+            className: "admin-dashboard__user-stat-value",
+            children: users.filter(function (u) {
+              return u.role === 'admin';
+            }).length
+          })]
+        })]
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminReportsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminSettingsTab.js"
+/*!****************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminSettingsTab.js ***!
+  \****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../api/axios */ "./resources/js/api/axios.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+var DEFAULT_SETTINGS = {
+  notification_settings: {
+    email_appointment_reminder: true,
+    email_appointment_status_update: true
+  },
+  display_settings: {
+    theme: 'light',
+    language: 'en',
+    date_format: 'MM/DD/YYYY',
+    time_format: '12h'
+  },
+  role_specific_settings: {
+    email_notifications_enabled: true,
+    system_alerts_enabled: true,
+    api_activity_alerts: true,
+    report_generation_frequency: 'weekly',
+    system_log_retention_days: 90
+  }
+};
+function AdminSettingsTab() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(DEFAULT_SETTINGS),
+    _useState2 = _slicedToArray(_useState, 2),
+    settings = _useState2[0],
+    setSettings = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    saving = _useState6[0],
+    setSaving = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState8 = _slicedToArray(_useState7, 2),
+    error = _useState8[0],
+    setError = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    success = _useState0[0],
+    setSuccess = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('system'),
+    _useState10 = _slicedToArray(_useState1, 2),
+    activeSection = _useState10[0],
+    setActiveSection = _useState10[1];
+  var loadSettings = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var response, incoming, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          _context.p = 0;
+          setLoading(true);
+          _context.n = 1;
+          return _api_axios__WEBPACK_IMPORTED_MODULE_1__["default"].get('/admin/settings');
+        case 1:
+          response = _context.v;
+          if (response.data.success) {
+            incoming = response.data.data || {};
+            setSettings({
+              notification_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.notification_settings), incoming.notification_settings || {}),
+              display_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.display_settings), incoming.display_settings || {}),
+              role_specific_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.role_specific_settings), incoming.role_specific_settings || {})
+            });
+          }
+          _context.n = 3;
+          break;
+        case 2:
+          _context.p = 2;
+          _t = _context.v;
+          console.error('Failed to load settings:', _t);
+          setError('Unable to load your settings. Please try again.');
+        case 3:
+          _context.p = 3;
+          setLoading(false);
+          return _context.f(3);
+        case 4:
+          return _context.a(2);
+      }
+    }, _callee, null, [[0, 2, 3, 4]]);
+  })), []);
+  var handleSaveSettings = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(section) {
+      var updatePayload, response, _err$response, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            _context2.p = 0;
+            setSaving(true);
+            setError('');
+            setSuccess('');
+            updatePayload = section === 'notifications' ? {
+              notification_settings: settings.notification_settings
+            } : section === 'display' ? {
+              display_settings: settings.display_settings
+            } : {
+              role_specific_settings: settings.role_specific_settings
+            };
+            _context2.n = 1;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_1__["default"].put('/admin/settings', updatePayload);
+          case 1:
+            response = _context2.v;
+            if (response.data.success) {
+              setSuccess('Settings saved successfully!');
+              setTimeout(function () {
+                return setSuccess('');
+              }, 3000);
+            }
+            _context2.n = 3;
+            break;
+          case 2:
+            _context2.p = 2;
+            _t2 = _context2.v;
+            setError(((_err$response = _t2.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save settings');
+          case 3:
+            _context2.p = 3;
+            setSaving(false);
+            return _context2.f(3);
+          case 4:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[0, 2, 3, 4]]);
+    }));
+    return function handleSaveSettings(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var handleToggle = function handleToggle(section, key) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, !prev[section][key]))));
+    });
+  };
+  var handleInputChange = function handleInputChange(section, key, value) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, value))));
+    });
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadSettings();
+  }, [loadSettings]);
+  if (loading) return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+    className: "admin-settings-tab admin-dashboard__placeholder",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+      children: "Loading settings..."
+    })
+  });
+  var NavButton = function NavButton(_ref3) {
+    var sec = _ref3.section,
+      icon = _ref3.icon,
+      label = _ref3.label;
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+      className: "settings-nav__item ".concat(activeSection === sec ? 'settings-nav__item--active' : ''),
+      onClick: function onClick() {
+        return setActiveSection(sec);
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+        className: "settings-nav__icon",
+        children: icon
+      }), label]
+    });
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+    className: "admin-settings-tab",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "settings-container",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "settings-sidebar",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("nav", {
+          className: "settings-nav",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(NavButton, {
+            section: "system",
+            icon: "\u2699\uFE0F",
+            label: "System"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(NavButton, {
+            section: "notifications",
+            icon: "\uD83D\uDD14",
+            label: "Notifications"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(NavButton, {
+            section: "display",
+            icon: "\uD83C\uDFA8",
+            label: "Display"
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "settings-content",
+        children: [error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "alert alert--error",
+          role: "alert",
+          children: error
+        }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "alert alert--success",
+          role: "alert",
+          children: success
+        }), activeSection === 'system' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "System Settings"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Configure system-wide settings and preferences."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.role_specific_settings.email_notifications_enabled,
+                onChange: function onChange() {
+                  return handleToggle('role_specific_settings', 'email_notifications_enabled');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Enable email notifications"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.role_specific_settings.system_alerts_enabled,
+                onChange: function onChange() {
+                  return handleToggle('role_specific_settings', 'system_alerts_enabled');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Enable system alerts"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.role_specific_settings.api_activity_alerts,
+                onChange: function onChange() {
+                  return handleToggle('role_specific_settings', 'api_activity_alerts');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Enable API activity alerts"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              htmlFor: "report_freq",
+              className: "settings-label",
+              children: "Report Generation Frequency"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+              id: "report_freq",
+              className: "settings-select",
+              value: settings.role_specific_settings.report_generation_frequency,
+              onChange: function onChange(e) {
+                return handleInputChange('role_specific_settings', 'report_generation_frequency', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "daily",
+                children: "Daily"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "weekly",
+                children: "Weekly"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "monthly",
+                children: "Monthly"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              htmlFor: "log_retention",
+              className: "settings-label",
+              children: "System Log Retention (Days)"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+              id: "log_retention",
+              type: "number",
+              className: "settings-input",
+              min: "1",
+              max: "365",
+              value: settings.role_specific_settings.system_log_retention_days,
+              onChange: function onChange(e) {
+                return handleInputChange('role_specific_settings', 'system_log_retention_days', e.target.value);
+              }
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('system');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Settings'
+          })]
+        }), activeSection === 'notifications' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Notification Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_reminder,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_reminder');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment reminders"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_status_update,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_status_update');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment status updates"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('notifications');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'display' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Display Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              htmlFor: "theme",
+              className: "settings-label",
+              children: "Theme"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+              id: "theme",
+              className: "settings-select",
+              value: settings.display_settings.theme,
+              onChange: function onChange(e) {
+                return handleInputChange('display_settings', 'theme', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "light",
+                children: "Light"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "dark",
+                children: "Dark"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              htmlFor: "language",
+              className: "settings-label",
+              children: "Language"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+              id: "language",
+              className: "settings-select",
+              value: settings.display_settings.language,
+              onChange: function onChange(e) {
+                return handleInputChange('display_settings', 'language', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "en",
+                children: "English"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "es",
+                children: "Espa\xF1ol"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+                value: "fr",
+                children: "Fran\xE7ais"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('display');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        })]
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminSettingsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminSpecializationsTab.js"
+/*!***********************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminSpecializationsTab.js ***!
+  \***********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+
+
+
+function AdminSpecializationsTab(_ref) {
+  var handleOpenSpecForm = _ref.handleOpenSpecForm,
+    specError = _ref.specError,
+    setSpecError = _ref.setSpecError,
+    specLoading = _ref.specLoading,
+    specializations = _ref.specializations,
+    formatDate = _ref.formatDate,
+    handleDeleteSpecialization = _ref.handleDeleteSpecialization,
+    showSpecModal = _ref.showSpecModal,
+    setShowSpecModal = _ref.setShowSpecModal,
+    editingSpec = _ref.editingSpec,
+    handleEditSpecialization = _ref.handleEditSpecialization,
+    handleCreateSpecialization = _ref.handleCreateSpecialization,
+    setEditingSpec = _ref.setEditingSpec,
+    newSpec = _ref.newSpec,
+    setNewSpec = _ref.setNewSpec;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "admin-specializations-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "admin-dashboard__content-header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+        children: "Specializations"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+        type: "button",
+        className: "admin-dashboard__btn-create",
+        onClick: function onClick() {
+          return handleOpenSpecForm();
+        },
+        children: "+ New Specialization"
+      })]
+    }), specError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+      variant: "danger",
+      closeable: true,
+      onClose: function onClose() {
+        return setSpecError('');
+      },
+      children: specError
+    }), specLoading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      style: {
+        padding: '40px',
+        textAlign: 'center'
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.LoadingSpinner, {
+        size: "lg",
+        message: "Loading specializations..."
+      })
+    }) : specializations.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+      className: "admin-dashboard__empty-note",
+      children: "No specializations found."
+    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "admin-dashboard__table-container",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+        className: "admin-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+              children: "Name"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+              children: "Description"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+              children: "Created"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+              children: "Actions"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+          children: specializations.map(function (spec) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+                  children: spec.name
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                children: spec.description || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                children: formatDate(spec.created_at)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  className: "admin-dashboard__action-buttons",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                    type: "button",
+                    className: "admin-dashboard__btn-edit",
+                    onClick: function onClick() {
+                      return handleOpenSpecForm(spec);
+                    },
+                    children: "Edit"
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                    type: "button",
+                    className: "admin-dashboard__btn-delete",
+                    onClick: function onClick() {
+                      return handleDeleteSpecialization(spec.id);
+                    },
+                    children: "Delete"
+                  })]
+                })
+              })]
+            }, spec.id);
+          })
+        })]
+      })
+    }), showSpecModal && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+      className: "modal__overlay",
+      onClick: function onClick() {
+        return setShowSpecModal(false);
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "modal__content",
+        onClick: function onClick(e) {
+          return e.stopPropagation();
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: editingSpec ? 'Edit Specialization' : 'New Specialization'
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
+          onSubmit: editingSpec ? handleEditSpecialization : handleCreateSpecialization,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "modal__form-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              children: "Specialization Name"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+              type: "text",
+              value: editingSpec ? editingSpec.name : newSpec.name,
+              onChange: function onChange(e) {
+                return editingSpec ? setEditingSpec(_objectSpread(_objectSpread({}, editingSpec), {}, {
+                  name: e.target.value
+                })) : setNewSpec(_objectSpread(_objectSpread({}, newSpec), {}, {
+                  name: e.target.value
+                }));
+              },
+              placeholder: "e.g., Cardiology",
+              required: true
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "modal__form-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+              children: "Description"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", {
+              rows: "3",
+              value: editingSpec ? editingSpec.description : newSpec.description,
+              onChange: function onChange(e) {
+                return editingSpec ? setEditingSpec(_objectSpread(_objectSpread({}, editingSpec), {}, {
+                  description: e.target.value
+                })) : setNewSpec(_objectSpread(_objectSpread({}, newSpec), {}, {
+                  description: e.target.value
+                }));
+              },
+              placeholder: "Brief description"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "modal__button-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              onClick: function onClick() {
+                return setShowSpecModal(false);
+              },
+              className: "modal__btn-cancel",
+              children: "Cancel"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "submit",
+              className: "modal__btn-submit",
+              children: editingSpec ? 'Update' : 'Create'
+            })]
+          })]
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminSpecializationsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Admin/tabs/AdminUsersTab.js"
+/*!*************************************************************!*\
+  !*** ./resources/js/components/Admin/tabs/AdminUsersTab.js ***!
+  \*************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+function AdminUsersTab(_ref) {
+  var setShowUserModal = _ref.setShowUserModal,
+    userSearch = _ref.userSearch,
+    setUserSearch = _ref.setUserSearch,
+    userRoleFilter = _ref.userRoleFilter,
+    setUserRoleFilter = _ref.setUserRoleFilter,
+    userSort = _ref.userSort,
+    setUserSort = _ref.setUserSort,
+    sortedUsers = _ref.sortedUsers,
+    handleOpenEdit = _ref.handleOpenEdit,
+    handleDeleteUser = _ref.handleDeleteUser;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: "admin-users-tab admin-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__content-header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+        children: "Users Management"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+        onClick: function onClick() {
+          return setShowUserModal(true);
+        },
+        className: "admin-dashboard__btn-add",
+        children: "+ Add User"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "admin-dashboard__filters-row",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", {
+        type: "text",
+        value: userSearch,
+        onChange: function onChange(e) {
+          return setUserSearch(e.target.value);
+        },
+        className: "admin-dashboard__filter-input",
+        placeholder: "Search by name or email"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: userRoleFilter,
+        onChange: function onChange(e) {
+          return setUserRoleFilter(e.target.value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "all",
+          children: "All (Patients + Doctors)"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "patient",
+          children: "Patients only"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "doctor",
+          children: "Doctors only"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("select", {
+        value: userSort,
+        onChange: function onChange(e) {
+          return setUserSort(e.target.value);
+        },
+        className: "admin-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "newest",
+          children: "Newest first"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "oldest",
+          children: "Oldest first"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "name_asc",
+          children: "Name A-Z"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("option", {
+          value: "name_desc",
+          children: "Name Z-A"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "admin-dashboard__table-container",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("table", {
+        className: "admin-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Name"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Email"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Role"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Phone"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("th", {
+              children: "Actions"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tbody", {
+          children: sortedUsers.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("tr", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+              colSpan: "5",
+              className: "admin-dashboard__empty-row",
+              children: "No users found"
+            })
+          }) : sortedUsers.map(function (user) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: user.name
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: user.email
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                style: {
+                  textTransform: 'capitalize'
+                },
+                children: user.role
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("td", {
+                children: user.phone || 'N/A'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("td", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                  onClick: function onClick() {
+                    return handleOpenEdit(user);
+                  },
+                  className: "admin-dashboard__btn-edit",
+                  children: "Edit"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+                  onClick: function onClick() {
+                    return handleDeleteUser(user.id);
+                  },
+                  className: "admin-dashboard__btn-delete",
+                  children: "Delete"
+                })]
+              })]
+            }, user.id);
+          })
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AdminUsersTab);
 
 /***/ },
 
@@ -2469,7 +3854,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -2480,6 +3866,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
 
 
 
@@ -2540,81 +3927,75 @@ function Login() {
       return _ref.apply(this, arguments);
     };
   }();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-    className: "login-page",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-      className: "login-page__container",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "login-page__header",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h1", {
-          children: "Healthcare Appointment System"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+    className: "auth-screen",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_3__.Card, {
+      variant: "elevated",
+      className: "auth-screen__card auth-screen__card--sm",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "auth-screen__header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
+          children: "HealthCare"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
           children: "Login to your account"
         })]
-      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-        className: "login-page__error",
+      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_3__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setError('');
+        },
         children: error
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("form", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("form", {
         onSubmit: handleSubmit,
-        className: "login-page__form",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
-            children: "Username"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
-            type: "text",
-            value: loginValue,
-            onChange: function onChange(e) {
-              return setLoginValue(e.target.value);
-            },
-            placeholder: "Enter your username",
-            required: true
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
-            children: "Password"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
-            type: "password",
-            value: password,
-            onChange: function onChange(e) {
-              return setPassword(e.target.value);
-            },
-            required: true
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+        className: "auth-screen__form",
+        "aria-label": "Login form",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_3__.FormField, {
+          label: "Username or Email",
+          type: "text",
+          name: "login",
+          value: loginValue,
+          onChange: function onChange(e) {
+            return setLoginValue(e.target.value);
+          },
+          placeholder: "Enter your username or email",
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_3__.FormField, {
+          label: "Password",
+          type: "password",
+          value: password,
+          onChange: function onChange(e) {
+            return setPassword(e.target.value);
+          },
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_3__.Button, {
           type: "submit",
+          variant: "primary",
+          size: "lg",
+          fullWidth: true,
+          loading: loading,
           disabled: loading,
-          className: "login-page__submit",
           children: loading ? 'Logging in...' : 'Login'
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "login-page__footer",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("p", {
-          children: ["Don't have an account?", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "auth-screen__footer",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+          children: ["Don't have an account?", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
             to: "/register",
+            className: "auth-screen__link",
             children: "Register here"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          style: {
-            marginTop: '20px',
-            padding: '15px',
-            backgroundColor: '#e3f2fd',
-            borderRadius: '4px'
-          },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-            style: {
-              margin: 0,
-              fontSize: '12px',
-              fontWeight: 'bold'
-            },
-            children: "Demo Credentials:"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-            style: {
-              margin: '5px 0 0',
-              fontSize: '11px'
-            },
-            children: "Admin: admin@healthapp.com / password"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("details", {
+          className: "auth-screen__details",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("summary", {
+            children: "Demo Credentials"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+            className: "auth-screen__credentials",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+              children: "\uD83D\uDC64 Admin: admin@healthapp.com"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+              children: "\uD83D\uDD12 Password: password"
+            })]
           })]
         })]
       })]
@@ -2641,7 +4022,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -2658,6 +4040,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
 
 
 
@@ -2787,170 +4170,152 @@ function Register() {
       return _ref2.apply(this, arguments);
     };
   }();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-    className: "login-page",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-      className: "login-page__container",
-      style: {
-        maxWidth: '500px'
-      },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "login-page__header",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
-          children: "Healthcare Appointment System"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+    className: "auth-screen",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_4__.Card, {
+      variant: "elevated",
+      className: "auth-screen__card auth-screen__card--md",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+        className: "auth-screen__header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h1", {
+          children: "HealthCare"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
           children: "Create a new account"
         })]
-      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "login-page__error",
+      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setError('');
+        },
         children: error
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("form", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("form", {
         onSubmit: handleSubmit,
-        className: "login-page__form",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Username"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "text",
-            name: "name",
-            value: formData.name,
-            onChange: handleChange,
-            required: true,
-            placeholder: "Choose a username"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Password"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "password",
-            name: "password",
-            value: formData.password,
-            onChange: handleChange,
-            required: true
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Confirm Password"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "password",
-            name: "password_confirmation",
-            value: formData.password_confirmation,
-            onChange: handleChange,
-            required: true
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        className: "auth-screen__form",
+        "aria-label": "Registration form",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Username",
+          type: "text",
+          name: "name",
+          value: formData.name,
+          onChange: handleChange,
+          placeholder: "Choose a username",
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Password",
+          type: "password",
+          name: "password",
+          value: formData.password,
+          onChange: handleChange,
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Confirm Password",
+          type: "password",
+          name: "password_confirmation",
+          value: formData.password_confirmation,
+          onChange: handleChange,
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Role"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "role",
             value: formData.role,
             onChange: handleChange,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            className: "auth-screen__select",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "patient",
               children: "Patient"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "doctor",
               children: "Doctor"
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Phone"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "tel",
-            name: "phone",
-            value: formData.phone,
-            onChange: handleChange
-          })]
-        }), formData.role === 'patient' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Phone",
+          type: "tel",
+          name: "phone",
+          value: formData.phone,
+          onChange: handleChange
+        }), formData.role === 'patient' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Blood Group"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "blood_group",
             value: formData.blood_group,
             onChange: handleChange,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            className: "auth-screen__select",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: "Select Blood Group"
             }), ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(function (bg) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                 value: bg,
                 children: bg
               }, bg);
             })]
           })]
-        }), formData.role === 'doctor' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "login-page__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), formData.role === 'doctor' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.Fragment, {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+            className: "auth-screen__select-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+              className: "auth-screen__select-label",
               children: "Specialization *"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
               name: "specialization_id",
               value: formData.specialization_id,
               onChange: handleChange,
               required: true,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+              className: "auth-screen__select",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                 value: "",
                 children: "Select Specialization"
               }), specializations.map(function (spec) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                   value: spec.id,
                   children: spec.name
                 }, spec.id);
               })]
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "login-page__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "License Number *"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-              type: "text",
-              name: "license_number",
-              value: formData.license_number,
-              onChange: handleChange,
-              required: true
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "login-page__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Years of Experience"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-              type: "number",
-              name: "years_of_experience",
-              min: "0",
-              value: formData.years_of_experience,
-              onChange: handleChange
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "login-page__form-group",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Consultation Fee"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-              type: "number",
-              name: "consultation_fee",
-              min: "0",
-              step: "0.01",
-              value: formData.consultation_fee,
-              onChange: handleChange
-            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+            label: "License Number *",
+            type: "text",
+            name: "license_number",
+            value: formData.license_number,
+            onChange: handleChange,
+            required: true
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+            label: "Years of Experience",
+            type: "number",
+            name: "years_of_experience",
+            value: formData.years_of_experience,
+            onChange: handleChange
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+            label: "Consultation Fee",
+            type: "number",
+            name: "consultation_fee",
+            value: formData.consultation_fee,
+            onChange: handleChange
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Button, {
           type: "submit",
+          variant: "primary",
+          size: "lg",
+          fullWidth: true,
+          loading: loading,
           disabled: loading,
-          className: "login-page__submit",
           children: loading ? 'Registering...' : 'Register'
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "login-page__footer",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-          children: ["Already have an account? ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+        className: "auth-screen__footer",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("p", {
+          children: ["Already have an account?", ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
             to: "/login",
+            className: "auth-screen__link",
             children: "Login here"
           })]
         })
@@ -2959,6 +4324,1206 @@ function Register() {
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Register);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Alert.jsx"
+/*!**************************************************!*\
+  !*** ./resources/js/components/Common/Alert.jsx ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+/**
+ * Alert Component
+ * Display important messages to users with different severity levels
+ *
+ * @component
+ * @example
+ * <Alert variant="success" title="Success">
+ *   Your appointment has been booked successfully!
+ * </Alert>
+ *
+ * @param {Object} props
+ * @param {String} props.variant - 'info', 'success', 'warning', 'danger'
+ * @param {String} props.title - Optional alert title
+ * @param {React.ReactNode} props.children - Alert message/content
+ * @param {Boolean} props.closeable - Show close button
+ * @param {Function} props.onClose - Close handler
+ * @param {String} props.className - Additional CSS classes
+ * @param {Boolean} props.icon - Show variant icon
+ * @param {String} props.role - Accessibility role (alert, status, etc)
+ */
+
+function Alert(_ref) {
+  var _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'info' : _ref$variant,
+    title = _ref.title,
+    children = _ref.children,
+    _ref$closeable = _ref.closeable,
+    closeable = _ref$closeable === void 0 ? false : _ref$closeable,
+    onClose = _ref.onClose,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$icon = _ref.icon,
+    icon = _ref$icon === void 0 ? true : _ref$icon,
+    _ref$role = _ref.role,
+    role = _ref$role === void 0 ? 'alert' : _ref$role;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState2 = _slicedToArray(_useState, 2),
+    isVisible = _useState2[0],
+    setIsVisible = _useState2[1];
+  var handleClose = function handleClose() {
+    setIsVisible(false);
+    onClose === null || onClose === void 0 || onClose();
+  };
+  if (!isVisible) {
+    return null;
+  }
+  var alertClasses = ['care-alert', "care-alert--".concat(variant), className].filter(Boolean).join(' ');
+  var iconMap = {
+    info: 'ℹ',
+    success: '✓',
+    warning: '⚠',
+    danger: '✕'
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+    className: alertClasses,
+    role: role,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "care-alert__container",
+      children: [icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "care-alert__icon",
+        "aria-hidden": "true",
+        children: iconMap[variant]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "care-alert__content",
+        children: [title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h4", {
+          className: "care-alert__title",
+          children: title
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+          className: "care-alert__message",
+          children: children
+        })]
+      }), closeable && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+        className: "care-alert__close",
+        onClick: handleClose,
+        "aria-label": "Close alert",
+        type: "button",
+        children: "\u2715"
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Alert);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/AppointmentCard.jsx"
+/*!************************************************************!*\
+  !*** ./resources/js/components/Common/AppointmentCard.jsx ***!
+  \************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Card__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Card */ "./resources/js/components/Common/Card.jsx");
+/* harmony import */ var _Badge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Badge */ "./resources/js/components/Common/Badge.jsx");
+/* harmony import */ var _Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Button */ "./resources/js/components/Common/Button.jsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+
+
+/**
+ * AppointmentCard Component
+ * Healthcare-specific card for displaying appointment information
+ *
+ * @component
+ * @example
+ * <AppointmentCard
+ *   appointment={appointmentData}
+ *   onCancel={handleCancel}
+ *   onReschedule={handleReschedule}
+ * />
+ *
+ * @param {Object} props
+ * @param {Object} props.appointment - Appointment data object
+ * @param {String} props.appointment.id - Appointment ID
+ * @param {String} props.appointment.date - Appointment date
+ * @param {String} props.appointment.time - Appointment time
+ * @param {String} props.appointment.status - 'pending', 'confirmed', 'completed', 'cancelled'
+ * @param {String} props.appointment.doctorName - Doctor name
+ * @param {String} props.appointment.specialization - Medical specialization
+ * @param {String} props.appointment.reason - Appointment reason
+ * @param {String} props.appointment.location - Appointment location
+ * @param {String} props.variant - 'default', 'upcoming', 'past'
+ * @param {Function} props.onCancel - Cancel appointment handler
+ * @param {Function} props.onReschedule - Reschedule handler
+ * @param {Function} props.onDetails - View details handler
+ * @param {Boolean} props.showActions - Show action buttons
+ * @param {String} props.className - Additional CSS classes
+ */
+
+function AppointmentCard(_ref) {
+  var appointment = _ref.appointment,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'default' : _ref$variant,
+    onCancel = _ref.onCancel,
+    onReschedule = _ref.onReschedule,
+    onDetails = _ref.onDetails,
+    _ref$showActions = _ref.showActions,
+    showActions = _ref$showActions === void 0 ? true : _ref$showActions,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className;
+  var getStatusVariant = function getStatusVariant(status) {
+    var statusMap = {
+      'pending': 'warning',
+      'confirmed': 'success',
+      'completed': 'info',
+      'cancelled': 'danger'
+    };
+    return statusMap[status] || 'default';
+  };
+  var canReschedule = appointment.status === 'confirmed' || appointment.status === 'pending';
+  var canCancel = appointment.status === 'confirmed' || appointment.status === 'pending';
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Card__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    variant: variant === 'upcoming' ? 'elevated' : 'default',
+    className: "care-appointment-card ".concat(className).trim(),
+    compact: true,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-appointment-card__header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "care-appointment-card__info",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+          className: "care-appointment-card__doctor",
+          children: appointment.doctorName
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+          className: "care-appointment-card__specialization",
+          children: appointment.specialization
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Badge__WEBPACK_IMPORTED_MODULE_2__["default"], {
+        variant: getStatusVariant(appointment.status),
+        children: appointment.status
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-appointment-card__details",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "care-appointment-card__slot",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "care-appointment-card__label",
+          children: "Date & Time:"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
+          className: "care-appointment-card__value",
+          children: [appointment.date, " at ", appointment.time]
+        })]
+      }), appointment.reason && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "care-appointment-card__slot",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "care-appointment-card__label",
+          children: "Reason:"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "care-appointment-card__value",
+          children: appointment.reason
+        })]
+      }), appointment.location && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "care-appointment-card__slot",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "care-appointment-card__label",
+          children: "Location:"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "care-appointment-card__value",
+          children: appointment.location
+        })]
+      })]
+    }), showActions && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-appointment-card__actions",
+      children: [onDetails && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        variant: "ghost",
+        size: "sm",
+        onClick: function onClick() {
+          return onDetails(appointment.id);
+        },
+        children: "View Details"
+      }), onReschedule && canReschedule && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        variant: "secondary",
+        size: "sm",
+        onClick: function onClick() {
+          return onReschedule(appointment.id);
+        },
+        children: "Reschedule"
+      }), onCancel && canCancel && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        variant: "danger",
+        size: "sm",
+        onClick: function onClick() {
+          return onCancel(appointment.id);
+        },
+        children: "Cancel"
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (AppointmentCard);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Badge.jsx"
+/*!**************************************************!*\
+  !*** ./resources/js/components/Common/Badge.jsx ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+/**
+ * Badge Component
+ * Small, inline component for status, labels, and categories
+ *
+ * @component
+ * @example
+ * <Badge variant="success">Confirmed</Badge>
+ * <Badge variant="warning" size="lg">Pending</Badge>
+ *
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Badge content
+ * @param {String} props.variant - 'default', 'success', 'pending', 'danger', 'warning', 'info', 'primary', 'secondary'
+ * @param {String} props.size - 'sm', 'md', 'lg'
+ * @param {String} props.shape - 'rounded', 'pill'
+ * @param {String} props.className - Additional CSS classes
+ * @param {String} props.icon - Icon element
+ * @param {String} props.ariaLabel - Accessibility label
+ */
+
+function Badge(_ref) {
+  var children = _ref.children,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'default' : _ref$variant,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'md' : _ref$size,
+    _ref$shape = _ref.shape,
+    shape = _ref$shape === void 0 ? 'rounded' : _ref$shape,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    icon = _ref.icon,
+    ariaLabel = _ref.ariaLabel;
+  var badgeClasses = ['care-badge', "care-badge--".concat(variant), "care-badge--".concat(size), "care-badge--".concat(shape), className].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("span", {
+    className: badgeClasses,
+    role: "status",
+    "aria-label": ariaLabel,
+    children: [icon && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-badge__icon",
+      children: icon
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-badge__text",
+      children: children
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Badge);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Breadcrumbs.js"
+/*!*******************************************************!*\
+  !*** ./resources/js/components/Common/Breadcrumbs.js ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+function Breadcrumbs(_ref) {
+  var _ref$items = _ref.items,
+    items = _ref$items === void 0 ? [] : _ref$items,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className;
+  if (!items.length) {
+    return null;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("nav", {
+    className: "care-breadcrumbs ".concat(className).trim(),
+    "aria-label": "Breadcrumb",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ol", {
+      className: "care-breadcrumbs__list",
+      children: items.map(function (item, index) {
+        var isLast = index === items.length - 1;
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("li", {
+          className: "care-breadcrumbs__item",
+          children: [item.to && !isLast ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Link, {
+            to: item.to,
+            className: "care-breadcrumbs__link",
+            children: item.label
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "care-breadcrumbs__current",
+            "aria-current": isLast ? 'page' : undefined,
+            children: item.label
+          }), !isLast && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "care-breadcrumbs__separator",
+            children: "/"
+          })]
+        }, "".concat(item.label, "-").concat(index));
+      })
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Breadcrumbs);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Button.jsx"
+/*!***************************************************!*\
+  !*** ./resources/js/components/Common/Button.jsx ***!
+  \***************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+var _excluded = ["children", "variant", "size", "fullWidth", "disabled", "loading", "className", "onClick", "href", "type", "icon", "iconPosition", "ariaLabel"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+
+
+/**
+ * Button Component
+ * Primary interactive component for user actions
+ *
+ * @component
+ * @example
+ * <Button variant="primary" size="lg" onClick={handleClick}>
+ *   Book Appointment
+ * </Button>
+ *
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Button text/content
+ * @param {String} props.variant - 'primary', 'secondary', 'success', 'danger', 'warning', 'ghost'
+ * @param {String} props.size - 'sm', 'md', 'lg'
+ * @param {Boolean} props.fullWidth - Stretch to container width
+ * @param {Boolean} props.disabled - Disable button
+ * @param {Boolean} props.loading - Show loading state
+ * @param {String} props.className - Additional CSS classes
+ * @param {Function} props.onClick - Click handler
+ * @param {String} props.href - If present, renders as link
+ * @param {String} props.type - HTML button type (button, submit, reset)
+ * @param {String} props.icon - Icon class or component
+ * @param {String} props.iconPosition - 'left' or 'right'
+ * @param {String} props.ariaLabel - Accessibility label
+ */
+
+var Button = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0___default().forwardRef(function (_ref, ref) {
+  var children = _ref.children,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'primary' : _ref$variant,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'md' : _ref$size,
+    _ref$fullWidth = _ref.fullWidth,
+    fullWidth = _ref$fullWidth === void 0 ? false : _ref$fullWidth,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$loading = _ref.loading,
+    loading = _ref$loading === void 0 ? false : _ref$loading,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    onClick = _ref.onClick,
+    href = _ref.href,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'button' : _ref$type,
+    icon = _ref.icon,
+    _ref$iconPosition = _ref.iconPosition,
+    iconPosition = _ref$iconPosition === void 0 ? 'left' : _ref$iconPosition,
+    ariaLabel = _ref.ariaLabel,
+    rest = _objectWithoutProperties(_ref, _excluded);
+  var buttonClasses = ['care-button', "care-button--".concat(variant), "care-button--".concat(size), fullWidth && 'care-button--full-width', loading && 'care-button--loading', className].filter(Boolean).join(' ');
+  var buttonContent = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+    children: [icon && iconPosition === 'left' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-button__icon care-button__icon--left",
+      children: icon
+    }), children && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-button__text",
+      children: children
+    }), icon && iconPosition === 'right' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-button__icon care-button__icon--right",
+      children: icon
+    }), loading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "care-button__spinner",
+      "aria-hidden": "true"
+    })]
+  });
+  if (href) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("a", _objectSpread(_objectSpread({
+      ref: ref,
+      href: href,
+      className: buttonClasses,
+      "aria-label": ariaLabel
+    }, rest), {}, {
+      children: buttonContent
+    }));
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", _objectSpread(_objectSpread({
+    ref: ref,
+    type: type,
+    className: buttonClasses,
+    disabled: disabled || loading,
+    onClick: onClick,
+    "aria-label": ariaLabel,
+    "aria-busy": loading
+  }, rest), {}, {
+    children: buttonContent
+  }));
+});
+Button.displayName = 'Button';
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Button);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Card.jsx"
+/*!*************************************************!*\
+  !*** ./resources/js/components/Common/Card.jsx ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+/**
+ * Card Component
+ * A flexible, reusable card container with multiple variants
+ *
+ * @component
+ * @example
+ * <Card title="Appointment Details" variant="elevated">
+ *   <p>Your appointment content here</p>
+ * </Card>
+ *
+ * @param {Object} props
+ * @param {React.ReactNode} props.children - Card content
+ * @param {String} props.title - Optional card title
+ * @param {String} props.subtitle - Optional subtitle
+ * @param {String} props.variant - 'default', 'elevated', 'outlined', 'success', 'warning', 'danger'
+ * @param {String} props.className - Additional CSS classes
+ * @param {React.ReactNode} props.header - Custom header content (overrides title/subtitle)
+ * @param {React.ReactNode} props.footer - Footer content
+ * @param {Boolean} props.interactive - Enable hover effects
+ * @param {Boolean} props.compact - Use reduced padding
+ */
+
+function Card(_ref) {
+  var children = _ref.children,
+    title = _ref.title,
+    subtitle = _ref.subtitle,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'default' : _ref$variant,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    header = _ref.header,
+    footer = _ref.footer,
+    _ref$interactive = _ref.interactive,
+    interactive = _ref$interactive === void 0 ? false : _ref$interactive,
+    _ref$compact = _ref.compact,
+    compact = _ref$compact === void 0 ? false : _ref$compact;
+  var cardClasses = ['care-card', "care-card--".concat(variant), interactive && 'care-card--interactive', compact && 'care-card--compact', className].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: cardClasses,
+    children: [(header || title) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-card__header",
+      children: header || /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        children: [title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h3", {
+          className: "care-card__title",
+          children: title
+        }), subtitle && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+          className: "care-card__subtitle",
+          children: subtitle
+        })]
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-card__content",
+      children: children
+    }), footer && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-card__footer",
+      children: footer
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Card);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/DoctorCard.jsx"
+/*!*******************************************************!*\
+  !*** ./resources/js/components/Common/DoctorCard.jsx ***!
+  \*******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Card__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Card */ "./resources/js/components/Common/Card.jsx");
+/* harmony import */ var _Badge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Badge */ "./resources/js/components/Common/Badge.jsx");
+/* harmony import */ var _Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Button */ "./resources/js/components/Common/Button.jsx");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+
+
+/**
+ * DoctorCard Component
+ * Displays doctor profile information in a card format
+ *
+ * @component
+ * @example
+ * <DoctorCard
+ *   doctor={doctorData}
+ *   onBook={handleBook}
+ *   showActions
+ * />
+ *
+ * @param {Object} props
+ * @param {Object} props.doctor - Doctor data object
+ * @param {String} props.doctor.id - Doctor ID
+ * @param {String} props.doctor.name - Doctor name
+ * @param {String} props.doctor.specialization - Specialization
+ * @param {String} props.doctor.experience - Years of experience
+ * @param {String} props.doctor.qualification - Qualification/degree
+ * @param {String} props.doctor.availability - Availability status
+ * @param {Array} props.doctor.languages - Languages spoken
+ * @param {Number} props.doctor.rating - Rating (0-5)
+ * @param {Number} props.doctor.reviewCount - Number of reviews
+ * @param {String} props.doctor.image - Profile image URL
+ * @param {Boolean} props.showActions - Show action buttons
+ * @param {Function} props.onBook - Book appointment handler
+ * @param {Function} props.onView - View profile handler
+ * @param {String} props.className - Additional CSS classes
+ */
+
+function DoctorCard(_ref) {
+  var doctor = _ref.doctor,
+    _ref$showActions = _ref.showActions,
+    showActions = _ref$showActions === void 0 ? true : _ref$showActions,
+    onBook = _ref.onBook,
+    onView = _ref.onView,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className;
+  var getAvailabilityVariant = function getAvailabilityVariant(availability) {
+    return availability === 'available' ? 'success' : 'warning';
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_Card__WEBPACK_IMPORTED_MODULE_1__["default"], {
+    variant: "default",
+    className: "care-doctor-card ".concat(className).trim(),
+    interactive: true,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-doctor-card__profile",
+      children: [doctor.image && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("img", {
+        src: doctor.image,
+        alt: doctor.name,
+        className: "care-doctor-card__image"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "care-doctor-card__header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+          className: "care-doctor-card__name",
+          children: doctor.name
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+          className: "care-doctor-card__specialization",
+          children: doctor.specialization
+        }), doctor.experience && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+          className: "care-doctor-card__experience",
+          children: [doctor.experience, " years experience"]
+        })]
+      })]
+    }), doctor.rating && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-doctor-card__rating",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        className: "care-doctor-card__stars",
+        "aria-label": "".concat(doctor.rating, " out of 5 stars"),
+        children: '★'.repeat(Math.round(doctor.rating))
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
+        className: "care-doctor-card__rating-value",
+        children: [doctor.rating, doctor.reviewCount && " (".concat(doctor.reviewCount, " reviews)")]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-doctor-card__details",
+      children: [doctor.qualification && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          children: "Qualification:"
+        }), " ", doctor.qualification]
+      }), doctor.languages && doctor.languages.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          children: "Languages:"
+        }), " ", doctor.languages.join(', ')]
+      })]
+    }), doctor.availability && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      className: "care-doctor-card__availability",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Badge__WEBPACK_IMPORTED_MODULE_2__["default"], {
+        variant: getAvailabilityVariant(doctor.availability),
+        children: doctor.availability
+      })
+    }), showActions && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      className: "care-doctor-card__actions",
+      children: [onView && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        variant: "ghost",
+        size: "sm",
+        fullWidth: true,
+        onClick: function onClick() {
+          return onView(doctor.id);
+        },
+        children: "View Profile"
+      }), onBook && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_Button__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        variant: "primary",
+        size: "sm",
+        fullWidth: true,
+        onClick: function onClick() {
+          return onBook(doctor.id);
+        },
+        children: "Book Appointment"
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorCard);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/FormField.jsx"
+/*!******************************************************!*\
+  !*** ./resources/js/components/Common/FormField.jsx ***!
+  \******************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+var _excluded = ["label", "type", "placeholder", "value", "name", "onChange", "onBlur", "error", "hint", "required", "disabled", "className", "size", "icon", "iconPosition"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+
+
+/**
+ * FormField Component
+ * Wrapper for form inputs with label, error handling, and validation states
+ *
+ * @component
+ * @example
+ * <FormField
+ *   label="Email Address"
+ *   type="email"
+ *   placeholder="user@example.com"
+ *   error={errors.email}
+ *   value={formData.email}
+ *   onChange={handleChange}
+ *   required
+ * />
+ *
+ * @param {Object} props
+ * @param {String} props.label - Field label
+ * @param {String} props.type - Input type (text, email, password, etc)
+ * @param {String} props.placeholder - Placeholder text
+ * @param {String} props.value - Current value
+ * @param {String} props.name - Input name
+ * @param {Function} props.onChange - Change handler
+ * @param {Function} props.onBlur - Blur handler
+ * @param {String} props.error - Error message
+ * @param {String} props.hint - Helper text
+ * @param {Boolean} props.required - Required field indicator
+ * @param {Boolean} props.disabled - Disable field
+ * @param {String} props.className - Additional CSS classes
+ * @param {String} props.size - 'sm', 'md', 'lg'
+ * @param {String} props.icon - Icon element
+ * @param {String} props.iconPosition - 'left' or 'right'
+ */
+
+function FormField(_ref) {
+  var label = _ref.label,
+    _ref$type = _ref.type,
+    type = _ref$type === void 0 ? 'text' : _ref$type,
+    placeholder = _ref.placeholder,
+    value = _ref.value,
+    name = _ref.name,
+    onChange = _ref.onChange,
+    onBlur = _ref.onBlur,
+    error = _ref.error,
+    hint = _ref.hint,
+    _ref$required = _ref.required,
+    required = _ref$required === void 0 ? false : _ref$required,
+    _ref$disabled = _ref.disabled,
+    disabled = _ref$disabled === void 0 ? false : _ref$disabled,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'md' : _ref$size,
+    icon = _ref.icon,
+    _ref$iconPosition = _ref.iconPosition,
+    iconPosition = _ref$iconPosition === void 0 ? 'left' : _ref$iconPosition,
+    rest = _objectWithoutProperties(_ref, _excluded);
+  var fieldClasses = ['care-form-field', error && 'care-form-field--error', disabled && 'care-form-field--disabled', "care-form-field--".concat(size), className].filter(Boolean).join(' ');
+  var inputClasses = ['care-form-field__input', icon && "care-form-field__input--has-icon-".concat(iconPosition)].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: fieldClasses,
+    children: [label && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("label", {
+      htmlFor: name,
+      className: "care-form-field__label",
+      children: [label, required && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+        className: "care-form-field__required",
+        title: "This field is required",
+        children: "*"
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+      className: "care-form-field__wrapper",
+      children: [icon && iconPosition === 'left' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+        className: "care-form-field__icon care-form-field__icon--left",
+        children: icon
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("input", _objectSpread({
+        id: name,
+        type: type,
+        name: name,
+        value: value,
+        onChange: onChange,
+        onBlur: onBlur,
+        placeholder: placeholder,
+        disabled: disabled,
+        className: inputClasses,
+        "aria-invalid": !!error,
+        "aria-describedby": error || hint ? "".concat(name, "-help") : undefined,
+        required: required
+      }, rest)), icon && iconPosition === 'right' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+        className: "care-form-field__icon care-form-field__icon--right",
+        children: icon
+      })]
+    }), (error || hint) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      id: "".concat(name, "-help"),
+      className: error ? 'care-form-field__error' : 'care-form-field__hint',
+      children: error || hint
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FormField);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/LoadingSpinner.jsx"
+/*!***********************************************************!*\
+  !*** ./resources/js/components/Common/LoadingSpinner.jsx ***!
+  \***********************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+/**
+ * LoadingSpinner Component
+ * Loading indicator for async operations
+ *
+ * @component
+ * @example
+ * <LoadingSpinner size="lg" message="Loading appointments..." />
+ *
+ * @param {Object} props
+ * @param {String} props.size - 'sm', 'md', 'lg'
+ * @param {String} props.message - Optional message below spinner
+ * @param {String} props.variant - 'pulse' or 'spin'
+ * @param {String} props.className - Additional CSS classes
+ * @param {Boolean} props.fullscreen - Show as fullscreen overlay
+ */
+
+function LoadingSpinner(_ref) {
+  var _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'md' : _ref$size,
+    message = _ref.message,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'spin' : _ref$variant,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$fullscreen = _ref.fullscreen,
+    fullscreen = _ref$fullscreen === void 0 ? false : _ref$fullscreen;
+  var spinnerClasses = ['care-spinner', "care-spinner--".concat(size), "care-spinner--".concat(variant), fullscreen && 'care-spinner--fullscreen', className].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: spinnerClasses,
+    role: "status",
+    "aria-live": "polite",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-spinner__circle"
+    }), message && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("p", {
+      className: "care-spinner__message",
+      children: message
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("span", {
+      className: "sr-only",
+      children: "Loading"
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (LoadingSpinner);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Modal.jsx"
+/*!**************************************************!*\
+  !*** ./resources/js/components/Common/Modal.jsx ***!
+  \**************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+/**
+ * Modal Component
+ * Dialog with customizable header, content, and footer actions
+ *
+ * @component
+ * @example
+ * <Modal
+ *   isOpen={isOpen}
+ *   title="Confirm Cancellation"
+ *   onClose={handleClose}
+ *   footer={<Button onClick={handleConfirm}>Confirm</Button>}
+ * >
+ *   Are you sure you want to cancel?
+ * </Modal>
+ *
+ * @param {Object} props
+ * @param {Boolean} props.isOpen - Whether modal is visible
+ * @param {Function} props.onClose - Close handler
+ * @param {String} props.title - Modal title
+ * @param {React.ReactNode} props.children - Modal content
+ * @param {React.ReactNode} props.footer - Footer content/actions
+ * @param {String} props.size - 'sm', 'md', 'lg', 'xl'
+ * @param {Boolean} props.closeable - Show close button
+ * @param {Boolean} props.backdrop - Show backdrop
+ * @param {Boolean} props.closeOnBackdropClick - Close when clicking backdrop
+ * @param {String} props.className - Additional CSS classes
+ */
+
+function Modal(_ref) {
+  var isOpen = _ref.isOpen,
+    onClose = _ref.onClose,
+    title = _ref.title,
+    children = _ref.children,
+    footer = _ref.footer,
+    _ref$size = _ref.size,
+    size = _ref$size === void 0 ? 'md' : _ref$size,
+    _ref$closeable = _ref.closeable,
+    closeable = _ref$closeable === void 0 ? true : _ref$closeable,
+    _ref$backdrop = _ref.backdrop,
+    backdrop = _ref$backdrop === void 0 ? true : _ref$backdrop,
+    _ref$closeOnBackdropC = _ref.closeOnBackdropClick,
+    closeOnBackdropClick = _ref$closeOnBackdropC === void 0 ? true : _ref$closeOnBackdropC,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className;
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      return function () {
+        document.body.style.overflow = 'unset';
+      };
+    }
+  }, [isOpen]);
+  if (!isOpen) {
+    return null;
+  }
+  var handleBackdropClick = function handleBackdropClick(e) {
+    if (closeOnBackdropClick && e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+  var modalClasses = ['care-modal__overlay', className].filter(Boolean).join(' ');
+  var dialogClasses = ['care-modal', "care-modal--".concat(size)].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+    children: [backdrop && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: modalClasses,
+      onClick: handleBackdropClick,
+      role: "presentation"
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("dialog", {
+      className: dialogClasses,
+      open: isOpen,
+      "aria-modal": true,
+      "aria-labelledby": title ? 'modal-title' : undefined,
+      children: [(title || closeable) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "care-modal__header",
+        children: [title && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("h2", {
+          id: "modal-title",
+          className: "care-modal__title",
+          children: title
+        }), closeable && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          type: "button",
+          className: "care-modal__close",
+          onClick: onClose,
+          "aria-label": "Close modal",
+          children: "\u2715"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "care-modal__content",
+        children: children
+      }), footer && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+        className: "care-modal__footer",
+        children: footer
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Modal);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/Tabs.jsx"
+/*!*************************************************!*\
+  !*** ./resources/js/components/Common/Tabs.jsx ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+/**
+ * Tabs Component
+ * Tab navigation for organizing related content
+ *
+ * @component
+ * @example
+ * <Tabs activeTab="upcoming">
+ *   <Tabs.Tab label="Upcoming" id="upcoming">
+ *     <p>Upcoming appointments</p>
+ *   </Tabs.Tab>
+ *   <Tabs.Tab label="Past" id="past">
+ *     <p>Past appointments</p>
+ *   </Tabs.Tab>
+ * </Tabs>
+ *
+ * @param {Object} props
+ * @param {String} props.activeTab - ID of active tab
+ * @param {Function} props.onChange - Tab change handler
+ * @param {React.ReactNode} props.children - Tab components
+ * @param {String} props.className - Additional CSS classes
+ * @param {String} props.variant - 'default', 'pills', 'underline'
+ */
+
+function Tabs(_ref) {
+  var activeTab = _ref.activeTab,
+    onChange = _ref.onChange,
+    children = _ref.children,
+    _ref$className = _ref.className,
+    className = _ref$className === void 0 ? '' : _ref$className,
+    _ref$variant = _ref.variant,
+    variant = _ref$variant === void 0 ? 'default' : _ref$variant;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(activeTab),
+    _useState2 = _slicedToArray(_useState, 2),
+    active = _useState2[0],
+    setActive = _useState2[1];
+  var tabArray = react__WEBPACK_IMPORTED_MODULE_0___default().Children.toArray(children);
+  var activeTabContent = tabArray.find(function (tab) {
+    return tab.props.id === (activeTab || active);
+  });
+  var handleTabChange = function handleTabChange(tabId) {
+    setActive(tabId);
+    onChange === null || onChange === void 0 || onChange(tabId);
+  };
+  var tabsClasses = ['care-tabs', "care-tabs--".concat(variant), className].filter(Boolean).join(' ');
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+    className: tabsClasses,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-tabs__nav",
+      role: "tablist",
+      children: tabArray.map(function (tab) {
+        return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("button", {
+          className: "care-tabs__button ".concat((activeTab || active) === tab.props.id ? 'care-tabs__button--active' : ''),
+          onClick: function onClick() {
+            return handleTabChange(tab.props.id);
+          },
+          role: "tab",
+          "aria-selected": (activeTab || active) === tab.props.id,
+          "aria-controls": tab.props.id,
+          id: "tab-".concat(tab.props.id),
+          children: tab.props.label
+        }, tab.props.id);
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "care-tabs__content",
+      role: "tabpanel",
+      children: activeTabContent
+    })]
+  });
+}
+function Tab(_ref2) {
+  var children = _ref2.children,
+    label = _ref2.label,
+    id = _ref2.id;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+    id: id,
+    children: children
+  });
+}
+Tabs.Tab = Tab;
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Tabs);
+
+/***/ },
+
+/***/ "./resources/js/components/Common/index.js"
+/*!*************************************************!*\
+  !*** ./resources/js/components/Common/index.js ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Alert: () => (/* reexport safe */ _Alert__WEBPACK_IMPORTED_MODULE_3__["default"]),
+/* harmony export */   AppointmentCard: () => (/* reexport safe */ _AppointmentCard__WEBPACK_IMPORTED_MODULE_8__["default"]),
+/* harmony export */   Badge: () => (/* reexport safe */ _Badge__WEBPACK_IMPORTED_MODULE_2__["default"]),
+/* harmony export */   Breadcrumbs: () => (/* reexport safe */ _Breadcrumbs__WEBPACK_IMPORTED_MODULE_10__["default"]),
+/* harmony export */   Button: () => (/* reexport safe */ _Button__WEBPACK_IMPORTED_MODULE_1__["default"]),
+/* harmony export */   Card: () => (/* reexport safe */ _Card__WEBPACK_IMPORTED_MODULE_0__["default"]),
+/* harmony export */   DoctorCard: () => (/* reexport safe */ _DoctorCard__WEBPACK_IMPORTED_MODULE_9__["default"]),
+/* harmony export */   FormField: () => (/* reexport safe */ _FormField__WEBPACK_IMPORTED_MODULE_4__["default"]),
+/* harmony export */   LoadingSpinner: () => (/* reexport safe */ _LoadingSpinner__WEBPACK_IMPORTED_MODULE_6__["default"]),
+/* harmony export */   Modal: () => (/* reexport safe */ _Modal__WEBPACK_IMPORTED_MODULE_5__["default"]),
+/* harmony export */   Tabs: () => (/* reexport safe */ _Tabs__WEBPACK_IMPORTED_MODULE_7__["default"])
+/* harmony export */ });
+/* harmony import */ var _Card__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Card */ "./resources/js/components/Common/Card.jsx");
+/* harmony import */ var _Button__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Button */ "./resources/js/components/Common/Button.jsx");
+/* harmony import */ var _Badge__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Badge */ "./resources/js/components/Common/Badge.jsx");
+/* harmony import */ var _Alert__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Alert */ "./resources/js/components/Common/Alert.jsx");
+/* harmony import */ var _FormField__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./FormField */ "./resources/js/components/Common/FormField.jsx");
+/* harmony import */ var _Modal__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Modal */ "./resources/js/components/Common/Modal.jsx");
+/* harmony import */ var _LoadingSpinner__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./LoadingSpinner */ "./resources/js/components/Common/LoadingSpinner.jsx");
+/* harmony import */ var _Tabs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Tabs */ "./resources/js/components/Common/Tabs.jsx");
+/* harmony import */ var _AppointmentCard__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./AppointmentCard */ "./resources/js/components/Common/AppointmentCard.jsx");
+/* harmony import */ var _DoctorCard__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./DoctorCard */ "./resources/js/components/Common/DoctorCard.jsx");
+/* harmony import */ var _Breadcrumbs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/**
+ * Healthcare Appointment System - Component Library
+ * Central export file for all reusable UI components
+ *
+ * Common Components:
+ * - Card: Flexible container for grouping related content
+ * - Button: Interactive action element with multiple variants
+ * - Badge: Small inline labels and status indicators
+ * - Alert: Important user notifications
+ * - FormField: Input wrapper with validation and error states
+ * - Modal: Dialog for focused interactions
+ * - LoadingSpinner: Loading indicator for async operations
+ * - Tabs: Content organization and navigation
+ *
+ * Healthcare-specific Components:
+ * - AppointmentCard: Display appointment information
+ * - DoctorCard: Display doctor profile information
+ * - Breadcrumbs: Navigation path indicator (existing)
+ *
+ * Usage Examples:
+ * import { Card, Button, Badge } from '@/components/Common';
+ * or individual imports:
+ * import Card from '@/components/Common/Card';
+ */
+
+// Core UI Components
+
+
+
+
+
+
+
+
+
+// Healthcare-specific Components
+
+
+
 
 /***/ },
 
@@ -2978,7 +5543,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -2993,6 +5560,8 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
 
 
 
@@ -3128,78 +5697,89 @@ function DoctorArchive() {
     if (!search) return true;
     return (((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '').toLowerCase().includes(search) || (appointment.reason || '').toLowerCase().includes(search);
   }));
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
     className: "doctor-dashboard",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("aside", {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("aside", {
       className: "doctor-dashboard__sidebar",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         className: "doctor-dashboard__brand",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
           className: "doctor-dashboard__brand-avatar",
           "aria-hidden": "true",
           children: brandInitial
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
           className: "doctor-dashboard__brand-name",
           children: ["Dr. ", (user === null || user === void 0 ? void 0 : user.name) || 'Doctor']
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("nav", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("nav", {
         className: "doctor-dashboard__nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
           type: "button",
           className: "doctor-dashboard__nav-item",
           onClick: function onClick() {
             return navigate('/doctor/dashboard');
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Dashboard"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
           type: "button",
           className: "doctor-dashboard__nav-item",
           onClick: function onClick() {
             return navigate('/doctor/schedule');
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Weekly Schedule"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("button", {
           type: "button",
           className: "doctor-dashboard__nav-item doctor-dashboard__nav-item--active",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Archive"]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
         onClick: logout,
         className: "doctor-dashboard__logout-btn",
         children: "Logout"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("main", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("main", {
       className: "doctor-dashboard__main",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("header", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("header", {
         className: "doctor-dashboard__topbar",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            items: [{
+              label: 'Home',
+              to: '/doctor/dashboard'
+            }, {
+              label: 'Archive'
+            }]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h1", {
             children: "Archived Appointments"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
             children: "View archived appointments from doctor and admin actions."
           })]
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+          className: "care-theme-tag",
+          children: "Records Management"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("section", {
         className: "doctor-dashboard__content-card",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           className: "doctor-dashboard__content-header",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
             children: "Archive List"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Button, {
             type: "button",
-            className: "doctor-dashboard__btn-schedule",
+            variant: "primary",
             onClick: loadArchivedAppointments,
-            children: "Refresh"
+            disabled: loading,
+            children: loading ? 'Loading...' : 'Refresh'
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           className: "doctor-dashboard__filters-row",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("input", {
             type: "text",
             value: archiveSearch,
             onChange: function onChange(e) {
@@ -3207,7 +5787,7 @@ function DoctorArchive() {
             },
             className: "doctor-dashboard__filter-input",
             placeholder: "Search patient or reason"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("select", {
             value: archiveStatusFilter,
             onChange: function onChange(e) {
               var value = e.target.value;
@@ -3215,91 +5795,95 @@ function DoctorArchive() {
               loadArchivedAppointments(value);
             },
             className: "doctor-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "all",
               children: "All statuses"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "pending",
               children: "Pending"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "confirmed",
               children: "Confirmed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "completed",
               children: "Completed"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "cancelled",
               children: "Cancelled"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "rescheduled",
               children: "Rescheduled"
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("select", {
             value: archiveSort,
             onChange: function onChange(e) {
               return setArchiveSort(e.target.value);
             },
             className: "doctor-dashboard__filter-select",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "date_desc",
               children: "Date newest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "date_asc",
               children: "Date oldest"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "status_asc",
               children: "Status A-Z"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
               value: "status_desc",
               children: "Status Z-A"
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
           className: "doctor-dashboard__table-container",
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("table", {
+          children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+            style: {
+              padding: '40px',
+              textAlign: 'center'
+            },
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.LoadingSpinner, {
+              size: "lg",
+              message: "Loading archived appointments..."
+            })
+          }) : visibleAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+            style: {
+              padding: '40px',
+              textAlign: 'center',
+              color: '#666'
+            },
+            children: "No archived appointments match your filters."
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("table", {
             className: "doctor-dashboard__table",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thead", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("thead", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Patient"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Date"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Status"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("th", {
                   children: "Reason"
                 })]
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tbody", {
-              children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                  colSpan: "5",
-                  className: "doctor-dashboard__empty-row",
-                  children: "Loading archived appointments..."
-                })
-              }) : visibleAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                  colSpan: "5",
-                  className: "doctor-dashboard__empty-row",
-                  children: "No archived appointments match your filters."
-                })
-              }) : visibleAppointments.map(function (appointment) {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("tbody", {
+              children: visibleAppointments.map(function (appointment) {
                 var _appointment$patient2;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("tr", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: ((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-'
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: formatDate(appointment.appointment_date)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: formatTime12Hour(appointment.appointment_time)
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                      className: "doctor-dashboard__status-badge--".concat(appointment.status),
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Badge, {
+                      variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
                       children: appointment.status
                     })
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("td", {
                     children: appointment.reason || '-'
                   })]
                 }, appointment.id);
@@ -3331,11 +5915,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _tabs_DoctorOverviewTab__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./tabs/DoctorOverviewTab */ "./resources/js/components/Doctor/tabs/DoctorOverviewTab.js");
+/* harmony import */ var _tabs_DoctorPatientRecordsTab__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./tabs/DoctorPatientRecordsTab */ "./resources/js/components/Doctor/tabs/DoctorPatientRecordsTab.js");
+/* harmony import */ var _tabs_DoctorReportsTab__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./tabs/DoctorReportsTab */ "./resources/js/components/Doctor/tabs/DoctorReportsTab.js");
+/* harmony import */ var _tabs_DoctorArchiveTab__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./tabs/DoctorArchiveTab */ "./resources/js/components/Doctor/tabs/DoctorArchiveTab.js");
+/* harmony import */ var _tabs_DoctorSettingsTab__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./tabs/DoctorSettingsTab */ "./resources/js/components/Doctor/tabs/DoctorSettingsTab.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -3351,9 +5937,14 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+
+
+
+
 var DOCTOR_SYNC_EVENT = 'doctor-appointments-updated';
 function DoctorDashboard() {
-  var _user$doctor, _user$doctor2;
   var _useAuth = (0,_context_AuthContext__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
     user = _useAuth.user,
     logout = _useAuth.logout;
@@ -3366,14 +5957,14 @@ function DoctorDashboard() {
     _useState4 = _slicedToArray(_useState3, 2),
     loading = _useState4[0],
     setLoading = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('dashboard'),
     _useState6 = _slicedToArray(_useState5, 2),
-    statusFilter = _useState6[0],
-    setStatusFilter = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(new Date()),
+    activeTab = _useState6[0],
+    setActiveTab = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState8 = _slicedToArray(_useState7, 2),
-    calendarMonth = _useState8[0],
-    setCalendarMonth = _useState8[1];
+    isSidebarOpen = _useState8[0],
+    setIsSidebarOpen = _useState8[1];
   var isFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   var getLocalDateKey = function getLocalDateKey(date) {
     if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
@@ -3382,12 +5973,6 @@ function DoctorDashboard() {
     var day = String(date.getDate()).padStart(2, '0');
     return "".concat(year, "-").concat(month, "-").concat(day);
   };
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
-      return getLocalDateKey(new Date());
-    }),
-    _useState0 = _slicedToArray(_useState9, 2),
-    selectedDate = _useState0[0],
-    setSelectedDate = _useState0[1];
   var loadAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
     var withLoading,
       response,
@@ -3490,22 +6075,6 @@ function DoctorDashboard() {
       return _ref2.apply(this, arguments);
     };
   }();
-  var formatTime12Hour = function formatTime12Hour(timeValue) {
-    if (!timeValue) return '-';
-    var _String$split = String(timeValue).split(':'),
-      _String$split2 = _slicedToArray(_String$split, 2),
-      hoursRaw = _String$split2[0],
-      minutesRaw = _String$split2[1];
-    var hours = Number(hoursRaw);
-    var minutes = Number(minutesRaw);
-    if (Number.isNaN(hours) || Number.isNaN(minutes)) {
-      return timeValue;
-    }
-    var meridiem = hours >= 12 ? 'PM' : 'AM';
-    var hour12 = hours % 12 === 0 ? 12 : hours % 12;
-    var minuteText = String(minutes).padStart(2, '0');
-    return "".concat(hour12, ":").concat(minuteText, " ").concat(meridiem);
-  };
   var handleRescheduleAppointment = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(appointment) {
       var defaultDate, defaultTime, newDate, newTime, _error$response, errorMessage, _t3;
@@ -3573,7 +6142,7 @@ function DoctorDashboard() {
   }();
   var handleArchiveAppointment = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4(appointmentId) {
-      var _error$response2, errorMessage, _t4;
+      var _error$response2, _error$response3, status, _fallbackError$respon, fallbackMessage, errorMessage, _t4, _t5;
       return _regenerator().w(function (_context4) {
         while (1) switch (_context4.p = _context4.n) {
           case 0:
@@ -3591,17 +6160,38 @@ function DoctorDashboard() {
             return loadAppointments(false);
           case 3:
             notifyDoctorSync();
-            _context4.n = 5;
+            _context4.n = 10;
             break;
           case 4:
             _context4.p = 4;
             _t4 = _context4.v;
-            errorMessage = ((_error$response2 = _t4.response) === null || _error$response2 === void 0 || (_error$response2 = _error$response2.data) === null || _error$response2 === void 0 ? void 0 : _error$response2.message) || 'Failed to archive appointment';
+            status = _t4 === null || _t4 === void 0 || (_error$response2 = _t4.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.status;
+            if (!(status === 404)) {
+              _context4.n = 9;
+              break;
+            }
+            _context4.p = 5;
+            _context4.n = 6;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].put("/doctor/appointments/".concat(appointmentId, "/archieve"));
+          case 6:
+            _context4.n = 7;
+            return loadAppointments(false);
+          case 7:
+            notifyDoctorSync();
+            return _context4.a(2);
+          case 8:
+            _context4.p = 8;
+            _t5 = _context4.v;
+            fallbackMessage = ((_fallbackError$respon = _t5.response) === null || _fallbackError$respon === void 0 || (_fallbackError$respon = _fallbackError$respon.data) === null || _fallbackError$respon === void 0 ? void 0 : _fallbackError$respon.message) || 'Failed to archive appointment';
+            window.alert(fallbackMessage);
+            return _context4.a(2);
+          case 9:
+            errorMessage = ((_error$response3 = _t4.response) === null || _error$response3 === void 0 || (_error$response3 = _error$response3.data) === null || _error$response3 === void 0 ? void 0 : _error$response3.message) || 'Failed to archive appointment';
             window.alert(errorMessage);
-          case 5:
+          case 10:
             return _context4.a(2);
         }
-      }, _callee4, null, [[1, 4]]);
+      }, _callee4, null, [[5, 8], [1, 4]]);
     }));
     return function handleArchiveAppointment(_x4) {
       return _ref4.apply(this, arguments);
@@ -3616,461 +6206,191 @@ function DoctorDashboard() {
     if (Number.isNaN(date.getTime())) return '-';
     return getLocalDateKey(date);
   };
-  var filteredAppointments = appointments.filter(function (appointment) {
-    if (statusFilter === 'all') return true;
-    return (appointment.status || '').toLowerCase() === statusFilter;
-  });
-  var totalAppointments = appointments.length;
-  var pendingAppointments = appointments.filter(function (appointment) {
-    return appointment.status === 'pending';
-  }).length;
-  var confirmedAppointments = appointments.filter(function (appointment) {
-    return appointment.status === 'confirmed';
-  }).length;
-  var completedAppointments = appointments.filter(function (appointment) {
-    return appointment.status === 'completed';
-  }).length;
-  var upcomingAppointments = _toConsumableArray(appointments).filter(function (appointment) {
-    return ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase());
-  }).sort(function (a, b) {
-    var aDate = new Date("".concat(formatDate(a.appointment_date), "T").concat(a.appointment_time || '00:00:00'));
-    var bDate = new Date("".concat(formatDate(b.appointment_date), "T").concat(b.appointment_time || '00:00:00'));
-    return aDate - bDate;
-  }).slice(0, 6);
-  var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var occupiedAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
-    return appointments.filter(function (appointment) {
-      return ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase());
-    });
-  }, [appointments]);
-  var occupiedByDate = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
-    return occupiedAppointments.reduce(function (accumulator, appointment) {
-      var dateKey = formatDate(appointment.appointment_date);
-      if (!dateKey || dateKey === '-') {
-        return accumulator;
-      }
-      if (!accumulator[dateKey]) {
-        accumulator[dateKey] = [];
-      }
-      accumulator[dateKey].push(appointment);
-      return accumulator;
-    }, {});
-  }, [occupiedAppointments]);
-  var selectedDateOccupiedSlots = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
-    return _toConsumableArray(occupiedByDate[selectedDate] || []).sort(function (a, b) {
-      return (a.appointment_time || '').localeCompare(b.appointment_time || '');
-    });
-  }, [occupiedByDate, selectedDate]);
-  var getCalendarDays = function getCalendarDays(monthDate) {
-    var year = monthDate.getFullYear();
-    var month = monthDate.getMonth();
-    var firstDayOfMonth = new Date(year, month, 1);
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-    var cells = [];
-    for (var index = 0; index < firstDayOfMonth.getDay(); index += 1) {
-      cells.push(null);
+  var formatTime12Hour = function formatTime12Hour(timeValue) {
+    if (!timeValue) return '-';
+    var _String$split = String(timeValue).split(':'),
+      _String$split2 = _slicedToArray(_String$split, 2),
+      hoursRaw = _String$split2[0],
+      minutesRaw = _String$split2[1];
+    var hours = Number(hoursRaw);
+    var minutes = Number(minutesRaw);
+    if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+      return timeValue;
     }
-    for (var day = 1; day <= daysInMonth; day += 1) {
-      cells.push(new Date(year, month, day));
-    }
-    return cells;
+    var meridiem = hours >= 12 ? 'PM' : 'AM';
+    var hour12 = hours % 12 === 0 ? 12 : hours % 12;
+    var minuteText = String(minutes).padStart(2, '0');
+    return "".concat(hour12, ":").concat(minuteText, " ").concat(meridiem);
   };
-  var calendarDays = getCalendarDays(calendarMonth);
-  var goToPreviousMonth = function goToPreviousMonth() {
-    setCalendarMonth(function (current) {
-      return new Date(current.getFullYear(), current.getMonth() - 1, 1);
-    });
+  var tabTitleMap = {
+    dashboard: 'Doctor Dashboard',
+    patients: 'Patient Records',
+    reports: 'Reports & Analytics',
+    archive: 'Archived Appointments',
+    settings: 'Settings'
   };
-  var goToNextMonth = function goToNextMonth() {
-    setCalendarMonth(function (current) {
-      return new Date(current.getFullYear(), current.getMonth() + 1, 1);
-    });
+  var tabSubtitleMap = {
+    dashboard: "Welcome, Dr. ".concat((user === null || user === void 0 ? void 0 : user.name) || 'Doctor', "!"),
+    patients: 'View your patient directory and medical history',
+    reports: 'View appointment trends and performance analytics',
+    archive: 'View archived appointments from doctor and admin actions.',
+    settings: 'Manage account preferences and system options'
+  };
+  var tabThemeMap = {
+    dashboard: 'Clinical Overview',
+    patients: 'Records',
+    reports: 'Analytics',
+    archive: 'Records Management',
+    settings: 'Preferences'
   };
   var brandInitial = ((user === null || user === void 0 ? void 0 : user.name) || 'D').trim().charAt(0).toUpperCase();
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
     className: "doctor-dashboard",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("aside", {
-      className: "doctor-dashboard__sidebar",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("aside", {
+      className: "doctor-dashboard__sidebar ".concat(isSidebarOpen ? 'doctor-dashboard__sidebar--open' : ''),
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
         className: "doctor-dashboard__brand",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
           className: "doctor-dashboard__brand-avatar",
           "aria-hidden": "true",
           children: brandInitial
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("span", {
           className: "doctor-dashboard__brand-name",
           children: ["Dr. ", (user === null || user === void 0 ? void 0 : user.name) || 'Doctor']
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("nav", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("nav", {
         className: "doctor-dashboard__nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        "aria-label": "Doctor dashboard sections",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
           type: "button",
-          className: "doctor-dashboard__nav-item doctor-dashboard__nav-item--active",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          className: "doctor-dashboard__nav-item ".concat(activeTab === 'dashboard' ? 'doctor-dashboard__nav-item--active' : ''),
+          onClick: function onClick() {
+            setActiveTab('dashboard');
+            setIsSidebarOpen(false);
+          },
+          "aria-current": activeTab === 'dashboard' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Dashboard"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
+          type: "button",
+          className: "doctor-dashboard__nav-item ".concat(activeTab === 'patients' ? 'doctor-dashboard__nav-item--active' : ''),
+          onClick: function onClick() {
+            setActiveTab('patients');
+            setIsSidebarOpen(false);
+          },
+          "aria-current": activeTab === 'patients' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
+            className: "doctor-dashboard__nav-icon"
+          }), "Patient Records"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
+          type: "button",
+          className: "doctor-dashboard__nav-item ".concat(activeTab === 'reports' ? 'doctor-dashboard__nav-item--active' : ''),
+          onClick: function onClick() {
+            setActiveTab('reports');
+            setIsSidebarOpen(false);
+          },
+          "aria-current": activeTab === 'reports' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
+            className: "doctor-dashboard__nav-icon"
+          }), "Reports"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
           type: "button",
           className: "doctor-dashboard__nav-item",
           onClick: function onClick() {
             return navigate('/doctor/schedule');
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Weekly Schedule"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
           type: "button",
-          className: "doctor-dashboard__nav-item",
+          className: "doctor-dashboard__nav-item ".concat(activeTab === 'archive' ? 'doctor-dashboard__nav-item--active' : ''),
           onClick: function onClick() {
-            return navigate('/doctor/archive');
+            setActiveTab('archive');
+            setIsSidebarOpen(false);
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          "aria-current": activeTab === 'archive' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
             className: "doctor-dashboard__nav-icon"
           }), "Archive"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("button", {
+          type: "button",
+          className: "doctor-dashboard__nav-item ".concat(activeTab === 'settings' ? 'doctor-dashboard__nav-item--active' : ''),
+          onClick: function onClick() {
+            setActiveTab('settings');
+            setIsSidebarOpen(false);
+          },
+          "aria-current": activeTab === 'settings' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
+            className: "doctor-dashboard__nav-icon"
+          }), "Settings"]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("button", {
+        type: "button",
         onClick: logout,
         className: "doctor-dashboard__logout-btn",
+        "aria-label": "Logout from doctor account",
         children: "Logout"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("main", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("main", {
       className: "doctor-dashboard__main",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("header", {
+      role: "main",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("header", {
         className: "doctor-dashboard__topbar",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
-            children: "Doctor Dashboard"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: ["Welcome, Dr. ", (user === null || user === void 0 ? void 0 : user.name) || 'Doctor', "!"]
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("button", {
+          type: "button",
+          className: "doctor-dashboard__sidebar-toggle",
+          "aria-label": "Toggle doctor sidebar navigation",
+          "aria-expanded": isSidebarOpen,
+          onClick: function onClick() {
+            return setIsSidebarOpen(function (prev) {
+              return !prev;
+            });
+          },
+          children: "\u2630"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            items: [{
+              label: 'Home',
+              to: '/doctor/dashboard'
+            }, {
+              label: tabTitleMap[activeTab] || 'Doctor Dashboard'
+            }]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("h1", {
+            children: tabTitleMap[activeTab] || 'Doctor Dashboard'
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("p", {
+            children: tabSubtitleMap[activeTab] || tabSubtitleMap.dashboard
           })]
-        })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "doctor-dashboard__stats-grid doctor-dashboard__stats-grid--four",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "doctor-dashboard__kpi-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-title",
-            children: "TOTAL APPOINTMENTS"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-value",
-            children: totalAppointments
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-subtitle",
-            children: "All records"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "doctor-dashboard__kpi-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-title",
-            children: "PENDING"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-value",
-            children: pendingAppointments
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-subtitle",
-            children: "Awaiting response"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "doctor-dashboard__kpi-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-title",
-            children: "CONFIRMED"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-value",
-            children: confirmedAppointments
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-subtitle",
-            children: "Scheduled visits"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "doctor-dashboard__kpi-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-title",
-            children: "COMPLETED"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-value",
-            children: completedAppointments
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__kpi-subtitle",
-            children: "Done consultations"
-          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)("span", {
+          className: "care-theme-tag",
+          children: tabThemeMap[activeTab] || tabThemeMap.dashboard
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "doctor-dashboard__content-grid",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-          className: "doctor-dashboard__content-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "doctor-dashboard__content-header",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-              children: "Appointments"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "doctor-dashboard__appointment-actions",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                onClick: function onClick() {
-                  return navigate('/doctor/archive');
-                },
-                className: "doctor-dashboard__btn-archive-page",
-                children: "Open Archive"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                onClick: function onClick() {
-                  return navigate('/doctor/schedule');
-                },
-                className: "doctor-dashboard__btn-schedule",
-                children: "Manage Weekly Schedule"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "doctor-dashboard__profile-meta",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
-              children: ["Specialization: ", (user === null || user === void 0 || (_user$doctor = user.doctor) === null || _user$doctor === void 0 || (_user$doctor = _user$doctor.specialization) === null || _user$doctor === void 0 ? void 0 : _user$doctor.name) || '-']
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
-              children: ["License: ", (user === null || user === void 0 || (_user$doctor2 = user.doctor) === null || _user$doctor2 === void 0 ? void 0 : _user$doctor2.license_number) || '-']
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__filters-row",
-            children: ['all', 'pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'].map(function (status) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                onClick: function onClick() {
-                  return setStatusFilter(status);
-                },
-                className: "doctor-dashboard__filter-btn ".concat(statusFilter === status ? 'doctor-dashboard__filter-btn--active' : ''),
-                children: status
-              }, status);
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "doctor-dashboard__table-container",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("table", {
-              className: "doctor-dashboard__table",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thead", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Patient"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Date"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Time"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Status"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Reason"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Actions"
-                  })]
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tbody", {
-                children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    colSpan: "6",
-                    className: "doctor-dashboard__empty-row",
-                    children: "Loading appointments..."
-                  })
-                }) : filteredAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    colSpan: "6",
-                    className: "doctor-dashboard__empty-row",
-                    children: "No appointments scheduled."
-                  })
-                }) : filteredAppointments.map(function (appointment) {
-                  var _appointment$patient;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: ((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-'
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: formatDate(appointment.appointment_date)
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: formatTime12Hour(appointment.appointment_time)
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                        className: "doctor-dashboard__status-badge--".concat(appointment.status),
-                        children: appointment.status
-                      })
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: appointment.reason || '-'
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                        className: "doctor-dashboard__appointment-actions",
-                        children: [appointment.status === 'pending' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleUpdateStatus(appointment.id, 'confirmed');
-                            },
-                            className: "doctor-dashboard__btn-confirm",
-                            children: "Confirm"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleRescheduleAppointment(appointment);
-                            },
-                            className: "doctor-dashboard__btn-reschedule",
-                            children: "Reschedule"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleUpdateStatus(appointment.id, 'cancelled');
-                            },
-                            className: "doctor-dashboard__btn-cancel",
-                            children: "Cancel"
-                          })]
-                        }), appointment.status === 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleRescheduleAppointment(appointment);
-                            },
-                            className: "doctor-dashboard__btn-reschedule",
-                            children: "Reschedule"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleUpdateStatus(appointment.id, 'completed');
-                            },
-                            className: "doctor-dashboard__btn-confirm",
-                            children: "Complete"
-                          })]
-                        }), appointment.status !== 'pending' && appointment.status !== 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                            type: "button",
-                            onClick: function onClick() {
-                              return handleArchiveAppointment(appointment.id);
-                            },
-                            className: "doctor-dashboard__btn-archive",
-                            children: "Archive"
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                            className: "doctor-dashboard__action-note",
-                            children: "No actions"
-                          })]
-                        }), (appointment.status === 'pending' || appointment.status === 'confirmed') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                          type: "button",
-                          onClick: function onClick() {
-                            return handleArchiveAppointment(appointment.id);
-                          },
-                          className: "doctor-dashboard__btn-archive",
-                          children: "Archive"
-                        })]
-                      })
-                    })]
-                  }, appointment.id);
-                })
-              })]
-            })
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-          className: "doctor-dashboard__upcoming-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-            children: "Upcoming"
-          }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-            className: "doctor-dashboard__empty-note",
-            children: "No upcoming appointments."
-          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-            className: "doctor-dashboard__upcoming-list",
-            children: upcomingAppointments.map(function (appointment) {
-              var _appointment$patient2;
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("li", {
-                className: "doctor-dashboard__upcoming-item",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                    className: "doctor-dashboard__upcoming-time",
-                    children: [formatDate(appointment.appointment_date), " ", formatTime12Hour(appointment.appointment_time)]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-                    className: "doctor-dashboard__upcoming-patient",
-                    children: ((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-'
-                  })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                  className: "doctor-dashboard__status-badge--".concat(appointment.status),
-                  children: appointment.status
-                })]
-              }, "upcoming-".concat(appointment.id));
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "doctor-dashboard__calendar-sync",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "doctor-dashboard__calendar-header",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h4", {
-                children: "Occupied Slots Calendar"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                onClick: function onClick() {
-                  return loadAppointments(false);
-                },
-                className: "doctor-dashboard__calendar-refresh",
-                children: "Refresh"
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "doctor-dashboard__calendar-nav",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                onClick: goToPreviousMonth,
-                "aria-label": "Previous month",
-                children: "\u2190"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
-                children: [monthNames[calendarMonth.getMonth()], " ", calendarMonth.getFullYear()]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                onClick: goToNextMonth,
-                "aria-label": "Next month",
-                children: "\u2192"
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "doctor-dashboard__calendar-grid doctor-dashboard__calendar-grid--header",
-              children: weekDays.map(function (day) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                  children: day
-                }, day);
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "doctor-dashboard__calendar-grid",
-              children: calendarDays.map(function (dayDate, index) {
-                if (!dayDate) {
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-                    className: "doctor-dashboard__calendar-day doctor-dashboard__calendar-day--empty"
-                  }, "empty-".concat(index));
-                }
-                var dateKey = getLocalDateKey(dayDate);
-                var occupiedCount = (occupiedByDate[dateKey] || []).length;
-                var isSelected = selectedDate === dateKey;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
-                  type: "button",
-                  onClick: function onClick() {
-                    return setSelectedDate(dateKey);
-                  },
-                  className: "doctor-dashboard__calendar-day ".concat(isSelected ? 'doctor-dashboard__calendar-day--selected' : ''),
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                    className: "doctor-dashboard__calendar-date",
-                    children: dayDate.getDate()
-                  }), occupiedCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                    className: "doctor-dashboard__calendar-badge",
-                    children: occupiedCount
-                  })]
-                }, dateKey);
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "doctor-dashboard__occupied-slots",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                className: "doctor-dashboard__occupied-title",
-                children: [selectedDate, " \xB7 Occupied Time Slots"]
-              }), selectedDateOccupiedSlots.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-                className: "doctor-dashboard__empty-note",
-                children: "No occupied slots for selected date."
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-                className: "doctor-dashboard__occupied-list",
-                children: selectedDateOccupiedSlots.map(function (appointment) {
-                  var _appointment$patient3;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("li", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                      children: formatTime12Hour(appointment.appointment_time)
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                      children: ((_appointment$patient3 = appointment.patient) === null || _appointment$patient3 === void 0 || (_appointment$patient3 = _appointment$patient3.user) === null || _appointment$patient3 === void 0 ? void 0 : _appointment$patient3.name) || '-'
-                    })]
-                  }, "occupied-".concat(appointment.id));
-                })
-              })]
-            })]
-          })]
-        })]
-      })]
+      }), activeTab === 'dashboard' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_tabs_DoctorOverviewTab__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        appointments: appointments,
+        loading: loading,
+        loadAppointments: loadAppointments,
+        handleUpdateStatus: handleUpdateStatus,
+        handleRescheduleAppointment: handleRescheduleAppointment,
+        handleArchiveAppointment: handleArchiveAppointment,
+        formatDate: formatDate,
+        formatTime12Hour: formatTime12Hour,
+        getLocalDateKey: getLocalDateKey,
+        navigate: navigate,
+        onOpenArchive: function onOpenArchive() {
+          return setActiveTab('archive');
+        },
+        user: user
+      }), activeTab === 'patients' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_tabs_DoctorPatientRecordsTab__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        appointments: appointments,
+        formatDate: formatDate,
+        formatTime12Hour: formatTime12Hour
+      }), activeTab === 'reports' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_tabs_DoctorReportsTab__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        appointments: appointments
+      }), activeTab === 'archive' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_tabs_DoctorArchiveTab__WEBPACK_IMPORTED_MODULE_8__["default"], {
+        formatDate: formatDate,
+        formatTime12Hour: formatTime12Hour
+      }), activeTab === 'settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_10__.jsx)(_tabs_DoctorSettingsTab__WEBPACK_IMPORTED_MODULE_9__["default"], {})]
     })]
   });
 }
@@ -4094,7 +6414,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -4111,6 +6433,8 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
 
 
 
@@ -4589,18 +6913,18 @@ function DoctorSchedule() {
   var today = new Date();
   today.setHours(0, 0, 0, 0);
   var todayKey = getLocalDateKey(today);
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
     style: {
       background: 'linear-gradient(130deg, #d9e0e8 0%, #c1ccd8 100%)',
       minHeight: '100vh',
       padding: '24px 16px'
     },
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
       style: {
         maxWidth: '1360px',
         margin: '0 auto'
       },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
         style: {
           display: 'flex',
           justifyContent: 'space-between',
@@ -4609,16 +6933,28 @@ function DoctorSchedule() {
           gap: '12px',
           flexWrap: 'wrap'
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
-          style: {
-            color: '#1a202c',
-            margin: 0,
-            fontSize: '30px',
-            fontWeight: '700',
-            letterSpacing: '-0.01em'
-          },
-          children: "Doctor Appointments & Schedule"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            items: [{
+              label: 'Home',
+              to: '/doctor/dashboard'
+            }, {
+              label: activeTab === 'appointments' ? 'Appointments Calendar' : 'Manage Schedules'
+            }]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h1", {
+            style: {
+              color: '#1a202c',
+              margin: 0,
+              fontSize: '30px',
+              fontWeight: '700',
+              letterSpacing: '-0.01em'
+            },
+            children: "Doctor Appointments & Schedule"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
+            className: "care-theme-tag",
+            children: "Care Coordination"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
           onClick: function onClick() {
             return navigate('/doctor/dashboard');
           },
@@ -4635,27 +6971,21 @@ function DoctorSchedule() {
           },
           children: "\u2190 Back to Dashboard"
         })]
-      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        style: {
-          padding: '15px 20px',
-          backgroundColor: '#f4d2cf',
-          color: '#c45145',
-          borderRadius: '8px',
-          marginBottom: '20px',
-          border: '1px solid #e8b5af'
+      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setError('');
         },
         children: error
-      }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        style: {
-          padding: '15px 20px',
-          backgroundColor: '#d9f0e2',
-          color: '#2c8a63',
-          borderRadius: '8px',
-          marginBottom: '20px',
-          border: '1px solid #b8e0ca'
+      }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_5__.Alert, {
+        variant: "success",
+        closeable: true,
+        onClose: function onClose() {
+          return setSuccess('');
         },
         children: success
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
         style: {
           display: 'flex',
           marginBottom: '0',
@@ -4672,7 +7002,7 @@ function DoctorSchedule() {
           id: 'schedules',
           label: 'Manage Schedules'
         }].map(function (tab) {
-          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
             onClick: function onClick() {
               return setActiveTab(tab.id);
             },
@@ -4691,7 +7021,7 @@ function DoctorSchedule() {
             children: tab.label
           }, tab.id);
         })
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
         style: {
           backgroundColor: 'rgba(255, 255, 255, 0.97)',
           borderRadius: '0 0 12px 12px',
@@ -4700,7 +7030,7 @@ function DoctorSchedule() {
           border: '1px solid rgba(121, 136, 156, 0.24)',
           boxShadow: '0 12px 28px rgba(60, 85, 118, 0.08)'
         },
-        children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
           style: {
             textAlign: 'center',
             padding: '40px',
@@ -4711,29 +7041,29 @@ function DoctorSchedule() {
         }) : activeTab === 'appointments' ?
         /*#__PURE__*/
         // APPOINTMENTS TAB
-        (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
             style: {
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
               gap: '24px'
             },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                 style: {
                   backgroundColor: '#f7f9fc',
                   borderRadius: '10px',
                   padding: '20px',
                   border: '1px solid #d9e2ee'
                 },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                   style: {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     marginBottom: '20px'
                   },
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                     onClick: previousMonth,
                     style: {
                       background: 'none',
@@ -4742,14 +7072,14 @@ function DoctorSchedule() {
                       fontSize: '20px'
                     },
                     children: "\u2190"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("h3", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("h3", {
                     style: {
                       margin: 0,
                       fontSize: '16px',
                       fontWeight: '600'
                     },
                     children: [monthNames[selectedCalendarDate.getMonth()], " ", selectedCalendarDate.getFullYear()]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                     onClick: nextMonth,
                     style: {
                       background: 'none',
@@ -4759,7 +7089,7 @@ function DoctorSchedule() {
                     },
                     children: "\u2192"
                   })]
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                   style: {
                     display: 'grid',
                     gridTemplateColumns: 'repeat(7, 1fr)',
@@ -4767,7 +7097,7 @@ function DoctorSchedule() {
                     marginBottom: '10px'
                   },
                   children: dayNames.map(function (day) {
-                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                       style: {
                         textAlign: 'center',
                         fontWeight: '600',
@@ -4778,7 +7108,7 @@ function DoctorSchedule() {
                       children: day.slice(0, 3)
                     }, day);
                   })
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                   style: {
                     display: 'grid',
                     gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
@@ -4795,7 +7125,7 @@ function DoctorSchedule() {
                     var isSelected = date && selectedDateDetail && getLocalDateKey(date) === getLocalDateKey(selectedDateDetail);
                     var dateKey = date ? getLocalDateKey(date) : null;
                     var isHovering = hoveredDateCell === dateKey && busyCount > 0;
-                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                       onClick: function onClick() {
                         return date && setSelectedDateDetail(date);
                       },
@@ -4820,15 +7150,15 @@ function DoctorSchedule() {
                         boxShadow: isHovering ? '0 4px 12px rgba(122, 162, 219, 0.3)' : 'none',
                         opacity: date ? 1 : 0.55
                       },
-                      children: date && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                      children: date && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                           style: {
                             fontWeight: '600',
                             fontSize: '14px',
                             color: '#333'
                           },
                           children: date.getDate()
-                        }), patientNames.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                        }), patientNames.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                           style: {
                             fontSize: '11px',
                             color: '#5f6d80',
@@ -4837,7 +7167,7 @@ function DoctorSchedule() {
                             marginBottom: '4px'
                           },
                           children: patientNames.map(function (name, i) {
-                            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                               style: {
                                 whiteSpace: 'nowrap',
                                 overflow: 'hidden',
@@ -4847,7 +7177,7 @@ function DoctorSchedule() {
                               children: ["\u2022 ", name]
                             }, i);
                           })
-                        }), busyCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("span", {
+                        }), busyCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("span", {
                           style: {
                             fontSize: '10px',
                             backgroundColor: '#7aa2db',
@@ -4858,7 +7188,7 @@ function DoctorSchedule() {
                             alignSelf: 'flex-end'
                           },
                           children: [busyCount, " apt", busyCount > 1 ? 's' : '']
-                        }), isHovering && busyCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                        }), isHovering && busyCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                           style: {
                             position: 'absolute',
                             bottom: '-220px',
@@ -4876,7 +7206,7 @@ function DoctorSchedule() {
                             maxWidth: '300px',
                             width: 'max-content'
                           },
-                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                             style: {
                               fontWeight: 'bold',
                               marginBottom: '8px',
@@ -4886,30 +7216,30 @@ function DoctorSchedule() {
                             children: [busyCount, " Appointment", busyCount > 1 ? 's' : '']
                           }), busyAppointments.map(function (apt, i) {
                             var _apt$patient2;
-                            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                               style: {
                                 marginBottom: i < busyAppointments.length - 1 ? '8px' : '0',
                                 fontSize: '11px'
                               },
-                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                                 style: {
                                   fontWeight: '600',
                                   color: '#7aa2db',
                                   marginBottom: '2px'
                                 },
                                 children: ((_apt$patient2 = apt.patient) === null || _apt$patient2 === void 0 || (_apt$patient2 = _apt$patient2.user) === null || _apt$patient2 === void 0 ? void 0 : _apt$patient2.name) || 'Unknown Patient'
-                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                                 style: {
                                   color: '#bbb'
                                 },
                                 children: [formatTime(apt.appointment_time), " \u2022 ", apt.reason || 'No reason']
-                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                                 style: {
                                   color: '#aaa',
                                   fontSize: '10px',
                                   marginTop: '2px'
                                 },
-                                children: ["Status: ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                                children: ["Status: ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                                   style: {
                                     backgroundColor: apt.status === 'pending' ? '#d97706' : apt.status === 'confirmed' ? '#059669' : '#6366f1',
                                     padding: '1px 4px',
@@ -4919,7 +7249,7 @@ function DoctorSchedule() {
                                 })]
                               })]
                             }, i);
-                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                             style: {
                               position: 'absolute',
                               top: '-6px',
@@ -4936,17 +7266,17 @@ function DoctorSchedule() {
                       })
                     }, idx);
                   })
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                   style: {
                     marginTop: '20px',
                     fontSize: '12px',
                     color: '#666'
                   },
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                     style: {
                       marginBottom: '8px'
                     },
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                       style: {
                         display: 'inline-block',
                         width: '12px',
@@ -4956,8 +7286,8 @@ function DoctorSchedule() {
                         marginRight: '6px'
                       }
                     }), "Today"]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                       style: {
                         display: 'inline-block',
                         width: '12px',
@@ -4970,9 +7300,9 @@ function DoctorSchedule() {
                   })]
                 })]
               })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              children: selectedDateDetail ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
+              children: selectedDateDetail ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
                   style: {
                     margin: '0 0 16px',
                     fontSize: '20px',
@@ -4992,22 +7322,22 @@ function DoctorSchedule() {
                   var completed = appts.filter(function (a) {
                     return a.status === 'completed';
                   });
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                       style: {
                         display: 'grid',
                         gridTemplateColumns: '1fr 1fr',
                         gap: '12px',
                         marginBottom: '22px'
                       },
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                         style: {
                           backgroundColor: '#f0f4ff',
                           padding: '15px',
                           borderRadius: '10px',
                           borderLeft: '4px solid #7aa2db'
                         },
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                           style: {
                             fontSize: '11px',
                             color: '#5f6d80',
@@ -5016,7 +7346,7 @@ function DoctorSchedule() {
                             letterSpacing: '0.08em'
                           },
                           children: "OCCUPIED SLOTS"
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                           style: {
                             fontSize: '24px',
                             fontWeight: '700',
@@ -5024,14 +7354,14 @@ function DoctorSchedule() {
                           },
                           children: busy.length
                         })]
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                         style: {
                           backgroundColor: '#f0fdf4',
                           padding: '15px',
                           borderRadius: '10px',
                           borderLeft: '4px solid #2c8a63'
                         },
-                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                           style: {
                             fontSize: '11px',
                             color: '#5f6d80',
@@ -5040,7 +7370,7 @@ function DoctorSchedule() {
                             letterSpacing: '0.08em'
                           },
                           children: "COMPLETED"
-                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                           style: {
                             fontSize: '24px',
                             fontWeight: '700',
@@ -5049,11 +7379,11 @@ function DoctorSchedule() {
                           children: completed.length
                         })]
                       })]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                       style: {
                         marginBottom: '25px'
                       },
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h4", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h4", {
                         style: {
                           margin: '0 0 12px',
                           fontSize: '14px',
@@ -5061,7 +7391,7 @@ function DoctorSchedule() {
                           color: '#1a202c'
                         },
                         children: "Occupied Times"
-                      }), busy.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      }), busy.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                         style: {
                           padding: '15px',
                           backgroundColor: '#f5f5f5',
@@ -5071,7 +7401,7 @@ function DoctorSchedule() {
                           fontSize: '13px'
                         },
                         children: "No appointments scheduled for this date"
-                      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                         style: {
                           display: 'flex',
                           flexDirection: 'column',
@@ -5079,29 +7409,29 @@ function DoctorSchedule() {
                         },
                         children: busy.map(function (apt) {
                           var _apt$patient3;
-                          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                             style: {
                               padding: '12px',
                               border: '1px solid #dfe5ec',
                               borderRadius: '8px',
                               backgroundColor: '#fafbfd'
                             },
-                            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                               style: {
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 alignItems: 'start',
                                 marginBottom: '8px'
                               },
-                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                                   style: {
                                     fontWeight: '600',
                                     color: '#333',
                                     fontSize: '13px'
                                   },
                                   children: ((_apt$patient3 = apt.patient) === null || _apt$patient3 === void 0 || (_apt$patient3 = _apt$patient3.user) === null || _apt$patient3 === void 0 ? void 0 : _apt$patient3.name) || 'Unknown Patient'
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                                   style: {
                                     fontSize: '12px',
                                     color: '#666',
@@ -5109,7 +7439,7 @@ function DoctorSchedule() {
                                   },
                                   children: [formatTime(apt.appointment_time), " (", apt.appointment_duration || 90, " min)"]
                                 })]
-                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                                 style: {
                                   fontSize: '11px',
                                   padding: '4px 10px',
@@ -5120,21 +7450,21 @@ function DoctorSchedule() {
                                 },
                                 children: apt.status
                               })]
-                            }), apt.reason && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                            }), apt.reason && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                               style: {
                                 fontSize: '12px',
                                 color: '#666',
                                 marginBottom: '10px'
                               },
-                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+                              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("strong", {
                                 children: "Reason:"
                               }), " ", apt.reason]
-                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                               style: {
                                 display: 'flex',
                                 gap: '8px'
                               },
-                              children: [(apt.status === 'pending' || apt.status === 'confirmed' || apt.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                              children: [(apt.status === 'pending' || apt.status === 'confirmed' || apt.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                                 onClick: function onClick() {
                                   return handleRescheduleAppointment(apt);
                                 },
@@ -5149,8 +7479,8 @@ function DoctorSchedule() {
                                   fontWeight: '600'
                                 },
                                 children: "Reschedule"
-                              }), apt.status === 'pending' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                              }), apt.status === 'pending' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.Fragment, {
+                                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                                   onClick: function onClick() {
                                     return handleAppointmentStatusUpdate(apt.id, 'confirmed');
                                   },
@@ -5165,7 +7495,7 @@ function DoctorSchedule() {
                                     fontWeight: '600'
                                   },
                                   children: "Confirm"
-                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                                   onClick: function onClick() {
                                     return handleAppointmentStatusUpdate(apt.id, 'cancelled');
                                   },
@@ -5181,7 +7511,7 @@ function DoctorSchedule() {
                                   },
                                   children: "Cancel"
                                 })]
-                              }), apt.status === 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                              }), apt.status === 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                                 onClick: function onClick() {
                                   return handleAppointmentStatusUpdate(apt.id, 'completed');
                                 },
@@ -5196,7 +7526,7 @@ function DoctorSchedule() {
                                   fontWeight: '600'
                                 },
                                 children: "Mark Complete"
-                              }), apt.status !== 'pending' && apt.status !== 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                              }), apt.status !== 'pending' && apt.status !== 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                                 style: {
                                   fontSize: '12px',
                                   color: '#999'
@@ -5207,8 +7537,8 @@ function DoctorSchedule() {
                           }, apt.id);
                         })
                       })]
-                    }), completed.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h4", {
+                    }), completed.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h4", {
                         style: {
                           margin: '0 0 12px',
                           fontSize: '14px',
@@ -5216,7 +7546,7 @@ function DoctorSchedule() {
                           color: '#1a202c'
                         },
                         children: "Completed"
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                         style: {
                           display: 'flex',
                           flexDirection: 'column',
@@ -5224,7 +7554,7 @@ function DoctorSchedule() {
                         },
                         children: completed.map(function (apt) {
                           var _apt$patient4;
-                          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                             style: {
                               padding: '10px',
                               backgroundColor: '#f0fdf4',
@@ -5240,7 +7570,7 @@ function DoctorSchedule() {
                     })]
                   });
                 }()]
-              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+              }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                 style: {
                   padding: '40px',
                   textAlign: 'center',
@@ -5248,7 +7578,7 @@ function DoctorSchedule() {
                   backgroundColor: '#f5f5f5',
                   borderRadius: '8px'
                 },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                   style: {
                     fontSize: '16px'
                   },
@@ -5260,33 +7590,33 @@ function DoctorSchedule() {
         }) :
         /*#__PURE__*/
         // SCHEDULES TAB
-        (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        (0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
           style: {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
             gap: '24px'
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
             style: {
               backgroundColor: '#f7f9fc',
               padding: '25px',
               borderRadius: '10px',
               border: '1px solid #d9e2ee'
             },
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
               style: {
                 margin: '0 0 20px',
                 fontSize: '16px',
                 fontWeight: '600'
               },
               children: editMode ? 'Edit Schedule' : 'Add New Schedule'
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("form", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("form", {
               onSubmit: handleSubmit,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                 style: {
                   marginBottom: '20px'
                 },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("label", {
                   style: {
                     display: 'block',
                     marginBottom: '8px',
@@ -5295,7 +7625,7 @@ function DoctorSchedule() {
                     color: '#333'
                   },
                   children: "Day of Week"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("select", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("select", {
                   name: "day_of_week",
                   value: formData.day_of_week,
                   onChange: handleChange,
@@ -5309,17 +7639,17 @@ function DoctorSchedule() {
                     fontFamily: 'inherit'
                   },
                   children: daysOfWeek.map(function (day) {
-                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("option", {
                       value: day,
                       children: day.charAt(0).toUpperCase() + day.slice(1)
                     }, day);
                   })
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                 style: {
                   marginBottom: '20px'
                 },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("label", {
                   style: {
                     display: 'block',
                     marginBottom: '8px',
@@ -5328,7 +7658,7 @@ function DoctorSchedule() {
                     color: '#333'
                   },
                   children: "Start Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("input", {
                   type: "time",
                   name: "start_time",
                   value: formData.start_time,
@@ -5343,11 +7673,11 @@ function DoctorSchedule() {
                     fontFamily: 'inherit'
                   }
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                 style: {
                   marginBottom: '20px'
                 },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("label", {
                   style: {
                     display: 'block',
                     marginBottom: '8px',
@@ -5356,7 +7686,7 @@ function DoctorSchedule() {
                     color: '#333'
                   },
                   children: "End Time"
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("input", {
                   type: "time",
                   name: "end_time",
                   value: formData.end_time,
@@ -5371,18 +7701,18 @@ function DoctorSchedule() {
                     fontFamily: 'inherit'
                   }
                 })]
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
                 style: {
                   marginBottom: '20px'
                 },
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("label", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("label", {
                   style: {
                     display: 'flex',
                     alignItems: 'center',
                     cursor: 'pointer',
                     fontSize: '14px'
                   },
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("input", {
                     type: "checkbox",
                     name: "is_available",
                     checked: formData.is_available,
@@ -5395,12 +7725,12 @@ function DoctorSchedule() {
                     }
                   }), "Available for appointments"]
                 })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                 style: {
                   display: 'flex',
                   gap: '10px'
                 },
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                   type: "submit",
                   disabled: submitting,
                   style: {
@@ -5416,7 +7746,7 @@ function DoctorSchedule() {
                     transition: 'background-color 0.2s'
                   },
                   children: submitting ? 'Saving...' : editMode ? 'Update Schedule' : 'Add Schedule'
-                }), editMode && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                }), editMode && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                   type: "button",
                   onClick: resetForm,
                   style: {
@@ -5432,15 +7762,15 @@ function DoctorSchedule() {
                 })]
               })]
             })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("h3", {
               style: {
                 margin: '0 0 20px',
                 fontSize: '16px',
                 fontWeight: '600'
               },
               children: "Your Weekly Schedules"
-            }), schedules.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            }), schedules.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
               style: {
                 padding: '30px',
                 backgroundColor: '#f5f5f5',
@@ -5449,14 +7779,14 @@ function DoctorSchedule() {
                 color: '#999'
               },
               children: "No schedules set yet. Create your first one!"
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("div", {
               style: {
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '12px'
               },
               children: schedules.map(function (schedule) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                   style: {
                     padding: '15px',
                     border: '1px solid #d6dee9',
@@ -5466,8 +7796,8 @@ function DoctorSchedule() {
                     justifyContent: 'space-between',
                     alignItems: 'center'
                   },
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("p", {
                       style: {
                         margin: '0 0 6px',
                         fontWeight: '600',
@@ -5476,14 +7806,14 @@ function DoctorSchedule() {
                         color: '#1a202c'
                       },
                       children: schedule.day_of_week
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("p", {
                       style: {
                         margin: '0 0 6px',
                         fontSize: '13px',
                         color: '#666'
                       },
                       children: [formatTime(schedule.start_time), " - ", formatTime(schedule.end_time)]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("span", {
                       style: {
                         fontSize: '11px',
                         padding: '4px 8px',
@@ -5494,12 +7824,12 @@ function DoctorSchedule() {
                       },
                       children: schedule.is_available ? '✓ Available' : '✗ Unavailable'
                     })]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsxs)("div", {
                     style: {
                       display: 'flex',
                       gap: '6px'
                     },
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                       onClick: function onClick() {
                         return handleEdit(schedule);
                       },
@@ -5514,7 +7844,7 @@ function DoctorSchedule() {
                         fontWeight: '600'
                       },
                       children: "Edit"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_6__.jsx)("button", {
                       onClick: function onClick() {
                         return handleDelete(schedule.id);
                       },
@@ -5544,6 +7874,1830 @@ function DoctorSchedule() {
 
 /***/ },
 
+/***/ "./resources/js/components/Doctor/tabs/DoctorArchiveTab.js"
+/*!*****************************************************************!*\
+  !*** ./resources/js/components/Doctor/tabs/DoctorArchiveTab.js ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../api/axios */ "./resources/js/api/axios.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+function DoctorArchiveTab(_ref) {
+  var formatDate = _ref.formatDate,
+    formatTime12Hour = _ref.formatTime12Hour;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    appointments = _useState2[0],
+    setAppointments = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+    _useState6 = _slicedToArray(_useState5, 2),
+    archiveStatusFilter = _useState6[0],
+    setArchiveStatusFilter = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('date_desc'),
+    _useState8 = _slicedToArray(_useState7, 2),
+    archiveSort = _useState8[0],
+    setArchiveSort = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    archiveSearch = _useState0[0],
+    setArchiveSearch = _useState0[1];
+  var loadArchivedAppointments = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+      var status,
+        params,
+        response,
+        _args = arguments,
+        _t;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.p = _context.n) {
+          case 0:
+            status = _args.length > 0 && _args[0] !== undefined ? _args[0] : archiveStatusFilter;
+            _context.p = 1;
+            setLoading(true);
+            params = {
+              archived: 1
+            };
+            if (status && status !== 'all') {
+              params.status = status;
+            }
+            _context.n = 2;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_1__["default"].get('/doctor/appointments', {
+              params: params
+            });
+          case 2:
+            response = _context.v;
+            setAppointments(response.data.data || []);
+            _context.n = 4;
+            break;
+          case 3:
+            _context.p = 3;
+            _t = _context.v;
+            console.error('Failed to load archived appointments:', _t);
+            setAppointments([]);
+          case 4:
+            _context.p = 4;
+            setLoading(false);
+            return _context.f(4);
+          case 5:
+            return _context.a(2);
+        }
+      }, _callee, null, [[1, 3, 4, 5]]);
+    }));
+    return function loadArchivedAppointments() {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadArchivedAppointments();
+  }, []);
+  var visibleAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var filtered = appointments.filter(function (appointment) {
+      var _appointment$patient;
+      var search = archiveSearch.trim().toLowerCase();
+      if (!search) return true;
+      return (((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '').toLowerCase().includes(search) || (appointment.reason || '').toLowerCase().includes(search);
+    });
+    var sorted = _toConsumableArray(filtered);
+    if (archiveSort === 'date_asc') {
+      sorted.sort(function (a, b) {
+        return new Date(a.appointment_date || 0) - new Date(b.appointment_date || 0);
+      });
+    } else if (archiveSort === 'status_asc') {
+      sorted.sort(function (a, b) {
+        return (a.status || '').localeCompare(b.status || '');
+      });
+    } else if (archiveSort === 'status_desc') {
+      sorted.sort(function (a, b) {
+        return (b.status || '').localeCompare(a.status || '');
+      });
+    } else {
+      sorted.sort(function (a, b) {
+        return new Date(b.appointment_date || 0) - new Date(a.appointment_date || 0);
+      });
+    }
+    return sorted;
+  }, [appointments, archiveSearch, archiveSort]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+    className: "doctor-archive-tab doctor-dashboard__content-card",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "doctor-dashboard__content-header",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+        children: "Archive List"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_2__.Button, {
+        type: "button",
+        variant: "primary",
+        onClick: loadArchivedAppointments,
+        disabled: loading,
+        children: loading ? 'Loading...' : 'Refresh'
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "doctor-dashboard__filters-row",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+        type: "text",
+        value: archiveSearch,
+        onChange: function onChange(e) {
+          return setArchiveSearch(e.target.value);
+        },
+        className: "doctor-dashboard__filter-input",
+        placeholder: "Search patient or reason"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+        value: archiveStatusFilter,
+        onChange: function onChange(e) {
+          var value = e.target.value;
+          setArchiveStatusFilter(value);
+          loadArchivedAppointments(value);
+        },
+        className: "doctor-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "all",
+          children: "All statuses"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "pending",
+          children: "Pending"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "confirmed",
+          children: "Confirmed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "completed",
+          children: "Completed"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "cancelled",
+          children: "Cancelled"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "rescheduled",
+          children: "Rescheduled"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+        value: archiveSort,
+        onChange: function onChange(e) {
+          return setArchiveSort(e.target.value);
+        },
+        className: "doctor-dashboard__filter-select",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "date_desc",
+          children: "Date newest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "date_asc",
+          children: "Date oldest"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "status_asc",
+          children: "Status A-Z"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+          value: "status_desc",
+          children: "Status Z-A"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+      className: "doctor-dashboard__table-container",
+      children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        style: {
+          padding: '40px',
+          textAlign: 'center'
+        },
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_2__.LoadingSpinner, {
+          size: "lg",
+          message: "Loading archived appointments..."
+        })
+      }) : visibleAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        style: {
+          padding: '40px',
+          textAlign: 'center',
+          color: '#666'
+        },
+        children: "No archived appointments match your filters."
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("table", {
+        className: "doctor-dashboard__table",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("thead", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
+              children: "Patient"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
+              children: "Date"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
+              children: "Time"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
+              children: "Status"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("th", {
+              children: "Reason"
+            })]
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("tbody", {
+          children: visibleAppointments.map(function (appointment) {
+            var _appointment$patient2;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
+                children: ((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
+                children: formatDate(appointment.appointment_date)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
+                children: formatTime12Hour(appointment.appointment_time)
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_2__.Badge, {
+                  variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                  children: appointment.status
+                })
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("td", {
+                children: appointment.reason || '-'
+              })]
+            }, appointment.id);
+          })
+        })]
+      })
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorArchiveTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Doctor/tabs/DoctorOverviewTab.js"
+/*!******************************************************************!*\
+  !*** ./resources/js/components/Doctor/tabs/DoctorOverviewTab.js ***!
+  \******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+function DoctorOverviewTab(_ref) {
+  var _user$doctor, _user$doctor2;
+  var appointments = _ref.appointments,
+    loading = _ref.loading,
+    loadAppointments = _ref.loadAppointments,
+    handleUpdateStatus = _ref.handleUpdateStatus,
+    handleRescheduleAppointment = _ref.handleRescheduleAppointment,
+    handleArchiveAppointment = _ref.handleArchiveAppointment,
+    formatDate = _ref.formatDate,
+    formatTime12Hour = _ref.formatTime12Hour,
+    getLocalDateKey = _ref.getLocalDateKey,
+    navigate = _ref.navigate,
+    onOpenArchive = _ref.onOpenArchive,
+    user = _ref.user;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+    _useState2 = _slicedToArray(_useState, 2),
+    statusFilter = _useState2[0],
+    setStatusFilter = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(new Date()),
+    _useState4 = _slicedToArray(_useState3, 2),
+    calendarMonth = _useState4[0],
+    setCalendarMonth = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+      return getLocalDateKey(new Date());
+    }),
+    _useState6 = _slicedToArray(_useState5, 2),
+    selectedDate = _useState6[0],
+    setSelectedDate = _useState6[1];
+  var filteredAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return appointments.filter(function (appointment) {
+      if (statusFilter === 'all') return true;
+      return (appointment.status || '').toLowerCase() === statusFilter;
+    });
+  }, [appointments, statusFilter]);
+  var totalAppointments = appointments.length;
+  var pendingAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'pending';
+  }).length;
+  var confirmedAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'confirmed';
+  }).length;
+  var completedAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'completed';
+  }).length;
+  var upcomingAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return _toConsumableArray(appointments).filter(function (appointment) {
+      return ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase());
+    }).sort(function (a, b) {
+      var aDate = new Date("".concat(formatDate(a.appointment_date), "T").concat(a.appointment_time || '00:00:00'));
+      var bDate = new Date("".concat(formatDate(b.appointment_date), "T").concat(b.appointment_time || '00:00:00'));
+      return aDate - bDate;
+    }).slice(0, 6);
+  }, [appointments, formatDate]);
+  var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var occupiedAppointments = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return appointments.filter(function (appointment) {
+      return ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase());
+    });
+  }, [appointments]);
+  var occupiedByDate = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return occupiedAppointments.reduce(function (accumulator, appointment) {
+      var dateKey = formatDate(appointment.appointment_date);
+      if (!dateKey || dateKey === '-') {
+        return accumulator;
+      }
+      if (!accumulator[dateKey]) {
+        accumulator[dateKey] = [];
+      }
+      accumulator[dateKey].push(appointment);
+      return accumulator;
+    }, {});
+  }, [occupiedAppointments, formatDate]);
+  var selectedDateOccupiedSlots = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    return _toConsumableArray(occupiedByDate[selectedDate] || []).sort(function (a, b) {
+      return (a.appointment_time || '').localeCompare(b.appointment_time || '');
+    });
+  }, [occupiedByDate, selectedDate]);
+  var getCalendarDays = function getCalendarDays(monthDate) {
+    var year = monthDate.getFullYear();
+    var month = monthDate.getMonth();
+    var firstDayOfMonth = new Date(year, month, 1);
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var cells = [];
+    for (var index = 0; index < firstDayOfMonth.getDay(); index += 1) {
+      cells.push(null);
+    }
+    for (var day = 1; day <= daysInMonth; day += 1) {
+      cells.push(new Date(year, month, day));
+    }
+    return cells;
+  };
+  var calendarDays = getCalendarDays(calendarMonth);
+  var goToPreviousMonth = function goToPreviousMonth() {
+    setCalendarMonth(function (current) {
+      return new Date(current.getFullYear(), current.getMonth() - 1, 1);
+    });
+  };
+  var goToNextMonth = function goToNextMonth() {
+    setCalendarMonth(function (current) {
+      return new Date(current.getFullYear(), current.getMonth() + 1, 1);
+    });
+  };
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "doctor-overview-tab",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "doctor-dashboard__stats-grid doctor-dashboard__stats-grid--four",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "doctor-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-title",
+          children: "TOTAL APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-value",
+          children: totalAppointments
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-subtitle",
+          children: "All records"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "doctor-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-title",
+          children: "PENDING"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-value",
+          children: pendingAppointments
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-subtitle",
+          children: "Awaiting response"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "doctor-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-title",
+          children: "CONFIRMED"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-value",
+          children: confirmedAppointments
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-subtitle",
+          children: "Scheduled visits"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "doctor-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-title",
+          children: "COMPLETED"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-value",
+          children: completedAppointments
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__kpi-subtitle",
+          children: "Done consultations"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "doctor-dashboard__content-grid",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "doctor-dashboard__content-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__content-header",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "Appointments"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__appointment-actions",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              onClick: onOpenArchive,
+              className: "doctor-dashboard__btn-archive-page",
+              children: "Open Archive"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              onClick: function onClick() {
+                return navigate('/doctor/schedule');
+              },
+              className: "doctor-dashboard__btn-schedule",
+              children: "Manage Weekly Schedule"
+            })]
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__profile-meta",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            children: ["Specialization: ", (user === null || user === void 0 || (_user$doctor = user.doctor) === null || _user$doctor === void 0 || (_user$doctor = _user$doctor.specialization) === null || _user$doctor === void 0 ? void 0 : _user$doctor.name) || '-']
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+            children: ["License: ", (user === null || user === void 0 || (_user$doctor2 = user.doctor) === null || _user$doctor2 === void 0 ? void 0 : _user$doctor2.license_number) || '-']
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__filters-row",
+          children: ['all', 'pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'].map(function (status) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              onClick: function onClick() {
+                return setStatusFilter(status);
+              },
+              className: "doctor-dashboard__filter-btn ".concat(statusFilter === status ? 'doctor-dashboard__filter-btn--active' : ''),
+              children: status
+            }, status);
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__table-container",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+            className: "doctor-dashboard__table",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Patient"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Date"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Time"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Status"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Reason"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Actions"
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+              children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  colSpan: "6",
+                  style: {
+                    padding: '40px',
+                    textAlign: 'center'
+                  },
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.LoadingSpinner, {
+                    size: "lg",
+                    message: "Loading appointments..."
+                  })
+                })
+              }) : filteredAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  colSpan: "6",
+                  className: "doctor-dashboard__empty-row",
+                  children: "No appointments scheduled."
+                })
+              }) : filteredAppointments.map(function (appointment) {
+                var _appointment$patient;
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: ((_appointment$patient = appointment.patient) === null || _appointment$patient === void 0 || (_appointment$patient = _appointment$patient.user) === null || _appointment$patient === void 0 ? void 0 : _appointment$patient.name) || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: formatDate(appointment.appointment_date)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: formatTime12Hour(appointment.appointment_time)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                      variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                      children: appointment.status
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: appointment.reason || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                      className: "doctor-dashboard__appointment-actions",
+                      children: [appointment.status === 'pending' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "success",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleUpdateStatus(appointment.id, 'confirmed');
+                          },
+                          children: "Confirm"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "secondary",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleRescheduleAppointment(appointment);
+                          },
+                          children: "Reschedule"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "danger",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleUpdateStatus(appointment.id, 'cancelled');
+                          },
+                          children: "Cancel"
+                        })]
+                      }), appointment.status === 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "secondary",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleRescheduleAppointment(appointment);
+                          },
+                          children: "Reschedule"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "success",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleUpdateStatus(appointment.id, 'completed');
+                          },
+                          children: "Complete"
+                        })]
+                      }), appointment.status !== 'pending' && appointment.status !== 'confirmed' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.Fragment, {
+                        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                          type: "button",
+                          variant: "secondary",
+                          size: "sm",
+                          onClick: function onClick() {
+                            return handleArchiveAppointment(appointment.id);
+                          },
+                          children: "Archive"
+                        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                          className: "doctor-dashboard__action-note",
+                          children: "No actions"
+                        })]
+                      }), (appointment.status === 'pending' || appointment.status === 'confirmed') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                        type: "button",
+                        variant: "secondary",
+                        size: "sm",
+                        onClick: function onClick() {
+                          return handleArchiveAppointment(appointment.id);
+                        },
+                        children: "Archive"
+                      })]
+                    })
+                  })]
+                }, appointment.id);
+              })
+            })]
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "doctor-dashboard__upcoming-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "Upcoming"
+        }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "doctor-dashboard__empty-note",
+          children: "No upcoming appointments."
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+          className: "doctor-dashboard__upcoming-list",
+          children: upcomingAppointments.map(function (appointment) {
+            var _appointment$patient2;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("li", {
+              className: "doctor-dashboard__upcoming-item",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  className: "doctor-dashboard__upcoming-time",
+                  children: [formatDate(appointment.appointment_date), " ", formatTime12Hour(appointment.appointment_time)]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  className: "doctor-dashboard__upcoming-patient",
+                  children: ((_appointment$patient2 = appointment.patient) === null || _appointment$patient2 === void 0 || (_appointment$patient2 = _appointment$patient2.user) === null || _appointment$patient2 === void 0 ? void 0 : _appointment$patient2.name) || '-'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                children: appointment.status
+              })]
+            }, "upcoming-".concat(appointment.id));
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__calendar-sync",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__calendar-header",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+              children: "Occupied Slots Calendar"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              onClick: function onClick() {
+                return loadAppointments(false);
+              },
+              className: "doctor-dashboard__calendar-refresh",
+              children: "Refresh"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__calendar-nav",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              onClick: goToPreviousMonth,
+              "aria-label": "Previous month",
+              children: "\u2190"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("span", {
+              children: [monthNames[calendarMonth.getMonth()], " ", calendarMonth.getFullYear()]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              type: "button",
+              onClick: goToNextMonth,
+              "aria-label": "Next month",
+              children: "\u2192"
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "doctor-dashboard__calendar-grid doctor-dashboard__calendar-grid--header",
+            children: weekDays.map(function (day) {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                children: day
+              }, day);
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "doctor-dashboard__calendar-grid",
+            children: calendarDays.map(function (dayDate, index) {
+              if (!dayDate) {
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                  className: "doctor-dashboard__calendar-day doctor-dashboard__calendar-day--empty"
+                }, "empty-".concat(index));
+              }
+              var dateKey = getLocalDateKey(dayDate);
+              var occupiedCount = (occupiedByDate[dateKey] || []).length;
+              var isSelected = selectedDate === dateKey;
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+                type: "button",
+                onClick: function onClick() {
+                  return setSelectedDate(dateKey);
+                },
+                className: "doctor-dashboard__calendar-day ".concat(isSelected ? 'doctor-dashboard__calendar-day--selected' : ''),
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__calendar-date",
+                  children: dayDate.getDate()
+                }), occupiedCount > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__calendar-badge",
+                  children: occupiedCount
+                })]
+              }, dateKey);
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__occupied-slots",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__occupied-title",
+              children: [selectedDate, " \xB7 Occupied Time Slots"]
+            }), selectedDateOccupiedSlots.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+              className: "doctor-dashboard__empty-note",
+              children: "No occupied slots for selected date."
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+              className: "doctor-dashboard__occupied-list",
+              children: selectedDateOccupiedSlots.map(function (appointment) {
+                var _appointment$patient3;
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("li", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                    children: formatTime12Hour(appointment.appointment_time)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                    children: ((_appointment$patient3 = appointment.patient) === null || _appointment$patient3 === void 0 || (_appointment$patient3 = _appointment$patient3.user) === null || _appointment$patient3 === void 0 ? void 0 : _appointment$patient3.name) || '-'
+                  })]
+                }, "occupied-".concat(appointment.id));
+              })
+            })]
+          })]
+        })]
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorOverviewTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Doctor/tabs/DoctorPatientRecordsTab.js"
+/*!************************************************************************!*\
+  !*** ./resources/js/components/Doctor/tabs/DoctorPatientRecordsTab.js ***!
+  \************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+function DoctorPatientRecordsTab(_ref) {
+  var _selectedPatient$user, _selectedPatient$user2;
+  var appointments = _ref.appointments,
+    formatDate = _ref.formatDate,
+    formatTime12Hour = _ref.formatTime12Hour;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState2 = _slicedToArray(_useState, 2),
+    patientSearch = _useState2[0],
+    setPatientSearch = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState4 = _slicedToArray(_useState3, 2),
+    selectedPatient = _useState4[0],
+    setSelectedPatient = _useState4[1];
+  var patients = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var uniquePatients = {};
+    appointments.forEach(function (appointment) {
+      var patient = appointment.patient;
+      if (patient && patient.id) {
+        uniquePatients[patient.id] = patient;
+      }
+    });
+    return Object.values(uniquePatients);
+  }, [appointments]);
+  var filteredPatients = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var searchText = patientSearch.trim().toLowerCase();
+    if (!searchText) {
+      return patients;
+    }
+    return patients.filter(function (patient) {
+      var _patient$user, _patient$user2;
+      return (((_patient$user = patient.user) === null || _patient$user === void 0 ? void 0 : _patient$user.name) || '').toLowerCase().includes(searchText) || (((_patient$user2 = patient.user) === null || _patient$user2 === void 0 ? void 0 : _patient$user2.email) || '').toLowerCase().includes(searchText);
+    });
+  }, [patients, patientSearch]);
+  var patientAppointmentHistory = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    if (!selectedPatient) {
+      return [];
+    }
+    return appointments.filter(function (appointment) {
+      return appointment.patient_id === selectedPatient.id;
+    });
+  }, [appointments, selectedPatient]);
+  var selectedPatientStats = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(function () {
+    var totalVisits = patientAppointmentHistory.length;
+    var completedVisits = patientAppointmentHistory.filter(function (appointment) {
+      return appointment.status === 'completed';
+    }).length;
+    var upcomingVisits = patientAppointmentHistory.filter(function (appointment) {
+      return ['pending', 'confirmed', 'rescheduled'].includes(appointment.status);
+    }).length;
+    return {
+      totalVisits: totalVisits,
+      completedVisits: completedVisits,
+      upcomingVisits: upcomingVisits
+    };
+  }, [patientAppointmentHistory]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+    className: "doctor-patient-records-tab doctor-dashboard__patients-container",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "doctor-dashboard__patients-layout",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("aside", {
+        className: "doctor-dashboard__patients-sidebar",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+          label: "Search Patients",
+          type: "text",
+          value: patientSearch,
+          onChange: function onChange(e) {
+            return setPatientSearch(e.target.value);
+          },
+          placeholder: "Search by patient name or email"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__patients-toolbar",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__patients-label",
+            children: "Patient Directory"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__patients-count",
+            children: filteredPatients.length
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "doctor-dashboard__patients-list",
+          children: filteredPatients.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            className: "doctor-dashboard__empty-note",
+            children: "No patients found."
+          }) : filteredPatients.map(function (patient) {
+            var _patient$user3, _patient$user4;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+              type: "button",
+              className: "doctor-dashboard__patient-item ".concat((selectedPatient === null || selectedPatient === void 0 ? void 0 : selectedPatient.id) === patient.id ? 'doctor-dashboard__patient-item--active' : ''),
+              onClick: function onClick() {
+                return setSelectedPatient(patient);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-name",
+                children: ((_patient$user3 = patient.user) === null || _patient$user3 === void 0 ? void 0 : _patient$user3.name) || 'Unknown'
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-email",
+                children: ((_patient$user4 = patient.user) === null || _patient$user4 === void 0 ? void 0 : _patient$user4.email) || '-'
+              })]
+            }, patient.id);
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("section", {
+        className: "doctor-dashboard__patient-details",
+        children: selectedPatient ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+          variant: "elevated",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-header",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+              children: ((_selectedPatient$user = selectedPatient.user) === null || _selectedPatient$user === void 0 ? void 0 : _selectedPatient$user.name) || 'Unknown Patient'
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+              variant: "info",
+              children: selectedPatient.status || 'active'
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-summary-grid",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-summary-card",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-label",
+                children: "Total Visits"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-value",
+                children: selectedPatientStats.totalVisits
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-summary-card",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-label",
+                children: "Completed"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-value",
+                children: selectedPatientStats.completedVisits
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-summary-card",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-label",
+                children: "Upcoming"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__patient-summary-value",
+                children: selectedPatientStats.upcomingVisits
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-info",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+              children: "Contact Information"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-data-grid",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Email"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: ((_selectedPatient$user2 = selectedPatient.user) === null || _selectedPatient$user2 === void 0 ? void 0 : _selectedPatient$user2.email) || '-'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Phone"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.phone || '-'
+                })]
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-info",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+              children: "Medical Information"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-data-grid",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Blood Group"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.blood_group || '-'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item doctor-dashboard__patient-data-item--full",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Medical History"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.medical_history || '-'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item doctor-dashboard__patient-data-item--full",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Allergies"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.allergies || '-'
+                })]
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-info",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+              children: "Emergency Contact"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__patient-data-grid",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Name"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.emergency_contact_name || '-'
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                className: "doctor-dashboard__patient-data-item",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-label",
+                  children: "Phone"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                  className: "doctor-dashboard__patient-data-value",
+                  children: selectedPatient.emergency_contact_phone || '-'
+                })]
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__patient-appointments",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+              children: "Appointment History"
+            }), patientAppointmentHistory.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+              className: "doctor-dashboard__empty-note",
+              children: "No appointments with this patient."
+            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__table-container",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+                className: "doctor-dashboard__table",
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                      children: "Date"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                      children: "Time"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                      children: "Status"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                      children: "Reason"
+                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                      children: "Notes"
+                    })]
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+                  children: patientAppointmentHistory.map(function (appointment) {
+                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                        children: formatDate(appointment.appointment_date)
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                        children: formatTime12Hour(appointment.appointment_time)
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                          variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                          children: appointment.status
+                        })
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                        children: appointment.reason || '-'
+                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                        children: appointment.notes || appointment.diagnosis || '-'
+                      })]
+                    }, appointment.id);
+                  })
+                })]
+              })
+            })]
+          })]
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+          variant: "elevated",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+            className: "doctor-dashboard__empty-note",
+            children: "Select a patient to view their details and appointment history."
+          })
+        })
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorPatientRecordsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Doctor/tabs/DoctorReportsTab.js"
+/*!*****************************************************************!*\
+  !*** ./resources/js/components/Doctor/tabs/DoctorReportsTab.js ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+function DoctorReportsTab(_ref) {
+  var appointments = _ref.appointments;
+  var totalAppointments = appointments.length;
+  var pendingAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'pending';
+  }).length;
+  var confirmedAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'confirmed';
+  }).length;
+  var completedAppointments = appointments.filter(function (appointment) {
+    return appointment.status === 'completed';
+  }).length;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "doctor-reports-tab doctor-dashboard__reports-container",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "doctor-dashboard__reports-grid",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+        variant: "elevated",
+        className: "doctor-dashboard__report-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "Appointment Summary"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__report-stats",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__report-stat",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-label",
+              children: "Total Appointments"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-value",
+              children: totalAppointments
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__report-stat",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-label",
+              children: "Completed"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-value",
+              style: {
+                color: '#2c8a63'
+              },
+              children: completedAppointments
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__report-stat",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-label",
+              children: "Pending"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-value",
+              style: {
+                color: '#b97a18'
+              },
+              children: pendingAppointments
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__report-stat",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-label",
+              children: "Confirmed"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__report-stat-value",
+              style: {
+                color: '#3d6f9f'
+              },
+              children: confirmedAppointments
+            })]
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+        variant: "elevated",
+        className: "doctor-dashboard__report-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "Performance Metrics"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__report-metrics",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__metric",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__metric-name",
+              children: "Completion Rate"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__metric-value",
+              children: [totalAppointments > 0 ? Math.round(completedAppointments / totalAppointments * 100) : 0, "%"]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__metric-progress",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__metric-progress-bar",
+                style: {
+                  width: "".concat(totalAppointments > 0 ? completedAppointments / totalAppointments * 100 : 0, "%")
+                }
+              })
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+            className: "doctor-dashboard__metric",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__metric-name",
+              children: "Pending Rate"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+              className: "doctor-dashboard__metric-value",
+              children: [totalAppointments > 0 ? Math.round(pendingAppointments / totalAppointments * 100) : 0, "%"]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__metric-progress",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                className: "doctor-dashboard__metric-progress-bar",
+                style: {
+                  width: "".concat(totalAppointments > 0 ? pendingAppointments / totalAppointments * 100 : 0, "%"),
+                  background: '#b97a18'
+                }
+              })
+            })]
+          })]
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+      variant: "elevated",
+      className: "doctor-dashboard__report-card-full",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+        children: "Appointment Distribution by Status"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "doctor-dashboard__status-distribution",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__status-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-badge",
+            style: {
+              background: '#2c8a63'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-label",
+            children: "Completed"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-count",
+            children: completedAppointments
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "doctor-dashboard__status-bar",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__status-bar-fill",
+              style: {
+                width: "".concat(totalAppointments > 0 ? completedAppointments / totalAppointments * 100 : 0, "%"),
+                background: '#2c8a63'
+              }
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__status-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-badge",
+            style: {
+              background: '#b97a18'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-label",
+            children: "Pending"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-count",
+            children: pendingAppointments
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "doctor-dashboard__status-bar",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__status-bar-fill",
+              style: {
+                width: "".concat(totalAppointments > 0 ? pendingAppointments / totalAppointments * 100 : 0, "%"),
+                background: '#b97a18'
+              }
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "doctor-dashboard__status-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-badge",
+            style: {
+              background: '#3d6f9f'
+            }
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-label",
+            children: "Confirmed"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "doctor-dashboard__status-count",
+            children: confirmedAppointments
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "doctor-dashboard__status-bar",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+              className: "doctor-dashboard__status-bar-fill",
+              style: {
+                width: "".concat(totalAppointments > 0 ? confirmedAppointments / totalAppointments * 100 : 0, "%"),
+                background: '#3d6f9f'
+              }
+            })
+          })]
+        })]
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorReportsTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Doctor/tabs/DoctorSettingsTab.js"
+/*!******************************************************************!*\
+  !*** ./resources/js/components/Doctor/tabs/DoctorSettingsTab.js ***!
+  \******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../context/AuthContext */ "./resources/js/context/AuthContext.js");
+/* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../api/axios */ "./resources/js/api/axios.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+var DEFAULT_SETTINGS = {
+  notification_settings: {
+    email_appointment_reminder: true,
+    email_appointment_status_update: true,
+    sms_appointment_reminder: false,
+    sms_appointment_status_update: false
+  },
+  privacy_settings: {
+    profile_visibility: 'public',
+    share_contact_with_staff: true
+  },
+  display_settings: {
+    theme: 'light',
+    language: 'en',
+    date_format: 'MM/DD/YYYY',
+    time_format: '12h'
+  },
+  role_specific_settings: {
+    business_hours_enabled: true,
+    business_hours_start: '09:00',
+    business_hours_end: '17:00',
+    auto_responder_enabled: false,
+    auto_responder_message: 'Thank you for contacting. I will get back to you soon.',
+    appointment_notification_preferences: 'all'
+  }
+};
+function DoctorSettingsTab() {
+  var _useAuth = (0,_context_AuthContext__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
+    user = _useAuth.user;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(DEFAULT_SETTINGS),
+    _useState2 = _slicedToArray(_useState, 2),
+    settings = _useState2[0],
+    setSettings = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    saving = _useState6[0],
+    setSaving = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState8 = _slicedToArray(_useState7, 2),
+    error = _useState8[0],
+    setError = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    success = _useState0[0],
+    setSuccess = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('notifications'),
+    _useState10 = _slicedToArray(_useState1, 2),
+    activeSection = _useState10[0],
+    setActiveSection = _useState10[1];
+  var loadSettings = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var response, incoming, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          _context.p = 0;
+          setLoading(true);
+          _context.n = 1;
+          return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].get('/doctor/settings');
+        case 1:
+          response = _context.v;
+          if (response.data.success) {
+            incoming = response.data.data || {};
+            setSettings({
+              notification_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.notification_settings), incoming.notification_settings || {}),
+              privacy_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.privacy_settings), incoming.privacy_settings || {}),
+              display_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.display_settings), incoming.display_settings || {}),
+              role_specific_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.role_specific_settings), incoming.role_specific_settings || {})
+            });
+          }
+          _context.n = 3;
+          break;
+        case 2:
+          _context.p = 2;
+          _t = _context.v;
+          console.error('Failed to load settings:', _t);
+          setError('Unable to load your settings. Please try again.');
+        case 3:
+          _context.p = 3;
+          setLoading(false);
+          return _context.f(3);
+        case 4:
+          return _context.a(2);
+      }
+    }, _callee, null, [[0, 2, 3, 4]]);
+  })), []);
+  var handleSaveSettings = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(section) {
+      var updatePayload, response, _err$response, apiMessage, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            _context2.p = 0;
+            setSaving(true);
+            setError('');
+            setSuccess('');
+            updatePayload = {};
+            if (section === 'notifications') {
+              updatePayload.notification_settings = settings.notification_settings;
+            } else if (section === 'privacy') {
+              updatePayload.privacy_settings = settings.privacy_settings;
+            } else if (section === 'display') {
+              updatePayload.display_settings = settings.display_settings;
+            } else if (section === 'business') {
+              updatePayload.role_specific_settings = settings.role_specific_settings;
+            }
+            _context2.n = 1;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].put('/doctor/settings', updatePayload);
+          case 1:
+            response = _context2.v;
+            if (response.data.success) {
+              setSuccess('Settings saved successfully!');
+              setTimeout(function () {
+                return setSuccess('');
+              }, 3000);
+            }
+            _context2.n = 3;
+            break;
+          case 2:
+            _context2.p = 2;
+            _t2 = _context2.v;
+            apiMessage = ((_err$response = _t2.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save settings';
+            setError(apiMessage);
+          case 3:
+            _context2.p = 3;
+            setSaving(false);
+            return _context2.f(3);
+          case 4:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[0, 2, 3, 4]]);
+    }));
+    return function handleSaveSettings(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var handleToggle = function handleToggle(section, key) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, !prev[section][key]))));
+    });
+  };
+  var handleInputChange = function handleInputChange(section, key, value) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, value))));
+    });
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadSettings();
+  }, [loadSettings]);
+  if (loading) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+      className: "doctor-settings-tab doctor-dashboard__placeholder",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+        children: "Loading settings..."
+      })
+    });
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+    className: "doctor-settings-tab",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "settings-container",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        className: "settings-sidebar",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("nav", {
+          className: "settings-nav",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'notifications' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('notifications');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83D\uDD14"
+            }), "Notifications"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'business' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('business');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\u23F0"
+            }), "Business Hours"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'privacy' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('privacy');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83D\uDD12"
+            }), "Privacy"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'display' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('display');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83C\uDFA8"
+            }), "Display"]
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+        className: "settings-content",
+        children: [error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+          className: "alert alert--error",
+          role: "alert",
+          children: error
+        }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+          className: "alert alert--success",
+          role: "alert",
+          children: success
+        }), activeSection === 'notifications' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Notification Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Choose how you'd like to receive appointment notifications."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "appointment_notification_preferences",
+              className: "settings-label",
+              children: "Appointment Notifications"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "appointment_notification_preferences",
+              className: "settings-select",
+              value: settings.role_specific_settings.appointment_notification_preferences,
+              onChange: function onChange(e) {
+                return handleInputChange('role_specific_settings', 'appointment_notification_preferences', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "all",
+                children: "All appointments"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "pending_only",
+                children: "Pending appointments only"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "none",
+                children: "No notifications"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_reminder,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_reminder');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment reminders"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_status_update,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_status_update');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment status updates"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+            className: "settings-group",
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.sms_appointment_reminder,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'sms_appointment_reminder');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "SMS appointment reminders"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('notifications');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'business' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Business Hours & Auto-Responder"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Configure your work hours and set up automatic responses for appointments outside business hours."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.role_specific_settings.business_hours_enabled,
+                onChange: function onChange() {
+                  return handleToggle('role_specific_settings', 'business_hours_enabled');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Enable business hours"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Limit appointment availability to your designated business hours."
+            })]
+          }), settings.role_specific_settings.business_hours_enabled && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.Fragment, {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+              className: "settings-group",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+                htmlFor: "business_hours_start",
+                className: "settings-label",
+                children: "Start Time"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                id: "business_hours_start",
+                type: "time",
+                className: "settings-input",
+                value: settings.role_specific_settings.business_hours_start,
+                onChange: function onChange(e) {
+                  return handleInputChange('role_specific_settings', 'business_hours_start', e.target.value);
+                }
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+              className: "settings-group",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+                htmlFor: "business_hours_end",
+                className: "settings-label",
+                children: "End Time"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                id: "business_hours_end",
+                type: "time",
+                className: "settings-input",
+                value: settings.role_specific_settings.business_hours_end,
+                onChange: function onChange(e) {
+                  return handleInputChange('role_specific_settings', 'business_hours_end', e.target.value);
+                }
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.role_specific_settings.auto_responder_enabled,
+                onChange: function onChange() {
+                  return handleToggle('role_specific_settings', 'auto_responder_enabled');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Enable auto-responder"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Send an automatic message to patients scheduling outside business hours."
+            })]
+          }), settings.role_specific_settings.auto_responder_enabled && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "auto_responder_message",
+              className: "settings-label",
+              children: "Auto-Responder Message"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("textarea", {
+              id: "auto_responder_message",
+              className: "settings-textarea",
+              value: settings.role_specific_settings.auto_responder_message,
+              onChange: function onChange(e) {
+                return handleInputChange('role_specific_settings', 'auto_responder_message', e.target.value);
+              },
+              rows: "4",
+              maxLength: "500"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("p", {
+              className: "settings-description",
+              children: [settings.role_specific_settings.auto_responder_message.length, "/500 characters"]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('business');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'privacy' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Privacy Settings"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Control how your profile is displayed to patients."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "profile_visibility",
+              className: "settings-label",
+              children: "Profile Visibility"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "profile_visibility",
+              className: "settings-select",
+              value: settings.privacy_settings.profile_visibility,
+              onChange: function onChange(e) {
+                return handleInputChange('privacy_settings', 'profile_visibility', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "public",
+                children: "Public (Visible to all patients)"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "private",
+                children: "Private (Admin only)"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('privacy');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'display' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Display Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Customize how content is displayed in the application."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "theme",
+              className: "settings-label",
+              children: "Theme"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "theme",
+              className: "settings-select",
+              value: settings.display_settings.theme,
+              onChange: function onChange(e) {
+                return handleInputChange('display_settings', 'theme', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "light",
+                children: "Light"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "dark",
+                children: "Dark"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "language",
+              className: "settings-label",
+              children: "Language"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "language",
+              className: "settings-select",
+              value: settings.display_settings.language,
+              onChange: function onChange(e) {
+                return handleInputChange('display_settings', 'language', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "en",
+                children: "English"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "es",
+                children: "Espa\xF1ol"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "fr",
+                children: "Fran\xE7ais"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('display');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        })]
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (DoctorSettingsTab);
+
+/***/ },
+
 /***/ "./resources/js/components/Patient/BookAppointment.js"
 /*!************************************************************!*\
   !*** ./resources/js/components/Patient/BookAppointment.js ***!
@@ -5559,7 +9713,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -5576,6 +9732,8 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
 
 
 
@@ -5888,136 +10046,256 @@ function BookAppointment() {
   }).map(function (schedule) {
     return schedule.day_of_week;
   });
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+  if (loading) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.LoadingSpinner, {
+      size: "lg",
+      message: "Loading doctors and specializations..."
+    });
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
     className: "book-appointment",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-      className: "book-appointment__header",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-        className: "book-appointment__header-content",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h1", {
+    style: {
+      padding: '20px'
+    },
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_3__["default"], {
+      items: [{
+        label: 'Home',
+        to: '/patient/dashboard'
+      }, {
+        label: 'Book Appointment'
+      }]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+      style: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'start',
+        marginBottom: '30px'
+      },
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h1", {
           children: "Book Appointment"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+          style: {
+            color: '#666',
+            marginBottom: '10px'
+          },
           children: "Select only doctor-defined available slots."
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Button, {
         onClick: function onClick() {
           return navigate('/patient/dashboard');
         },
-        className: "book-appointment__header-back",
-        children: "Back to Dashboard"
+        variant: "ghost",
+        children: "\u2190 Back to Dashboard"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-      className: "book-appointment__form",
-      children: [error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-        className: "book-appointment__alert book-appointment__alert--error",
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_4__.Card, {
+      variant: "elevated",
+      children: [error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setError('');
+        },
         children: error
-      }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
-        className: "book-appointment__alert book-appointment__alert--success",
+      }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Alert, {
+        variant: "success",
+        closeable: true,
+        onClose: function onClose() {
+          return setSuccess('');
+        },
         children: success
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("form", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("form", {
         onSubmit: handleSubmit,
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "book-appointment__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+        style: {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '20px',
+          marginTop: '20px'
+        },
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            style: {
+              fontWeight: 'bold',
+              marginBottom: '8px',
+              display: 'block'
+            },
             children: "Specialization"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "specialization_id",
             value: formData.specialization_id,
             onChange: handleSpecializationChange,
             required: true,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+            style: {
+              width: '100%',
+              padding: '8px 12px',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '14px',
+              fontFamily: 'Nunito, sans-serif'
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: "Select Specialization"
             }), specializations.map(function (spec) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                 value: spec.id,
                 children: spec.name
               }, spec.id);
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "book-appointment__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            style: {
+              fontWeight: 'bold',
+              marginBottom: '8px',
+              display: 'block'
+            },
             children: "Doctor"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "doctor_id",
             value: formData.doctor_id,
             onChange: handleDoctorChange,
             required: true,
             disabled: !formData.specialization_id || doctors.length === 0,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+            style: {
+              width: '100%',
+              padding: '8px 12px',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '14px',
+              fontFamily: 'Nunito, sans-serif',
+              opacity: !formData.specialization_id || doctors.length === 0 ? 0.6 : 1,
+              cursor: !formData.specialization_id || doctors.length === 0 ? 'not-allowed' : 'pointer'
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: "Select Doctor"
             }), doctors.map(function (doctor) {
               var _doctor$user, _doctor$specializatio;
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("option", {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("option", {
                 value: doctor.id,
                 children: ["Dr. ", (_doctor$user = doctor.user) === null || _doctor$user === void 0 ? void 0 : _doctor$user.name, " - ", (_doctor$specializatio = doctor.specialization) === null || _doctor$specializatio === void 0 ? void 0 : _doctor$specializatio.name, doctor.consultation_fee && " ($".concat(doctor.consultation_fee, ")")]
               }, doctor.id);
             })]
-          }), formData.specialization_id && doctors.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-            className: "book-appointment__hint",
+          }), formData.specialization_id && doctors.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+            style: {
+              fontSize: '12px',
+              color: '#666',
+              marginTop: '4px'
+            },
             children: "No doctors available for this specialization"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "book-appointment__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            style: {
+              fontWeight: 'bold',
+              marginBottom: '8px',
+              display: 'block'
+            },
             children: "Appointment Date"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("input", {
             type: "date",
             name: "appointment_date",
             value: formData.appointment_date,
             onChange: handleDateChange,
             min: today,
             disabled: !formData.doctor_id,
+            style: {
+              width: '100%',
+              padding: '8px 12px',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '14px',
+              fontFamily: 'Nunito, sans-serif'
+            },
             required: true
-          }), !!formData.doctor_id && availableWeekdays.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("p", {
-            className: "book-appointment__hint",
+          }), !!formData.doctor_id && availableWeekdays.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("p", {
+            style: {
+              fontSize: '12px',
+              color: '#666',
+              marginTop: '4px'
+            },
             children: ["Available weekdays: ", availableWeekdays.join(', ')]
-          }), !!formData.doctor_id && availableWeekdays.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-            className: "book-appointment__hint",
+          }), !!formData.doctor_id && availableWeekdays.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+            style: {
+              fontSize: '12px',
+              color: '#d9534f',
+              marginTop: '4px'
+            },
             children: "This doctor has no active weekly schedule configured."
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "book-appointment__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            style: {
+              fontWeight: 'bold',
+              marginBottom: '8px',
+              display: 'block'
+            },
             children: "Available Time Slot"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "appointment_time",
             value: formData.appointment_time,
             onChange: handleChange,
             required: true,
             disabled: !formData.doctor_id || !formData.appointment_date || slotsLoading || availableSlots.length === 0,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+            style: {
+              width: '100%',
+              padding: '8px 12px',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '14px',
+              fontFamily: 'Nunito, sans-serif'
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: slotsLoading ? 'Loading available slots...' : 'Select 1 Hour 30 Minutes Time Slot'
             }), availableSlots.map(function (slot) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                 value: slot,
                 children: formatTime12Hour(slot)
               }, slot);
             })]
-          }), !!formData.doctor_id && !!formData.appointment_date && !slotsLoading && availableSlots.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-            className: "book-appointment__hint",
+          }), !!formData.doctor_id && !!formData.appointment_date && !slotsLoading && availableSlots.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
+            style: {
+              fontSize: '12px',
+              color: '#666',
+              marginTop: '4px'
+            },
             children: "No available slots for the selected doctor and date."
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
-          className: "book-appointment__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            style: {
+              fontWeight: 'bold',
+              marginBottom: '8px',
+              display: 'block'
+            },
             children: "Reason for Visit"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("textarea", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("textarea", {
             name: "reason",
             value: formData.reason,
             onChange: handleChange,
             required: true,
             rows: "4",
-            placeholder: "Please describe your symptoms or reason for consultation..."
+            placeholder: "Please describe your symptoms or reason for consultation...",
+            style: {
+              width: '100%',
+              padding: '8px 12px',
+              border: '1px solid #ddd',
+              borderRadius: '4px',
+              fontSize: '14px',
+              fontFamily: 'Nunito, sans-serif',
+              resize: 'vertical'
+            }
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Button, {
           type: "submit",
+          variant: "primary",
+          size: "lg",
+          fullWidth: true,
+          loading: submitting,
           disabled: submitting || slotsLoading || !formData.appointment_time,
-          className: "book-appointment__btn-submit",
-          children: submitting ? 'Booking...' : 'Book Appointment'
+          children: submitting ? 'Booking Appointment...' : 'Book Appointment'
         })]
       })]
     })]
@@ -6043,7 +10321,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common/Breadcrumbs */ "./resources/js/components/Common/Breadcrumbs.js");
+/* harmony import */ var _tabs_PatientOverviewTab__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./tabs/PatientOverviewTab */ "./resources/js/components/Patient/tabs/PatientOverviewTab.js");
+/* harmony import */ var _tabs_PatientBookingTab__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./tabs/PatientBookingTab */ "./resources/js/components/Patient/tabs/PatientBookingTab.js");
+/* harmony import */ var _tabs_PatientProfileTab__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./tabs/PatientProfileTab */ "./resources/js/components/Patient/tabs/PatientProfileTab.js");
+/* harmony import */ var _tabs_PatientSettingsTab__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./tabs/PatientSettingsTab */ "./resources/js/components/Patient/tabs/PatientSettingsTab.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -6069,8 +10352,13 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+
+
+
 function PatientDashboard() {
-  var _selectedAppointment$, _selectedAppointment$2;
+  var _user$patient, _user$patient2, _user$patient3, _user$patient4, _user$patient5, _selectedAppointment$, _selectedAppointment$2;
   var _useAuth = (0,_context_AuthContext__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
     user = _useAuth.user,
     logout = _useAuth.logout;
@@ -6099,76 +10387,112 @@ function PatientDashboard() {
     _useState10 = _slicedToArray(_useState1, 2),
     activeTab = _useState10[0],
     setActiveTab = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    filter = _useState12[0],
-    setFilter = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    isSidebarOpen = _useState12[0],
+    setIsSidebarOpen = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState14 = _slicedToArray(_useState13, 2),
-    selectedAppointment = _useState14[0],
-    setSelectedAppointment = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    filter = _useState14[0],
+    setFilter = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
-    showDetails = _useState16[0],
-    setShowDetails = _useState16[1];
+    selectedAppointment = _useState16[0],
+    setSelectedAppointment = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    bookingSubmitting = _useState18[0],
-    setBookingSubmitting = _useState18[1];
+    showDetails = _useState18[0],
+    setShowDetails = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    bookingSlotsLoading = _useState20[0],
-    setBookingSlotsLoading = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    bookingSubmitting = _useState20[0],
+    setBookingSubmitting = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
-    bookingAvailableSlots = _useState22[0],
-    setBookingAvailableSlots = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    bookingSlotsLoading = _useState22[0],
+    setBookingSlotsLoading = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState24 = _slicedToArray(_useState23, 2),
-    calendarAvailabilityLoading = _useState24[0],
-    setCalendarAvailabilityLoading = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    bookingAvailableSlots = _useState24[0],
+    setBookingAvailableSlots = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    calendarAvailabilityByDate = _useState26[0],
-    setCalendarAvailabilityByDate = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    calendarAvailabilityLoading = _useState26[0],
+    setCalendarAvailabilityLoading = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState28 = _slicedToArray(_useState27, 2),
-    bookingError = _useState28[0],
-    setBookingError = _useState28[1];
+    calendarAvailabilityByDate = _useState28[0],
+    setCalendarAvailabilityByDate = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState30 = _slicedToArray(_useState29, 2),
-    bookingSuccess = _useState30[0],
-    setBookingSuccess = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    bookingError = _useState30[0],
+    setBookingError = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState32 = _slicedToArray(_useState31, 2),
-    editingBookingId = _useState32[0],
-    setEditingBookingId = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+    bookingSuccess = _useState32[0],
+    setBookingSuccess = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState34 = _slicedToArray(_useState33, 2),
+    editingBookingId = _useState34[0],
+    setEditingBookingId = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       specialization_id: '',
       doctor_id: '',
       appointment_date: '',
       appointment_time: '',
       reason: ''
     }),
-    _useState34 = _slicedToArray(_useState33, 2),
-    bookingForm = _useState34[0],
-    setBookingForm = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState36 = _slicedToArray(_useState35, 2),
-    isCalendarSlotLocked = _useState36[0],
-    setIsCalendarSlotLocked = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
+    bookingForm = _useState36[0],
+    setBookingForm = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState38 = _slicedToArray(_useState37, 2),
+    isCalendarSlotLocked = _useState38[0],
+    setIsCalendarSlotLocked = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(function () {
       var now = new Date();
       return new Date(now.getFullYear(), now.getMonth(), 1);
     }),
-    _useState38 = _slicedToArray(_useState37, 2),
-    bookingCalendarMonth = _useState38[0],
-    setBookingCalendarMonth = _useState38[1];
+    _useState40 = _slicedToArray(_useState39, 2),
+    bookingCalendarMonth = _useState40[0],
+    setBookingCalendarMonth = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState42 = _slicedToArray(_useState41, 2),
+    profileLoading = _useState42[0],
+    setProfileLoading = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState44 = _slicedToArray(_useState43, 2),
+    profileError = _useState44[0],
+    setProfileError = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState46 = _slicedToArray(_useState45, 2),
+    profileSuccess = _useState46[0],
+    setProfileSuccess = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+      phone: (user === null || user === void 0 ? void 0 : user.phone) || '',
+      blood_group: (user === null || user === void 0 || (_user$patient = user.patient) === null || _user$patient === void 0 ? void 0 : _user$patient.blood_group) || '',
+      medical_history: (user === null || user === void 0 || (_user$patient2 = user.patient) === null || _user$patient2 === void 0 ? void 0 : _user$patient2.medical_history) || '',
+      allergies: (user === null || user === void 0 || (_user$patient3 = user.patient) === null || _user$patient3 === void 0 ? void 0 : _user$patient3.allergies) || '',
+      emergency_contact_name: (user === null || user === void 0 || (_user$patient4 = user.patient) === null || _user$patient4 === void 0 ? void 0 : _user$patient4.emergency_contact_name) || '',
+      emergency_contact_phone: (user === null || user === void 0 || (_user$patient5 = user.patient) === null || _user$patient5 === void 0 ? void 0 : _user$patient5.emergency_contact_phone) || ''
+    }),
+    _useState48 = _slicedToArray(_useState47, 2),
+    profileData = _useState48[0],
+    setProfileData = _useState48[1];
   var isDashboardFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   var isSpecializationsFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   var isDoctorsFetchingRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
   var lastSlotsParamsRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)('');
   var accessForbiddenRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(false);
+  var getApiErrorMessage = function getApiErrorMessage(error, fallbackMessage) {
+    var _error$response, _error$response2;
+    if (!(error !== null && error !== void 0 && error.response)) {
+      return 'Network issue detected. Please check your connection and try again.';
+    }
+    var apiMessage = (_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message;
+    var validationErrors = (_error$response2 = error.response) !== null && _error$response2 !== void 0 && (_error$response2 = _error$response2.data) !== null && _error$response2 !== void 0 && _error$response2.errors ? Object.values(error.response.data.errors).flat().join(', ') : '';
+    return validationErrors || apiMessage || fallbackMessage;
+  };
   var formatTime12Hour = function formatTime12Hour(timeValue) {
     if (!timeValue) return '-';
     var _String$split = String(timeValue).split(':'),
@@ -6194,15 +10518,6 @@ function PatientDashboard() {
     var month = String(date.getMonth() + 1).padStart(2, '0');
     var day = String(date.getDate()).padStart(2, '0');
     return "".concat(year, "-").concat(month, "-").concat(day);
-  };
-  var getWeekDayFromDateInput = function getWeekDayFromDateInput(dateInput) {
-    var _split$map = (dateInput || '').split('-').map(Number),
-      _split$map2 = _slicedToArray(_split$map, 3),
-      year = _split$map2[0],
-      month = _split$map2[1],
-      day = _split$map2[2];
-    if (!year || !month || !day) return null;
-    return new Date(year, month - 1, day).getDay();
   };
   var redirectByRole = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(function (role) {
     if (role === 'doctor') {
@@ -6263,62 +10578,56 @@ function PatientDashboard() {
       _yield$Promise$all2,
       appointmentsRes,
       dashboardRes,
-      _error$response,
+      _error$response3,
       _args2 = arguments,
       _t2;
     return _regenerator().w(function (_context2) {
       while (1) switch (_context2.p = _context2.n) {
         case 0:
           withLoading = _args2.length > 0 && _args2[0] !== undefined ? _args2[0] : true;
-          if (!accessForbiddenRef.current) {
+          if (!(accessForbiddenRef.current || isDashboardFetchingRef.current)) {
             _context2.n = 1;
             break;
           }
           return _context2.a(2);
         case 1:
-          if (!isDashboardFetchingRef.current) {
-            _context2.n = 2;
-            break;
-          }
-          return _context2.a(2);
-        case 2:
-          _context2.p = 2;
+          _context2.p = 1;
           isDashboardFetchingRef.current = true;
           if (withLoading) {
             setLoading(true);
           }
-          _context2.n = 3;
+          _context2.n = 2;
           return Promise.all([_api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].get('/patient/appointments'), _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].get('/patient/dashboard')]);
-        case 3:
+        case 2:
           _yield$Promise$all = _context2.v;
           _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2);
           appointmentsRes = _yield$Promise$all2[0];
           dashboardRes = _yield$Promise$all2[1];
           setAppointments(appointmentsRes.data.data || []);
           setStats(((_dashboardRes$data$da = dashboardRes.data.data) === null || _dashboardRes$data$da === void 0 ? void 0 : _dashboardRes$data$da.stats) || {});
-          _context2.n = 5;
+          _context2.n = 4;
           break;
-        case 4:
-          _context2.p = 4;
+        case 3:
+          _context2.p = 3;
           _t2 = _context2.v;
           console.error('Failed to load dashboard data:', _t2);
-          if (!(((_error$response = _t2.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 403)) {
-            _context2.n = 5;
+          if (!(((_error$response3 = _t2.response) === null || _error$response3 === void 0 ? void 0 : _error$response3.status) === 403)) {
+            _context2.n = 4;
             break;
           }
-          _context2.n = 5;
+          _context2.n = 4;
           return handleForbiddenAccess();
-        case 5:
-          _context2.p = 5;
+        case 4:
+          _context2.p = 4;
           if (withLoading) {
             setLoading(false);
           }
           isDashboardFetchingRef.current = false;
-          return _context2.f(5);
-        case 6:
+          return _context2.f(4);
+        case 5:
           return _context2.a(2);
       }
-    }, _callee2, null, [[2, 4, 5, 6]]);
+    }, _callee2, null, [[1, 3, 4, 5]]);
   })), [handleForbiddenAccess]);
   var loadSpecializations = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
     var response, _t3;
@@ -6388,6 +10697,7 @@ function PatientDashboard() {
           _context4.p = 3;
           _t4 = _context4.v;
           console.error('Failed to load doctors:', _t4);
+          setBookingError('Unable to load doctors right now. Please retry.');
         case 4:
           _context4.p = 4;
           isDoctorsFetchingRef.current = false;
@@ -6399,7 +10709,7 @@ function PatientDashboard() {
   })), []);
   var loadBookingAvailableSlots = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(doctorId, appointmentDate) {
-      var currentParamsKey, response, rawSlots, toMinutes, uniqueSortedSlots, firstSlotMinutes, sessionSlots, _t5;
+      var currentParamsKey, response, rawSlots, toMinutes, uniqueSortedSlots, _t5;
       return _regenerator().w(function (_context5) {
         while (1) switch (_context5.p = _context5.n) {
           case 0:
@@ -6432,33 +10742,23 @@ function PatientDashboard() {
             uniqueSortedSlots = _toConsumableArray(new Set(rawSlots)).sort(function (a, b) {
               return toMinutes(a) - toMinutes(b);
             });
-            if (!(uniqueSortedSlots.length <= 1)) {
-              _context5.n = 3;
-              break;
-            }
             setBookingAvailableSlots(uniqueSortedSlots);
-            return _context5.a(2);
-          case 3:
-            firstSlotMinutes = toMinutes(uniqueSortedSlots[0]);
-            sessionSlots = uniqueSortedSlots.filter(function (slot) {
-              return (toMinutes(slot) - firstSlotMinutes) % 90 === 0;
-            });
-            setBookingAvailableSlots(sessionSlots);
-            _context5.n = 5;
+            _context5.n = 4;
             break;
-          case 4:
-            _context5.p = 4;
+          case 3:
+            _context5.p = 3;
             _t5 = _context5.v;
             console.error('Failed to load booking slots:', _t5);
             setBookingAvailableSlots([]);
-          case 5:
-            _context5.p = 5;
+            setBookingError(getApiErrorMessage(_t5, 'Unable to load available time slots for this date.'));
+          case 4:
+            _context5.p = 4;
             setBookingSlotsLoading(false);
-            return _context5.f(5);
-          case 6:
+            return _context5.f(4);
+          case 5:
             return _context5.a(2);
         }
-      }, _callee5, null, [[1, 4, 5, 6]]);
+      }, _callee5, null, [[1, 3, 4, 5]]);
     }));
     return function (_x, _x2) {
       return _ref5.apply(this, arguments);
@@ -6528,19 +10828,23 @@ function PatientDashboard() {
             _context6.n = 2;
             return _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"]["delete"]("/patient/appointments/".concat(appointmentId));
           case 2:
-            loadDashboardData();
-            alert('Appointment cancelled successfully');
-            _context6.n = 4;
-            break;
+            _context6.n = 3;
+            return loadDashboardData();
           case 3:
-            _context6.p = 3;
+            setBookingError('');
+            setBookingSuccess('Appointment cancelled successfully.');
+            _context6.n = 5;
+            break;
+          case 4:
+            _context6.p = 4;
             _t6 = _context6.v;
             console.error('Failed to cancel appointment:', _t6);
-            alert('Failed to cancel appointment');
-          case 4:
+            setBookingSuccess('');
+            setBookingError(getApiErrorMessage(_t6, 'Failed to cancel appointment. Please try again.'));
+          case 5:
             return _context6.a(2);
         }
-      }, _callee6, null, [[1, 3]]);
+      }, _callee6, null, [[1, 4]]);
     }));
     return function handleCancelAppointment(_x3) {
       return _ref6.apply(this, arguments);
@@ -6549,7 +10853,54 @@ function PatientDashboard() {
   var handleBookAppointment = function handleBookAppointment() {
     setActiveTab('booking');
   };
+  var handleProfileFieldChange = function handleProfileFieldChange(field, value) {
+    setProfileData(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, field, value));
+    });
+    setProfileError('');
+    setProfileSuccess('');
+  };
+  var handleProfileSubmit = /*#__PURE__*/function () {
+    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(e) {
+      var _error$response4, message, _t7;
+      return _regenerator().w(function (_context7) {
+        while (1) switch (_context7.p = _context7.n) {
+          case 0:
+            e.preventDefault();
+            setProfileLoading(true);
+            setProfileError('');
+            setProfileSuccess('');
+            _context7.p = 1;
+            _context7.n = 2;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].put('/patient/profile', profileData);
+          case 2:
+            setProfileSuccess('Profile updated successfully');
+            loadDashboardData();
+            setTimeout(function () {
+              return setProfileSuccess('');
+            }, 3000);
+            _context7.n = 4;
+            break;
+          case 3:
+            _context7.p = 3;
+            _t7 = _context7.v;
+            message = ((_error$response4 = _t7.response) === null || _error$response4 === void 0 || (_error$response4 = _error$response4.data) === null || _error$response4 === void 0 ? void 0 : _error$response4.message) || 'Failed to update profile';
+            setProfileError(message);
+          case 4:
+            _context7.p = 4;
+            setProfileLoading(false);
+            return _context7.f(4);
+          case 5:
+            return _context7.a(2);
+        }
+      }, _callee7, null, [[1, 3, 4, 5]]);
+    }));
+    return function handleProfileSubmit(_x4) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
   var resetBookingForm = function resetBookingForm() {
+    var preserveFeedback = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
     setEditingBookingId(null);
     setBookingForm({
       specialization_id: '',
@@ -6559,15 +10910,19 @@ function PatientDashboard() {
       reason: ''
     });
     setBookingAvailableSlots([]);
-    setBookingError('');
-    setBookingSuccess('');
+    if (!preserveFeedback) {
+      setBookingError('');
+      setBookingSuccess('');
+    }
     setIsCalendarSlotLocked(false);
   };
   var handleBookingSpecializationChange = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee7(value) {
-      return _regenerator().w(function (_context7) {
-        while (1) switch (_context7.n) {
+    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(value) {
+      return _regenerator().w(function (_context8) {
+        while (1) switch (_context8.n) {
           case 0:
+            setBookingError('');
+            setBookingSuccess('');
             setBookingForm(function (prev) {
               return _objectSpread(_objectSpread({}, prev), {}, {
                 specialization_id: value,
@@ -6577,16 +10932,17 @@ function PatientDashboard() {
               });
             });
             setBookingAvailableSlots([]);
+            setCalendarAvailabilityByDate({});
             setIsCalendarSlotLocked(false);
-            _context7.n = 1;
+            _context8.n = 1;
             return loadDoctors(value || null);
           case 1:
-            return _context7.a(2);
+            return _context8.a(2);
         }
-      }, _callee7);
+      }, _callee8);
     }));
-    return function handleBookingSpecializationChange(_x4) {
-      return _ref7.apply(this, arguments);
+    return function handleBookingSpecializationChange(_x5) {
+      return _ref8.apply(this, arguments);
     };
   }();
   var handleBookingFieldChange = function handleBookingFieldChange(field, value) {
@@ -6629,12 +10985,12 @@ function PatientDashboard() {
     setIsCalendarSlotLocked(false);
   };
   var loadCalendarAvailability = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8() {
-      var selectedSpecializationId, doctorsForCalendar, firstDayOfMonth, lastDayOfMonth, datesInMonth, cursor, dateKey, requests, results, availabilityMap, _t7;
-      return _regenerator().w(function (_context8) {
-        while (1) switch (_context8.p = _context8.n) {
+    var _ref9 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9() {
+      var selectedSpecializationId, doctorsForCalendar, firstDayOfMonth, lastDayOfMonth, datesInMonth, cursor, dateKey, requests, results, availabilityMap, _t8;
+      return _regenerator().w(function (_context9) {
+        while (1) switch (_context9.p = _context9.n) {
           case 0:
-            _context8.p = 0;
+            _context9.p = 0;
             setCalendarAvailabilityLoading(true);
             selectedSpecializationId = String(bookingForm.specialization_id || '');
             doctorsForCalendar = doctors.filter(function (doctor) {
@@ -6642,11 +10998,11 @@ function PatientDashboard() {
               return String(doctor.specialization_id) === selectedSpecializationId;
             });
             if (!(doctorsForCalendar.length === 0)) {
-              _context8.n = 1;
+              _context9.n = 1;
               break;
             }
             setCalendarAvailabilityByDate({});
-            return _context8.a(2);
+            return _context9.a(2);
           case 1:
             firstDayOfMonth = new Date(bookingCalendarMonth.getFullYear(), bookingCalendarMonth.getMonth(), 1);
             lastDayOfMonth = new Date(bookingCalendarMonth.getFullYear(), bookingCalendarMonth.getMonth() + 1, 0);
@@ -6681,15 +11037,15 @@ function PatientDashboard() {
                 }));
               });
             });
-            _context8.n = 2;
+            _context9.n = 2;
             return Promise.all(requests);
           case 2:
-            results = _context8.v;
+            results = _context9.v;
             availabilityMap = {};
-            results.forEach(function (_ref9) {
-              var dateKey = _ref9.dateKey,
-                doctor = _ref9.doctor,
-                slots = _ref9.slots;
+            results.forEach(function (_ref0) {
+              var dateKey = _ref0.dateKey,
+                doctor = _ref0.doctor,
+                slots = _ref0.slots;
               if (!availabilityMap[dateKey]) {
                 availabilityMap[dateKey] = [];
               }
@@ -6709,42 +11065,53 @@ function PatientDashboard() {
               });
             });
             setCalendarAvailabilityByDate(availabilityMap);
-            _context8.n = 4;
+            _context9.n = 4;
             break;
           case 3:
-            _context8.p = 3;
-            _t7 = _context8.v;
-            console.error('Failed to load calendar availability:', _t7);
+            _context9.p = 3;
+            _t8 = _context9.v;
+            console.error('Failed to load calendar availability:', _t8);
             setCalendarAvailabilityByDate({});
+            setBookingError(getApiErrorMessage(_t8, 'Could not refresh calendar availability. Please retry.'));
           case 4:
-            _context8.p = 4;
+            _context9.p = 4;
             setCalendarAvailabilityLoading(false);
-            return _context8.f(4);
+            return _context9.f(4);
           case 5:
-            return _context8.a(2);
+            return _context9.a(2);
         }
-      }, _callee8, null, [[0, 3, 4, 5]]);
+      }, _callee9, null, [[0, 3, 4, 5]]);
     }));
     return function loadCalendarAvailability() {
-      return _ref8.apply(this, arguments);
+      return _ref9.apply(this, arguments);
     };
   }();
+  var handleRefreshBookingSlots = function handleRefreshBookingSlots() {
+    if (!bookingForm.doctor_id || !bookingForm.appointment_date) {
+      return;
+    }
+    lastSlotsParamsRef.current = '';
+    loadBookingAvailableSlots(bookingForm.doctor_id, bookingForm.appointment_date);
+  };
+  var handleRefreshCalendarAvailability = function handleRefreshCalendarAvailability() {
+    loadCalendarAvailability();
+  };
   var handleBookingSubmit = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(e) {
-      var _error$response2, _error$response3, errorMessage, _t8;
-      return _regenerator().w(function (_context9) {
-        while (1) switch (_context9.p = _context9.n) {
+    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(e) {
+      var _t9;
+      return _regenerator().w(function (_context0) {
+        while (1) switch (_context0.p = _context0.n) {
           case 0:
             e.preventDefault();
             setBookingError('');
             setBookingSuccess('');
             setBookingSubmitting(true);
-            _context9.p = 1;
+            _context0.p = 1;
             if (!editingBookingId) {
-              _context9.n = 3;
+              _context0.n = 3;
               break;
             }
-            _context9.n = 2;
+            _context0.n = 2;
             return _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].put("/patient/appointments/".concat(editingBookingId), {
               appointment_date: bookingForm.appointment_date,
               appointment_time: bookingForm.appointment_time,
@@ -6752,10 +11119,10 @@ function PatientDashboard() {
             });
           case 2:
             setBookingSuccess('Appointment request updated. Status remains pending until doctor approval.');
-            _context9.n = 5;
+            _context0.n = 5;
             break;
           case 3:
-            _context9.n = 4;
+            _context0.n = 4;
             return _api_axios__WEBPACK_IMPORTED_MODULE_3__["default"].post('/patient/appointments/book', {
               doctor_id: bookingForm.doctor_id,
               appointment_date: bookingForm.appointment_date,
@@ -6765,39 +11132,38 @@ function PatientDashboard() {
           case 4:
             setBookingSuccess('Appointment request sent. Waiting for doctor approval.');
           case 5:
-            _context9.n = 6;
+            _context0.n = 6;
             return loadDashboardData();
           case 6:
-            resetBookingForm();
-            _context9.n = 8;
+            resetBookingForm(true);
+            _context0.n = 8;
             break;
           case 7:
-            _context9.p = 7;
-            _t8 = _context9.v;
-            errorMessage = ((_error$response2 = _t8.response) === null || _error$response2 === void 0 || (_error$response2 = _error$response2.data) === null || _error$response2 === void 0 ? void 0 : _error$response2.message) || ((_error$response3 = _t8.response) !== null && _error$response3 !== void 0 && (_error$response3 = _error$response3.data) !== null && _error$response3 !== void 0 && _error$response3.errors ? Object.values(_t8.response.data.errors).flat().join(', ') : 'Failed to save booking');
-            setBookingError(errorMessage);
+            _context0.p = 7;
+            _t9 = _context0.v;
+            setBookingError(getApiErrorMessage(_t9, 'Failed to save booking. Please retry.'));
           case 8:
-            _context9.p = 8;
+            _context0.p = 8;
             setBookingSubmitting(false);
-            return _context9.f(8);
+            return _context0.f(8);
           case 9:
-            return _context9.a(2);
+            return _context0.a(2);
         }
-      }, _callee9, null, [[1, 7, 8, 9]]);
+      }, _callee0, null, [[1, 7, 8, 9]]);
     }));
-    return function handleBookingSubmit(_x5) {
-      return _ref0.apply(this, arguments);
+    return function handleBookingSubmit(_x6) {
+      return _ref1.apply(this, arguments);
     };
   }();
   var handleEditBooking = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee0(appointment) {
+    var _ref10 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(appointment) {
       var _appointment$doctor;
       var specializationId;
-      return _regenerator().w(function (_context0) {
-        while (1) switch (_context0.n) {
+      return _regenerator().w(function (_context1) {
+        while (1) switch (_context1.n) {
           case 0:
             specializationId = "".concat(((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.specialization_id) || '');
-            _context0.n = 1;
+            _context1.n = 1;
             return loadDoctors(specializationId || null);
           case 1:
             setEditingBookingId(appointment.id);
@@ -6812,17 +11178,17 @@ function PatientDashboard() {
             setBookingError('');
             setBookingSuccess('');
           case 2:
-            return _context0.a(2);
+            return _context1.a(2);
         }
-      }, _callee0);
+      }, _callee1);
     }));
-    return function handleEditBooking(_x6) {
-      return _ref1.apply(this, arguments);
+    return function handleEditBooking(_x7) {
+      return _ref10.apply(this, arguments);
     };
   }();
-  var filteredAppointments = appointments.filter(function (apt) {
+  var filteredAppointments = appointments.filter(function (appointment) {
     if (filter === 'all') return true;
-    return apt.status === filter;
+    return appointment.status === filter;
   });
   var viewDetails = function viewDetails(appointment) {
     setSelectedAppointment(appointment);
@@ -6845,8 +11211,29 @@ function PatientDashboard() {
     return aDate - bDate;
   }).slice(0, 6);
   var brandInitial = ((user === null || user === void 0 ? void 0 : user.name) || 'P').trim().charAt(0).toUpperCase();
-  var topTitle = activeTab === 'booking' ? 'Booking' : 'Patient Dashboard';
-  var topSubtitle = activeTab === 'booking' ? 'Create, modify, and cancel your bookings' : "Welcome, ".concat((user === null || user === void 0 ? void 0 : user.name) || 'Patient', "!");
+  var topTitle = activeTab === 'booking' ? 'Booking' : activeTab === 'profile' ? 'Profile' : activeTab === 'settings' ? 'Settings' : 'Patient Dashboard';
+  var topSubtitle = activeTab === 'booking' ? 'Create, modify, and cancel your bookings' : activeTab === 'profile' ? 'View and manage your personal and medical information' : activeTab === 'settings' ? 'Manage account preferences and system options' : "Welcome, ".concat((user === null || user === void 0 ? void 0 : user.name) || 'Patient', "!");
+  var topBreadcrumbs = activeTab === 'booking' ? [{
+    label: 'Home',
+    to: '/patient/dashboard'
+  }, {
+    label: 'Booking'
+  }] : activeTab === 'profile' ? [{
+    label: 'Home',
+    to: '/patient/dashboard'
+  }, {
+    label: 'Profile'
+  }] : activeTab === 'settings' ? [{
+    label: 'Home',
+    to: '/patient/dashboard'
+  }, {
+    label: 'Settings'
+  }] : [{
+    label: 'Home',
+    to: '/patient/dashboard'
+  }, {
+    label: 'Dashboard'
+  }];
   var todayDateKey = getLocalDateKey(new Date());
   var selectedBookingDoctor = doctors.find(function (doctor) {
     return String(doctor.id) === String(bookingForm.doctor_id);
@@ -6881,614 +11268,217 @@ function PatientDashboard() {
     };
   });
   var availableAppointmentsOnSelectedBookingDate = calendarAvailabilityByDate[bookingForm.appointment_date] || [];
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
     className: "patient-dashboard",
-    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("aside", {
-      className: "patient-dashboard__sidebar",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("aside", {
+      className: "patient-dashboard__sidebar ".concat(isSidebarOpen ? 'patient-dashboard__sidebar--open' : ''),
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
         className: "patient-dashboard__brand",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
           className: "patient-dashboard__brand-avatar",
           "aria-hidden": "true",
           children: brandInitial
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
           className: "patient-dashboard__brand-name",
           children: (user === null || user === void 0 ? void 0 : user.name) || 'Patient'
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("nav", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("nav", {
         className: "patient-dashboard__nav",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        "aria-label": "Patient dashboard sections",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("button", {
           type: "button",
           className: "patient-dashboard__nav-item ".concat(activeTab === 'dashboard' ? 'patient-dashboard__nav-item--active' : ''),
           onClick: function onClick() {
-            return setActiveTab('dashboard');
+            setActiveTab('dashboard');
+            setIsSidebarOpen(false);
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          "aria-current": activeTab === 'dashboard' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
             className: "patient-dashboard__nav-icon"
           }), "Dashboard"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("button", {
           type: "button",
           className: "patient-dashboard__nav-item ".concat(activeTab === 'booking' ? 'patient-dashboard__nav-item--active' : ''),
           onClick: function onClick() {
-            return setActiveTab('booking');
+            setActiveTab('booking');
+            setIsSidebarOpen(false);
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          "aria-current": activeTab === 'booking' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
             className: "patient-dashboard__nav-icon"
           }), "Booking"]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("button", {
           type: "button",
-          className: "patient-dashboard__nav-item",
+          className: "patient-dashboard__nav-item ".concat(activeTab === 'profile' ? 'patient-dashboard__nav-item--active' : ''),
           onClick: function onClick() {
-            return navigate('/patient/setup');
+            setActiveTab('profile');
+            setIsSidebarOpen(false);
           },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+          "aria-current": activeTab === 'profile' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
+            className: "patient-dashboard__nav-icon"
+          }), "Profile"]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("button", {
+          type: "button",
+          className: "patient-dashboard__nav-item ".concat(activeTab === 'settings' ? 'patient-dashboard__nav-item--active' : ''),
+          onClick: function onClick() {
+            setActiveTab('settings');
+            setIsSidebarOpen(false);
+          },
+          "aria-current": activeTab === 'settings' ? 'page' : undefined,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
             className: "patient-dashboard__nav-icon"
           }), "Settings"]
         })]
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("button", {
+        type: "button",
         onClick: logout,
         className: "patient-dashboard__logout-btn",
+        "aria-label": "Logout from patient account",
         children: "Logout"
       })]
-    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("main", {
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("main", {
       className: "patient-dashboard__main",
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("header", {
+      role: "main",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("header", {
         className: "patient-dashboard__topbar",
-        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("button", {
+          type: "button",
+          className: "patient-dashboard__sidebar-toggle",
+          "aria-label": "Toggle patient sidebar navigation",
+          "aria-expanded": isSidebarOpen,
+          onClick: function onClick() {
+            return setIsSidebarOpen(function (prev) {
+              return !prev;
+            });
+          },
+          children: "\u2630"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_Common_Breadcrumbs__WEBPACK_IMPORTED_MODULE_4__["default"], {
+            items: topBreadcrumbs
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("h1", {
             children: topTitle
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("p", {
             children: topSubtitle
           })]
-        })
-      }), activeTab === 'dashboard' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "patient-dashboard__stats-grid patient-dashboard__stats-grid--four",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-title",
-              children: "TOTAL APPOINTMENTS"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-value",
-              children: stats.total_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-subtitle",
-              children: "All time"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-title",
-              children: "UPCOMING"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-value",
-              children: stats.upcoming_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-subtitle",
-              children: "Pending & confirmed"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-title",
-              children: "COMPLETED"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-value",
-              children: stats.completed_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-subtitle",
-              children: "Finished consultations"
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__kpi-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-title",
-              children: "CANCELLED"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-value",
-              children: stats.cancelled_appointments || 0
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__kpi-subtitle",
-              children: "Cancelled bookings"
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "patient-dashboard__content-grid",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-            className: "patient-dashboard__content-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "patient-dashboard__content-header",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-                children: "My Appointments"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                onClick: handleBookAppointment,
-                className: "patient-dashboard__btn-book",
-                children: "+ Book New Appointment"
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__filters-row",
-              children: ['all', 'pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'].map(function (status) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                  onClick: function onClick() {
-                    return setFilter(status);
-                  },
-                  className: "patient-dashboard__filter-btn ".concat(filter === status ? 'patient-dashboard__filter-btn--active' : ''),
-                  children: status
-                }, status);
-              })
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-              className: "patient-dashboard__table-container",
-              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("table", {
-                className: "patient-dashboard__table",
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thead", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Doctor"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Specialization"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Date"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Time"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Status"
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                      children: "Actions"
-                    })]
-                  })
-                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tbody", {
-                  children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      colSpan: "6",
-                      className: "patient-dashboard__empty-row",
-                      children: "Loading appointments..."
-                    })
-                  }) : filteredAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      colSpan: "6",
-                      className: "patient-dashboard__empty-row",
-                      children: "No appointments found"
-                    })
-                  }) : filteredAppointments.map(function (appointment) {
-                    var _appointment$doctor2, _appointment$doctor3;
-                    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                      onClick: function onClick() {
-                        return viewDetails(appointment);
-                      },
-                      className: "patient-dashboard__table-row-clickable",
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("td", {
-                        children: ["Dr. ", ((_appointment$doctor2 = appointment.doctor) === null || _appointment$doctor2 === void 0 || (_appointment$doctor2 = _appointment$doctor2.user) === null || _appointment$doctor2 === void 0 ? void 0 : _appointment$doctor2.name) || '-']
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                        children: ((_appointment$doctor3 = appointment.doctor) === null || _appointment$doctor3 === void 0 || (_appointment$doctor3 = _appointment$doctor3.specialization) === null || _appointment$doctor3 === void 0 ? void 0 : _appointment$doctor3.name) || '-'
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                        children: formatDate(appointment.appointment_date)
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                        children: formatTime12Hour(appointment.appointment_time)
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                          className: "patient-dashboard__status-badge--".concat(appointment.status),
-                          children: appointment.status
-                        })
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                        children: appointment.status === 'pending' || appointment.status === 'confirmed' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                          onClick: function onClick(e) {
-                            e.stopPropagation();
-                            handleCancelAppointment(appointment.id);
-                          },
-                          className: "patient-dashboard__btn-cancel",
-                          children: "Cancel"
-                        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                          onClick: function onClick(e) {
-                            e.stopPropagation();
-                            viewDetails(appointment);
-                          },
-                          className: "patient-dashboard__btn-view",
-                          children: "View"
-                        })
-                      })]
-                    }, appointment.id);
-                  })
-                })]
-              })
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-            className: "patient-dashboard__upcoming-card",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-              children: "Upcoming"
-            }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__empty-note",
-              children: "No upcoming appointments."
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-              className: "patient-dashboard__upcoming-list",
-              children: upcomingAppointments.map(function (appointment) {
-                var _appointment$doctor4;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("li", {
-                  className: "patient-dashboard__upcoming-item",
-                  onClick: function onClick() {
-                    return viewDetails(appointment);
-                  },
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                      className: "patient-dashboard__upcoming-time",
-                      children: [formatDate(appointment.appointment_date), " ", formatTime12Hour(appointment.appointment_time)]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                      className: "patient-dashboard__upcoming-doctor",
-                      children: ["Dr. ", ((_appointment$doctor4 = appointment.doctor) === null || _appointment$doctor4 === void 0 || (_appointment$doctor4 = _appointment$doctor4.user) === null || _appointment$doctor4 === void 0 ? void 0 : _appointment$doctor4.name) || '-']
-                    })]
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                    className: "patient-dashboard__status-badge--".concat(appointment.status),
-                    children: appointment.status
-                  })]
-                }, "upcoming-".concat(appointment.id));
-              })
-            })]
-          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
+          className: "care-theme-tag",
+          children: "Patient Care"
         })]
-      }), activeTab === 'booking' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "patient-dashboard__booking-grid",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-          className: "patient-dashboard__content-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__content-header",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-              children: editingBookingId ? 'Modify Booking' : 'New Booking'
-            }), editingBookingId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-              type: "button",
-              className: "patient-dashboard__btn-view",
-              onClick: resetBookingForm,
-              children: "Cancel Edit"
-            })]
-          }), bookingError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-            className: "patient-dashboard__form-error",
-            children: bookingError
-          }), bookingSuccess && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-            className: "patient-dashboard__form-success",
-            children: bookingSuccess
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("form", {
-            className: "patient-dashboard__booking-form",
-            onSubmit: handleBookingSubmit,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Specialization"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
-              value: bookingForm.specialization_id,
-              onChange: function onChange(e) {
-                return handleBookingSpecializationChange(e.target.value);
-              },
-              disabled: !!editingBookingId,
-              required: true,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
-                value: "",
-                children: "Select Specialization"
-              }), specializations.map(function (specialization) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
-                  value: specialization.id,
-                  children: specialization.name
-                }, specialization.id);
-              })]
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Doctor"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
-              value: bookingForm.doctor_id,
-              onChange: function onChange(e) {
-                return handleBookingFieldChange('doctor_id', e.target.value);
-              },
-              disabled: !bookingForm.specialization_id || !!editingBookingId,
-              required: true,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
-                value: "",
-                children: "Select Doctor"
-              }), doctors.map(function (doctor) {
-                var _doctor$user2, _doctor$specializatio2;
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("option", {
-                  value: doctor.id,
-                  children: ["Dr. ", (_doctor$user2 = doctor.user) === null || _doctor$user2 === void 0 ? void 0 : _doctor$user2.name, " - ", (_doctor$specializatio2 = doctor.specialization) === null || _doctor$specializatio2 === void 0 ? void 0 : _doctor$specializatio2.name]
-                }, doctor.id);
-              })]
-            }), !!bookingForm.doctor_id && availableBookingWeekdayNames.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-              className: "patient-dashboard__form-hint",
-              children: ["Available weekdays: ", availableBookingWeekdayNames.join(', ')]
-            }), !!bookingForm.doctor_id && availableBookingWeekdayNames.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__form-hint",
-              children: "This doctor has no active weekly schedule configured."
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__form-hint",
-              children: "Select the appointment date from the calendar panel."
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__form-hint",
-              children: "Submitting this form creates a pending appointment request for doctor approval."
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__form-hint",
-              children: "Specialization selection also filters available appointments shown in the calendar."
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Selected Date"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-              type: "text",
-              value: bookingForm.appointment_date || 'Choose a date from calendar',
-              disabled: true,
-              readOnly: true
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Time"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
-              value: bookingForm.appointment_time,
-              onChange: function onChange(e) {
-                return handleBookingFieldChange('appointment_time', e.target.value);
-              },
-              disabled: !bookingForm.doctor_id || !bookingForm.appointment_date || bookingSlotsLoading || bookingAvailableSlots.length === 0 || isCalendarSlotLocked,
-              required: true,
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
-                value: "",
-                children: bookingSlotsLoading ? 'Loading available slots...' : 'Select 1 Hour 30 Minutes Time Slot'
-              }), bookingAvailableSlots.map(function (slot) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
-                  value: slot,
-                  children: formatTime12Hour(slot)
-                }, slot);
-              })]
-            }), isCalendarSlotLocked && !!bookingForm.appointment_time && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-              className: "patient-dashboard__form-hint",
-              children: ["Selected from calendar: ", formatTime12Hour(bookingForm.appointment_time), ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                className: "patient-dashboard__btn-view",
-                onClick: handleUnlockSlotSelection,
-                children: "Change slot"
-              })]
-            }), !!bookingForm.doctor_id && !!bookingForm.appointment_date && !bookingSlotsLoading && bookingAvailableSlots.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__form-hint",
-              children: "No available slots for selected date."
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-              children: "Reason"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("textarea", {
-              rows: "3",
-              value: bookingForm.reason,
-              onChange: function onChange(e) {
-                return handleBookingFieldChange('reason', e.target.value);
-              },
-              required: true
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-              type: "submit",
-              className: "patient-dashboard__btn-book",
-              disabled: bookingSubmitting || !bookingForm.appointment_date || !bookingForm.appointment_time,
-              children: bookingSubmitting ? 'Saving...' : editingBookingId ? 'Update Request' : 'Request Appointment'
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-          className: "patient-dashboard__upcoming-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__calendar-header",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-              children: bookingMonthLabel
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-              className: "patient-dashboard__calendar-nav",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                className: "patient-dashboard__calendar-nav-btn",
-                onClick: function onClick() {
-                  return setBookingCalendarMonth(function (prev) {
-                    return new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
-                  });
-                },
-                children: "\u2039"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                className: "patient-dashboard__calendar-nav-btn",
-                onClick: function onClick() {
-                  var now = new Date();
-                  setBookingCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
-                  handleBookingDateSelect(todayDateKey);
-                },
-                children: "Today"
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                type: "button",
-                className: "patient-dashboard__calendar-nav-btn",
-                onClick: function onClick() {
-                  return setBookingCalendarMonth(function (prev) {
-                    return new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
-                  });
-                },
-                children: "\u203A"
-              })]
-            })]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "patient-dashboard__calendar-weekdays",
-            children: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (day) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-                className: "patient-dashboard__calendar-weekday",
-                children: day
-              }, day);
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "patient-dashboard__calendar-grid",
-            children: bookingCalendarDays.map(function (day) {
-              var count = availableAppointmentCountByDate[day.key] || 0;
-              var isSelected = bookingForm.appointment_date === day.key;
-              var isDisabled = day.isPast;
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
-                type: "button",
-                disabled: isDisabled,
-                onClick: function onClick() {
-                  return handleBookingDateSelect(day.key);
-                },
-                className: "patient-dashboard__calendar-day ".concat(!day.inCurrentMonth ? 'patient-dashboard__calendar-day--outside' : '', " ").concat(isSelected ? 'patient-dashboard__calendar-day--selected' : '', " ").concat(isDisabled ? 'patient-dashboard__calendar-day--disabled' : ''),
-                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                  className: "patient-dashboard__calendar-day-number",
-                  children: day.date.getDate()
-                }), count > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                  className: "patient-dashboard__calendar-day-count",
-                  children: count
-                })]
-              }, day.key);
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-            className: "patient-dashboard__calendar-selected-list",
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h4", {
-              children: bookingForm.appointment_date ? "Available Appointments on ".concat(bookingForm.appointment_date) : 'Select a date'
-            }), calendarAvailabilityLoading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__empty-note",
-              children: "Loading available appointments..."
-            }), !bookingForm.appointment_date ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__empty-note",
-              children: "Choose a calendar day to view available appointments."
-            }) : availableAppointmentsOnSelectedBookingDate.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-              className: "patient-dashboard__empty-note",
-              children: "No available appointments on this date."
-            }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("ul", {
-              className: "patient-dashboard__upcoming-list",
-              children: availableAppointmentsOnSelectedBookingDate.map(function (appointment, index) {
-                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("li", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("button", {
-                    type: "button",
-                    className: "patient-dashboard__upcoming-item",
-                    onClick: function onClick() {
-                      return handleAvailableSlotClick(appointment);
-                    },
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-                        className: "patient-dashboard__upcoming-time",
-                        children: formatTime12Hour(appointment.time)
-                      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                        className: "patient-dashboard__upcoming-doctor",
-                        children: ["Dr. ", appointment.doctorName, " \u2022 ", appointment.specializationName]
-                      })]
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                      className: "patient-dashboard__status-badge--confirmed",
-                      children: bookingForm.appointment_date && bookingForm.doctor_id === "".concat(appointment.doctorId) && bookingForm.appointment_time === appointment.time ? 'Selected' : 'Available'
-                    })]
-                  })
-                }, "available-".concat(appointment.doctorId, "-").concat(appointment.time, "-").concat(index));
-              })
-            })]
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("section", {
-          className: "patient-dashboard__content-card patient-dashboard__booking-list-card",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "patient-dashboard__content-header",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
-              children: "Manage Bookings"
-            })
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-            className: "patient-dashboard__table-container",
-            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("table", {
-              className: "patient-dashboard__table",
-              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thead", {
-                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Doctor"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Date"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Time"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Status"
-                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("th", {
-                    children: "Actions"
-                  })]
-                })
-              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tbody", {
-                children: appointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("tr", {
-                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                    colSpan: "5",
-                    className: "patient-dashboard__empty-row",
-                    children: "No bookings found"
-                  })
-                }) : appointments.map(function (appointment) {
-                  var _appointment$doctor5;
-                  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("tr", {
-                    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("td", {
-                      children: ["Dr. ", ((_appointment$doctor5 = appointment.doctor) === null || _appointment$doctor5 === void 0 || (_appointment$doctor5 = _appointment$doctor5.user) === null || _appointment$doctor5 === void 0 ? void 0 : _appointment$doctor5.name) || '-']
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: formatDate(appointment.appointment_date)
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: formatTime12Hour(appointment.appointment_time)
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
-                        className: "patient-dashboard__status-badge--".concat(appointment.status),
-                        children: appointment.status
-                      })
-                    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("td", {
-                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-                        className: "patient-dashboard__booking-actions",
-                        children: [(appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                          type: "button",
-                          className: "patient-dashboard__btn-view",
-                          onClick: function onClick() {
-                            return handleEditBooking(appointment);
-                          },
-                          children: "Modify"
-                        }), (appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
-                          type: "button",
-                          className: "patient-dashboard__btn-cancel",
-                          onClick: function onClick() {
-                            return handleCancelAppointment(appointment.id);
-                          },
-                          children: "Delete"
-                        })]
-                      })
-                    })]
-                  }, "manage-".concat(appointment.id));
-                })
-              })]
-            })
-          })]
-        })]
-      })]
-    }), showDetails && selectedAppointment && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      }), activeTab === 'dashboard' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tabs_PatientOverviewTab__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        stats: stats,
+        loading: loading,
+        filteredAppointments: filteredAppointments,
+        upcomingAppointments: upcomingAppointments,
+        filter: filter,
+        setFilter: setFilter,
+        handleBookAppointment: handleBookAppointment,
+        viewDetails: viewDetails,
+        handleCancelAppointment: handleCancelAppointment,
+        formatDate: formatDate,
+        formatTime12Hour: formatTime12Hour
+      }), activeTab === 'booking' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tabs_PatientBookingTab__WEBPACK_IMPORTED_MODULE_6__["default"], {
+        editingBookingId: editingBookingId,
+        resetBookingForm: resetBookingForm,
+        bookingError: bookingError,
+        setBookingError: setBookingError,
+        bookingSuccess: bookingSuccess,
+        setBookingSuccess: setBookingSuccess,
+        handleBookingSubmit: handleBookingSubmit,
+        bookingForm: bookingForm,
+        handleBookingSpecializationChange: handleBookingSpecializationChange,
+        handleBookingFieldChange: handleBookingFieldChange,
+        specializations: specializations,
+        doctors: doctors,
+        availableBookingWeekdayNames: availableBookingWeekdayNames,
+        bookingSlotsLoading: bookingSlotsLoading,
+        bookingAvailableSlots: bookingAvailableSlots,
+        isCalendarSlotLocked: isCalendarSlotLocked,
+        formatTime12Hour: formatTime12Hour,
+        handleUnlockSlotSelection: handleUnlockSlotSelection,
+        bookingSubmitting: bookingSubmitting,
+        bookingMonthLabel: bookingMonthLabel,
+        setBookingCalendarMonth: setBookingCalendarMonth,
+        handleBookingDateSelect: handleBookingDateSelect,
+        todayDateKey: todayDateKey,
+        bookingCalendarDays: bookingCalendarDays,
+        availableAppointmentCountByDate: availableAppointmentCountByDate,
+        calendarAvailabilityLoading: calendarAvailabilityLoading,
+        availableAppointmentsOnSelectedBookingDate: availableAppointmentsOnSelectedBookingDate,
+        handleAvailableSlotClick: handleAvailableSlotClick,
+        handleRefreshBookingSlots: handleRefreshBookingSlots,
+        handleRefreshCalendarAvailability: handleRefreshCalendarAvailability,
+        appointments: appointments,
+        formatDate: formatDate,
+        handleEditBooking: handleEditBooking,
+        handleCancelAppointment: handleCancelAppointment
+      }), activeTab === 'profile' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tabs_PatientProfileTab__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        profileError: profileError,
+        setProfileError: setProfileError,
+        profileSuccess: profileSuccess,
+        setProfileSuccess: setProfileSuccess,
+        handleProfileSubmit: handleProfileSubmit,
+        profileData: profileData,
+        handleProfileFieldChange: handleProfileFieldChange,
+        profileLoading: profileLoading
+      }), activeTab === 'settings' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)(_tabs_PatientSettingsTab__WEBPACK_IMPORTED_MODULE_8__["default"], {})]
+    }), showDetails && selectedAppointment && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("div", {
       className: "modal__overlay",
       onClick: function onClick() {
         return setShowDetails(false);
       },
-      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
         className: "modal__content",
         onClick: function onClick(e) {
           return e.stopPropagation();
         },
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h3", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("h3", {
           children: "Appointment Details"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("div", {
           className: "patient-dashboard__modal-details",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Doctor:"
             }), " Dr. ", (_selectedAppointment$ = selectedAppointment.doctor) === null || _selectedAppointment$ === void 0 || (_selectedAppointment$ = _selectedAppointment$.user) === null || _selectedAppointment$ === void 0 ? void 0 : _selectedAppointment$.name]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Specialization:"
             }), " ", (_selectedAppointment$2 = selectedAppointment.doctor) === null || _selectedAppointment$2 === void 0 || (_selectedAppointment$2 = _selectedAppointment$2.specialization) === null || _selectedAppointment$2 === void 0 ? void 0 : _selectedAppointment$2.name]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Date:"
             }), " ", new Date(selectedAppointment.appointment_date).toLocaleDateString()]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Time:"
             }), " ", formatTime12Hour(selectedAppointment.appointment_time)]
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Status:"
-            }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("span", {
+            }), " ", /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("span", {
               style: {
                 textTransform: 'capitalize'
               },
               children: selectedAppointment.status
             })]
-          }), selectedAppointment.reason && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), selectedAppointment.reason && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Reason:"
             }), " ", selectedAppointment.reason]
-          }), selectedAppointment.notes && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), selectedAppointment.notes && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Doctor's Notes:"
             }), " ", selectedAppointment.notes]
-          }), selectedAppointment.diagnosis && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), selectedAppointment.diagnosis && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Diagnosis:"
             }), " ", selectedAppointment.diagnosis]
-          }), selectedAppointment.prescription && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("p", {
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("strong", {
+          }), selectedAppointment.prescription && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsxs)("p", {
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("strong", {
               children: "Prescription:"
             }), " ", selectedAppointment.prescription]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_9__.jsx)("button", {
           onClick: function onClick() {
             return setShowDetails(false);
           },
@@ -7519,7 +11509,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../context/AuthContext */ "./resources/js/context/AuthContext.js");
 /* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../api/axios */ "./resources/js/api/axios.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
 function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
@@ -7536,6 +11527,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
 
 
 
@@ -7608,223 +11600,171 @@ function PatientProfileSetup() {
   var handleSkip = function handleSkip() {
     navigate('/patient/dashboard');
   };
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-    className: "login-page",
-    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-      className: "login-page__container",
-      style: {
-        maxWidth: '560px'
-      },
-      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-        className: "login-page__header",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("h1", {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("div", {
+    className: "auth-screen",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_4__.Card, {
+      variant: "elevated",
+      className: "auth-screen__card auth-screen__card--lg",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+        className: "auth-screen__header auth-screen__header--left",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h1", {
           children: "Complete Your Profile"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("p", {
           children: "Help your doctor provide better care by filling in your medical details"
         })]
-      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
-        className: "login-page__error",
+      }), error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setError('');
+        },
         children: error
-      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("form", {
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("form", {
         onSubmit: handleSubmit,
-        className: "login-page__form",
-        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-          style: {
-            fontWeight: 'bold',
-            marginBottom: '8px',
-            color: '#555'
-          },
+        className: "auth-screen__form",
+        "aria-label": "Patient profile setup form",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
+          className: "auth-screen__section-title",
           children: "Personal Information"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Full Name"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "text",
-            name: "name",
-            value: formData.name,
-            onChange: handleChange,
-            placeholder: "Your full name"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Phone Number"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "tel",
-            name: "phone",
-            value: formData.phone,
-            onChange: handleChange,
-            placeholder: "e.g. 09xxxxxxxxx"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Date of Birth"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "date",
-            name: "date_of_birth",
-            value: formData.date_of_birth,
-            onChange: handleChange
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Full Name",
+          type: "text",
+          name: "name",
+          value: formData.name,
+          onChange: handleChange,
+          placeholder: "Your full name"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Phone Number",
+          type: "tel",
+          name: "phone",
+          value: formData.phone,
+          onChange: handleChange,
+          placeholder: "e.g. 09xxxxxxxxx"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Date of Birth",
+          type: "date",
+          name: "date_of_birth",
+          value: formData.date_of_birth,
+          onChange: handleChange
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Gender"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "gender",
             value: formData.gender,
             onChange: handleChange,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            className: "auth-screen__select",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: "Select Gender"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "male",
               children: "Male"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "female",
               children: "Female"
-            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "other",
               children: "Other"
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Address"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("textarea", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("textarea", {
             name: "address",
             value: formData.address,
             onChange: handleChange,
             placeholder: "Your home address",
             rows: 2,
-            style: {
-              width: '100%',
-              padding: '8px',
-              borderRadius: '4px',
-              border: '1px solid #ddd',
-              resize: 'vertical'
-            }
+            className: "auth-screen__textarea"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-          style: {
-            fontWeight: 'bold',
-            margin: '16px 0 8px',
-            color: '#555'
-          },
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
+          className: "auth-screen__section-title",
           children: "Medical Information"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Blood Group"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("select", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("select", {
             name: "blood_group",
             value: formData.blood_group,
             onChange: handleChange,
-            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+            className: "auth-screen__select",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
               value: "",
               children: "Select Blood Group"
             }), ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(function (bg) {
-              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("option", {
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("option", {
                 value: bg,
                 children: bg
               }, bg);
             })]
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Medical History"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("textarea", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("textarea", {
             name: "medical_history",
             value: formData.medical_history,
             onChange: handleChange,
             placeholder: "List any past illnesses, surgeries, or chronic conditions",
             rows: 3,
-            style: {
-              width: '100%',
-              padding: '8px',
-              borderRadius: '4px',
-              border: '1px solid #ddd',
-              resize: 'vertical'
-            }
+            className: "auth-screen__textarea"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__select-group",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("label", {
+            className: "auth-screen__select-label",
             children: "Allergies"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("textarea", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("textarea", {
             name: "allergies",
             value: formData.allergies,
             onChange: handleChange,
             placeholder: "List any known allergies (medications, food, etc.)",
             rows: 2,
-            style: {
-              width: '100%',
-              padding: '8px',
-              borderRadius: '4px',
-              border: '1px solid #ddd',
-              resize: 'vertical'
-            }
+            className: "auth-screen__textarea"
           })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("p", {
-          style: {
-            fontWeight: 'bold',
-            margin: '16px 0 8px',
-            color: '#555'
-          },
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("h3", {
+          className: "auth-screen__section-title",
           children: "Emergency Contact"
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Emergency Contact Name"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "text",
-            name: "emergency_contact_name",
-            value: formData.emergency_contact_name,
-            onChange: handleChange,
-            placeholder: "Full name of emergency contact"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          className: "login-page__form-group",
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("label", {
-            children: "Emergency Contact Phone"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("input", {
-            type: "tel",
-            name: "emergency_contact_phone",
-            value: formData.emergency_contact_phone,
-            onChange: handleChange,
-            placeholder: "Emergency contact phone number"
-          })]
-        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
-          style: {
-            display: 'flex',
-            gap: '12px',
-            marginTop: '8px'
-          },
-          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Emergency Contact Name",
+          type: "text",
+          name: "emergency_contact_name",
+          value: formData.emergency_contact_name,
+          onChange: handleChange,
+          placeholder: "Full name of emergency contact"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.FormField, {
+          label: "Emergency Contact Phone",
+          type: "tel",
+          name: "emergency_contact_phone",
+          value: formData.emergency_contact_phone,
+          onChange: handleChange,
+          placeholder: "Emergency contact phone number"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("div", {
+          className: "auth-screen__actions auth-screen__actions--split",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Button, {
             type: "button",
+            variant: "secondary",
             onClick: handleSkip,
             disabled: loading,
-            style: {
-              flex: 1,
-              padding: '12px',
-              background: '#e0e0e0',
-              color: '#333',
-              border: 'none',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontWeight: '500'
-            },
+            className: "auth-screen__action-btn",
             children: "Skip for Now"
-          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("button", {
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_4__.Button, {
             type: "submit",
+            variant: "primary",
+            loading: loading,
             disabled: loading,
-            className: "login-page__submit",
-            style: {
-              flex: 2
-            },
+            fullWidth: true,
+            className: "auth-screen__action-btn auth-screen__action-btn--primary",
             children: loading ? 'Saving...' : 'Save & Continue'
           })]
         })]
@@ -7833,6 +11773,1324 @@ function PatientProfileSetup() {
   });
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PatientProfileSetup);
+
+/***/ },
+
+/***/ "./resources/js/components/Patient/tabs/PatientBookingTab.js"
+/*!*******************************************************************!*\
+  !*** ./resources/js/components/Patient/tabs/PatientBookingTab.js ***!
+  \*******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+function PatientBookingTab(_ref) {
+  var _doctors$find;
+  var editingBookingId = _ref.editingBookingId,
+    resetBookingForm = _ref.resetBookingForm,
+    bookingError = _ref.bookingError,
+    setBookingError = _ref.setBookingError,
+    bookingSuccess = _ref.bookingSuccess,
+    setBookingSuccess = _ref.setBookingSuccess,
+    handleBookingSubmit = _ref.handleBookingSubmit,
+    bookingForm = _ref.bookingForm,
+    handleBookingSpecializationChange = _ref.handleBookingSpecializationChange,
+    handleBookingFieldChange = _ref.handleBookingFieldChange,
+    specializations = _ref.specializations,
+    doctors = _ref.doctors,
+    availableBookingWeekdayNames = _ref.availableBookingWeekdayNames,
+    bookingSlotsLoading = _ref.bookingSlotsLoading,
+    bookingAvailableSlots = _ref.bookingAvailableSlots,
+    isCalendarSlotLocked = _ref.isCalendarSlotLocked,
+    formatTime12Hour = _ref.formatTime12Hour,
+    handleUnlockSlotSelection = _ref.handleUnlockSlotSelection,
+    bookingSubmitting = _ref.bookingSubmitting,
+    bookingMonthLabel = _ref.bookingMonthLabel,
+    setBookingCalendarMonth = _ref.setBookingCalendarMonth,
+    handleBookingDateSelect = _ref.handleBookingDateSelect,
+    todayDateKey = _ref.todayDateKey,
+    bookingCalendarDays = _ref.bookingCalendarDays,
+    availableAppointmentCountByDate = _ref.availableAppointmentCountByDate,
+    calendarAvailabilityLoading = _ref.calendarAvailabilityLoading,
+    availableAppointmentsOnSelectedBookingDate = _ref.availableAppointmentsOnSelectedBookingDate,
+    handleAvailableSlotClick = _ref.handleAvailableSlotClick,
+    handleRefreshBookingSlots = _ref.handleRefreshBookingSlots,
+    handleRefreshCalendarAvailability = _ref.handleRefreshCalendarAvailability,
+    appointments = _ref.appointments,
+    formatDate = _ref.formatDate,
+    handleEditBooking = _ref.handleEditBooking,
+    handleCancelAppointment = _ref.handleCancelAppointment;
+  var isBookingReady = Boolean(bookingForm.doctor_id && bookingForm.appointment_date && bookingForm.appointment_time && bookingForm.reason.trim());
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "patient-booking-tab patient-dashboard__booking-grid",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "patient-dashboard__content-card",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__content-header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: editingBookingId ? 'Modify Booking' : 'New Booking'
+        }), editingBookingId && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+          type: "button",
+          variant: "secondary",
+          onClick: resetBookingForm,
+          children: "Cancel Edit"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__booking-summary",
+        role: "status",
+        "aria-live": "polite",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__booking-summary-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "patient-dashboard__booking-summary-label",
+            children: "Doctor"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+            children: ((_doctors$find = doctors.find(function (doctor) {
+              return "".concat(doctor.id) === bookingForm.doctor_id;
+            })) === null || _doctors$find === void 0 || (_doctors$find = _doctors$find.user) === null || _doctors$find === void 0 ? void 0 : _doctors$find.name) || 'Not selected'
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__booking-summary-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "patient-dashboard__booking-summary-label",
+            children: "Date"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+            children: bookingForm.appointment_date || 'Not selected'
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__booking-summary-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "patient-dashboard__booking-summary-label",
+            children: "Time"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("strong", {
+            children: bookingForm.appointment_time ? formatTime12Hour(bookingForm.appointment_time) : 'Not selected'
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__booking-summary-item",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+            className: "patient-dashboard__booking-summary-label",
+            children: "Status"
+          }), isBookingReady ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+            variant: "success",
+            children: "Ready to submit"
+          }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+            variant: "warning",
+            children: "Complete all fields"
+          })]
+        })]
+      }), bookingError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setBookingError('');
+        },
+        children: bookingError
+      }), bookingSuccess && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+        variant: "success",
+        closeable: true,
+        onClose: function onClose() {
+          return setBookingSuccess('');
+        },
+        children: bookingSuccess
+      }), (bookingSlotsLoading || calendarAvailabilityLoading) && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+        variant: "info",
+        children: bookingSlotsLoading ? 'Loading available time slots...' : 'Refreshing calendar availability...'
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
+        className: "patient-dashboard__booking-form",
+        onSubmit: handleBookingSubmit,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          children: "Specialization"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+          value: bookingForm.specialization_id,
+          onChange: function onChange(e) {
+            return handleBookingSpecializationChange(e.target.value);
+          },
+          disabled: !!editingBookingId,
+          required: true,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+            value: "",
+            children: "Select Specialization"
+          }), specializations.map(function (specialization) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+              value: specialization.id,
+              children: specialization.name
+            }, specialization.id);
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          children: "Doctor"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+          value: bookingForm.doctor_id,
+          onChange: function onChange(e) {
+            return handleBookingFieldChange('doctor_id', e.target.value);
+          },
+          disabled: !bookingForm.specialization_id || !!editingBookingId,
+          required: true,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+            value: "",
+            children: "Select Doctor"
+          }), doctors.map(function (doctor) {
+            var _doctor$user, _doctor$specializatio;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("option", {
+              value: doctor.id,
+              children: ["Dr. ", (_doctor$user = doctor.user) === null || _doctor$user === void 0 ? void 0 : _doctor$user.name, " - ", (_doctor$specializatio = doctor.specialization) === null || _doctor$specializatio === void 0 ? void 0 : _doctor$specializatio.name]
+            }, doctor.id);
+          })]
+        }), !!bookingForm.doctor_id && availableBookingWeekdayNames.length > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+          className: "patient-dashboard__form-hint",
+          children: ["Available weekdays: ", availableBookingWeekdayNames.join(', ')]
+        }), !!bookingForm.doctor_id && availableBookingWeekdayNames.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__form-hint",
+          children: "This doctor has no active weekly schedule configured."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__form-hint",
+          children: "Select the appointment date from the calendar panel."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__form-hint",
+          children: "Submitting this form creates a pending appointment request for doctor approval."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__form-hint",
+          children: "Specialization selection also filters available appointments shown in the calendar."
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          children: "Selected Date"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("input", {
+          type: "text",
+          value: bookingForm.appointment_date || 'Choose a date from calendar',
+          disabled: true,
+          readOnly: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          children: "Time"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("select", {
+          value: bookingForm.appointment_time,
+          onChange: function onChange(e) {
+            return handleBookingFieldChange('appointment_time', e.target.value);
+          },
+          disabled: !bookingForm.doctor_id || !bookingForm.appointment_date || bookingSlotsLoading || bookingAvailableSlots.length === 0 || isCalendarSlotLocked,
+          required: true,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+            value: "",
+            children: bookingSlotsLoading ? 'Loading available slots...' : 'Select 1 Hour 30 Minutes Time Slot'
+          }), bookingAvailableSlots.map(function (slot) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("option", {
+              value: slot,
+              children: formatTime12Hour(slot)
+            }, slot);
+          })]
+        }), isCalendarSlotLocked && !!bookingForm.appointment_time && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("p", {
+          className: "patient-dashboard__form-hint",
+          children: ["Selected from calendar: ", formatTime12Hour(bookingForm.appointment_time), ' ', /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "patient-dashboard__btn-view",
+            onClick: handleUnlockSlotSelection,
+            children: "Change slot"
+          })]
+        }), !!bookingForm.doctor_id && !!bookingForm.appointment_date && !bookingSlotsLoading && bookingAvailableSlots.length === 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__form-hint",
+          children: "No available slots for selected date."
+        }), !!bookingForm.doctor_id && !!bookingForm.appointment_date && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__booking-actions-inline",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+            type: "button",
+            variant: "ghost",
+            size: "sm",
+            onClick: handleRefreshBookingSlots,
+            children: "Refresh Slots"
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("label", {
+          children: "Reason"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("textarea", {
+          rows: "3",
+          value: bookingForm.reason,
+          onChange: function onChange(e) {
+            return handleBookingFieldChange('reason', e.target.value);
+          },
+          required: true
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+          type: "submit",
+          variant: "primary",
+          loading: bookingSubmitting,
+          disabled: bookingSubmitting || !isBookingReady,
+          fullWidth: true,
+          children: bookingSubmitting ? 'Saving...' : editingBookingId ? 'Update Request' : 'Request Appointment'
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "patient-dashboard__upcoming-card",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__calendar-header",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: bookingMonthLabel
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__calendar-nav",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "patient-dashboard__calendar-nav-btn",
+            onClick: function onClick() {
+              return setBookingCalendarMonth(function (prev) {
+                return new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
+              });
+            },
+            children: "\u2039"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "patient-dashboard__calendar-nav-btn",
+            onClick: function onClick() {
+              var now = new Date();
+              setBookingCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+              handleBookingDateSelect(todayDateKey);
+            },
+            children: "Today"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "patient-dashboard__calendar-nav-btn",
+            onClick: handleRefreshCalendarAvailability,
+            children: "Refresh"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+            type: "button",
+            className: "patient-dashboard__calendar-nav-btn",
+            onClick: function onClick() {
+              return setBookingCalendarMonth(function (prev) {
+                return new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
+              });
+            },
+            children: "\u203A"
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__calendar-legend",
+        "aria-label": "Calendar slot legend",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "patient-dashboard__calendar-legend-item patient-dashboard__calendar-legend-item--available",
+          children: "Available"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "patient-dashboard__calendar-legend-item patient-dashboard__calendar-legend-item--booked",
+          children: "Has Slots"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+          className: "patient-dashboard__calendar-legend-item patient-dashboard__calendar-legend-item--selected",
+          children: "Selected"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "patient-dashboard__calendar-weekdays",
+        children: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(function (day) {
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+            className: "patient-dashboard__calendar-weekday",
+            children: day
+          }, day);
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "patient-dashboard__calendar-grid",
+        children: bookingCalendarDays.map(function (day) {
+          var count = availableAppointmentCountByDate[day.key] || 0;
+          var isSelected = bookingForm.appointment_date === day.key;
+          var isDisabled = day.isPast;
+          var availabilityClass = count > 0 ? 'patient-dashboard__calendar-day--booked' : 'patient-dashboard__calendar-day--available';
+          return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+            type: "button",
+            disabled: isDisabled,
+            onClick: function onClick() {
+              return handleBookingDateSelect(day.key);
+            },
+            className: "patient-dashboard__calendar-day ".concat(availabilityClass, " ").concat(!day.inCurrentMonth ? 'patient-dashboard__calendar-day--outside' : '', " ").concat(isSelected ? 'patient-dashboard__calendar-day--selected' : '', " ").concat(isDisabled ? 'patient-dashboard__calendar-day--disabled' : ''),
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "patient-dashboard__calendar-day-number",
+              children: day.date.getDate()
+            }), count > 0 && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+              className: "patient-dashboard__calendar-day-count",
+              children: count
+            })]
+          }, day.key);
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__calendar-selected-list",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+          children: bookingForm.appointment_date ? "Available Appointments on ".concat(bookingForm.appointment_date) : 'Select a date'
+        }), calendarAvailabilityLoading && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__empty-note",
+          children: "Loading available appointments..."
+        }), !bookingForm.appointment_date ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__empty-note",
+          children: "Choose a calendar day to view available appointments."
+        }) : availableAppointmentsOnSelectedBookingDate.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__empty-note",
+          children: "No available appointments on this date."
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+          className: "patient-dashboard__upcoming-list",
+          children: availableAppointmentsOnSelectedBookingDate.map(function (appointment, index) {
+            var isSelectedSlot = bookingForm.appointment_date && bookingForm.doctor_id === "".concat(appointment.doctorId) && bookingForm.appointment_time === appointment.time;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("li", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("button", {
+                type: "button",
+                className: "patient-dashboard__upcoming-item ".concat(isSelectedSlot ? 'patient-dashboard__upcoming-item--selected' : 'patient-dashboard__upcoming-item--available'),
+                onClick: function onClick() {
+                  return handleAvailableSlotClick(appointment);
+                },
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+                    className: "patient-dashboard__upcoming-time",
+                    children: formatTime12Hour(appointment.time)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                    className: "patient-dashboard__upcoming-doctor",
+                    children: ["Dr. ", appointment.doctorName, " \u2022 ", appointment.specializationName]
+                  })]
+                }), isSelectedSlot ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                  variant: "info",
+                  children: "Selected"
+                }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                  variant: "success",
+                  children: "Available"
+                })]
+              })
+            }, "available-".concat(appointment.doctorId, "-").concat(appointment.time, "-").concat(index));
+          })
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+      className: "patient-dashboard__content-card patient-dashboard__booking-list-card",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "patient-dashboard__content-header",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "Manage Bookings"
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "patient-dashboard__table-container",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+          className: "patient-dashboard__table",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+            children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Doctor"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Date"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Time"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Status"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                children: "Actions"
+              })]
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+            children: appointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                colSpan: "5",
+                className: "patient-dashboard__empty-row",
+                children: "No bookings found"
+              })
+            }) : appointments.map(function (appointment) {
+              var _appointment$doctor;
+              return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("td", {
+                  children: ["Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: formatDate(appointment.appointment_date)
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: formatTime12Hour(appointment.appointment_time)
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("span", {
+                    className: "patient-dashboard__status-badge--".concat(appointment.status),
+                    children: appointment.status
+                  })
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                    className: "patient-dashboard__booking-actions",
+                    children: [(appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      type: "button",
+                      className: "patient-dashboard__btn-view",
+                      onClick: function onClick() {
+                        return handleEditBooking(appointment);
+                      },
+                      children: "Modify"
+                    }), (appointment.status === 'pending' || appointment.status === 'confirmed' || appointment.status === 'rescheduled') && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+                      type: "button",
+                      className: "patient-dashboard__btn-cancel",
+                      onClick: function onClick() {
+                        return handleCancelAppointment(appointment.id);
+                      },
+                      children: "Delete"
+                    })]
+                  })
+                })]
+              }, "manage-".concat(appointment.id));
+            })
+          })]
+        })
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PatientBookingTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Patient/tabs/PatientOverviewTab.js"
+/*!********************************************************************!*\
+  !*** ./resources/js/components/Patient/tabs/PatientOverviewTab.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+function PatientOverviewTab(_ref) {
+  var stats = _ref.stats,
+    loading = _ref.loading,
+    filteredAppointments = _ref.filteredAppointments,
+    upcomingAppointments = _ref.upcomingAppointments,
+    filter = _ref.filter,
+    setFilter = _ref.setFilter,
+    handleBookAppointment = _ref.handleBookAppointment,
+    viewDetails = _ref.viewDetails,
+    handleCancelAppointment = _ref.handleCancelAppointment,
+    formatDate = _ref.formatDate,
+    formatTime12Hour = _ref.formatTime12Hour;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+    className: "patient-overview-tab",
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "patient-dashboard__stats-grid patient-dashboard__stats-grid--four",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-title",
+          children: "TOTAL APPOINTMENTS"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-value",
+          children: stats.total_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-subtitle",
+          children: "All time"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-title",
+          children: "UPCOMING"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-value",
+          children: stats.upcoming_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-subtitle",
+          children: "Pending & confirmed"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-title",
+          children: "COMPLETED"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-value",
+          children: stats.completed_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-subtitle",
+          children: "Finished consultations"
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+        className: "patient-dashboard__kpi-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-title",
+          children: "CANCELLED"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-value",
+          children: stats.cancelled_appointments || 0
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__kpi-subtitle",
+          children: "Cancelled bookings"
+        })]
+      })]
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+      className: "patient-dashboard__content-grid",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "patient-dashboard__content-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__content-header",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+            children: "My Appointments"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+            type: "button",
+            variant: "primary",
+            onClick: function onClick() {
+              return handleBookAppointment();
+            },
+            children: "+ Book New Appointment"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__filters-row",
+          children: ['all', 'pending', 'confirmed', 'completed', 'cancelled', 'rescheduled'].map(function (status) {
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("button", {
+              onClick: function onClick() {
+                return setFilter(status);
+              },
+              className: "patient-dashboard__filter-btn ".concat(filter === status ? 'patient-dashboard__filter-btn--active' : ''),
+              children: status
+            }, status);
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__table-container",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("table", {
+            className: "patient-dashboard__table",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("thead", {
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Doctor"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Specialization"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Date"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Time"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Status"
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("th", {
+                  children: "Actions"
+                })]
+              })
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tbody", {
+              children: loading ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  colSpan: "6",
+                  style: {
+                    padding: '40px',
+                    textAlign: 'center'
+                  },
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.LoadingSpinner, {
+                    size: "lg",
+                    message: "Loading appointments..."
+                  })
+                })
+              }) : filteredAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("tr", {
+                children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                  colSpan: "6",
+                  className: "patient-dashboard__empty-row",
+                  children: "No appointments found"
+                })
+              }) : filteredAppointments.map(function (appointment) {
+                var _appointment$doctor, _appointment$doctor2;
+                return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("tr", {
+                  onClick: function onClick() {
+                    return viewDetails(appointment);
+                  },
+                  className: "patient-dashboard__table-row-clickable",
+                  children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("td", {
+                    children: ["Dr. ", ((_appointment$doctor = appointment.doctor) === null || _appointment$doctor === void 0 || (_appointment$doctor = _appointment$doctor.user) === null || _appointment$doctor === void 0 ? void 0 : _appointment$doctor.name) || '-']
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: ((_appointment$doctor2 = appointment.doctor) === null || _appointment$doctor2 === void 0 || (_appointment$doctor2 = _appointment$doctor2.specialization) === null || _appointment$doctor2 === void 0 ? void 0 : _appointment$doctor2.name) || '-'
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: formatDate(appointment.appointment_date)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: formatTime12Hour(appointment.appointment_time)
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                      variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                      children: appointment.status
+                    })
+                  }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("td", {
+                    children: appointment.status === 'pending' || appointment.status === 'confirmed' ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                      type: "button",
+                      variant: "danger",
+                      size: "sm",
+                      onClick: function onClick(e) {
+                        e.stopPropagation();
+                        handleCancelAppointment(appointment.id);
+                      },
+                      children: "Cancel"
+                    }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+                      type: "button",
+                      variant: "secondary",
+                      size: "sm",
+                      onClick: function onClick(e) {
+                        e.stopPropagation();
+                        viewDetails(appointment);
+                      },
+                      children: "View"
+                    })
+                  })]
+                }, appointment.id);
+              })
+            })]
+          })
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("section", {
+        className: "patient-dashboard__upcoming-card",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "Upcoming"
+        }), upcomingAppointments.length === 0 ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("p", {
+          className: "patient-dashboard__empty-note",
+          children: "No upcoming appointments."
+        }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("ul", {
+          className: "patient-dashboard__upcoming-list",
+          children: upcomingAppointments.map(function (appointment) {
+            var _appointment$doctor3;
+            return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("li", {
+              className: "patient-dashboard__upcoming-item",
+              onClick: function onClick() {
+                return viewDetails(appointment);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  className: "patient-dashboard__upcoming-time",
+                  children: [formatDate(appointment.appointment_date), " ", formatTime12Hour(appointment.appointment_time)]
+                }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+                  className: "patient-dashboard__upcoming-doctor",
+                  children: ["Dr. ", ((_appointment$doctor3 = appointment.doctor) === null || _appointment$doctor3 === void 0 || (_appointment$doctor3 = _appointment$doctor3.user) === null || _appointment$doctor3 === void 0 ? void 0 : _appointment$doctor3.name) || '-']
+                })]
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Badge, {
+                variant: appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning',
+                children: appointment.status
+              })]
+            }, "upcoming-".concat(appointment.id));
+          })
+        })]
+      })]
+    })]
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PatientOverviewTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Patient/tabs/PatientProfileTab.js"
+/*!*******************************************************************!*\
+  !*** ./resources/js/components/Patient/tabs/PatientProfileTab.js ***!
+  \*******************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _Common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
+
+
+function PatientProfileTab(_ref) {
+  var profileError = _ref.profileError,
+    setProfileError = _ref.setProfileError,
+    profileSuccess = _ref.profileSuccess,
+    setProfileSuccess = _ref.setProfileSuccess,
+    handleProfileSubmit = _ref.handleProfileSubmit,
+    profileData = _ref.profileData,
+    handleProfileFieldChange = _ref.handleProfileFieldChange,
+    profileLoading = _ref.profileLoading;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+    className: "patient-profile-tab patient-dashboard__content",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)(_Common__WEBPACK_IMPORTED_MODULE_1__.Card, {
+      variant: "elevated",
+      className: "patient-dashboard__profile-card",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+        className: "patient-dashboard__content-header",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h3", {
+          children: "My Profile"
+        })
+      }), profileError && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+        variant: "danger",
+        closeable: true,
+        onClose: function onClose() {
+          return setProfileError('');
+        },
+        children: profileError
+      }), profileSuccess && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Alert, {
+        variant: "success",
+        closeable: true,
+        onClose: function onClose() {
+          return setProfileSuccess('');
+        },
+        children: profileSuccess
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("form", {
+        onSubmit: handleProfileSubmit,
+        className: "patient-dashboard__profile-form",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__form-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+            children: "Contact Information"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Phone Number",
+            type: "tel",
+            value: profileData.phone,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('phone', e.target.value);
+            },
+            placeholder: "Enter your phone number"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__form-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+            children: "Medical Information"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Blood Group",
+            type: "text",
+            value: profileData.blood_group,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('blood_group', e.target.value);
+            },
+            placeholder: "e.g., O+, AB-"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Medical History",
+            type: "textarea",
+            value: profileData.medical_history,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('medical_history', e.target.value);
+            },
+            placeholder: "List any chronic conditions, past surgeries, etc."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Allergies",
+            type: "textarea",
+            value: profileData.allergies,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('allergies', e.target.value);
+            },
+            placeholder: "List any known allergies (medications, food, etc.)"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsxs)("div", {
+          className: "patient-dashboard__form-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("h4", {
+            children: "Emergency Contact"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Contact Name",
+            type: "text",
+            value: profileData.emergency_contact_name,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('emergency_contact_name', e.target.value);
+            },
+            placeholder: "Emergency contact person's name"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.FormField, {
+            label: "Contact Phone",
+            type: "tel",
+            value: profileData.emergency_contact_phone,
+            onChange: function onChange(e) {
+              return handleProfileFieldChange('emergency_contact_phone', e.target.value);
+            },
+            placeholder: "Emergency contact phone number"
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)("div", {
+          className: "patient-dashboard__form-actions",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_2__.jsx)(_Common__WEBPACK_IMPORTED_MODULE_1__.Button, {
+            type: "submit",
+            variant: "primary",
+            loading: profileLoading,
+            disabled: profileLoading,
+            fullWidth: true,
+            children: profileLoading ? 'Saving...' : 'Save Changes'
+          })
+        })]
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PatientProfileTab);
+
+/***/ },
+
+/***/ "./resources/js/components/Patient/tabs/PatientSettingsTab.js"
+/*!********************************************************************!*\
+  !*** ./resources/js/components/Patient/tabs/PatientSettingsTab.js ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "./node_modules/react/index.js");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _context_AuthContext__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../context/AuthContext */ "./resources/js/context/AuthContext.js");
+/* harmony import */ var _api_axios__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../api/axios */ "./resources/js/api/axios.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+
+
+
+
+var DEFAULT_SETTINGS = {
+  notification_settings: {
+    email_appointment_reminder: true,
+    email_appointment_status_update: true,
+    sms_appointment_reminder: false,
+    sms_appointment_status_update: false
+  },
+  privacy_settings: {
+    profile_visibility: 'private',
+    share_contact_with_staff: true
+  },
+  display_settings: {
+    theme: 'light',
+    language: 'en',
+    date_format: 'MM/DD/YYYY',
+    time_format: '12h'
+  }
+};
+function PatientSettingsTab() {
+  var _useAuth = (0,_context_AuthContext__WEBPACK_IMPORTED_MODULE_1__.useAuth)(),
+    user = _useAuth.user;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(DEFAULT_SETTINGS),
+    _useState2 = _slicedToArray(_useState, 2),
+    settings = _useState2[0],
+    setSettings = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    saving = _useState6[0],
+    setSaving = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState8 = _slicedToArray(_useState7, 2),
+    error = _useState8[0],
+    setError = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    success = _useState0[0],
+    setSuccess = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('notifications'),
+    _useState10 = _slicedToArray(_useState1, 2),
+    activeSection = _useState10[0],
+    setActiveSection = _useState10[1];
+  var loadSettings = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
+    var response, incoming, _t;
+    return _regenerator().w(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          _context.p = 0;
+          setLoading(true);
+          _context.n = 1;
+          return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].get('/patient/settings');
+        case 1:
+          response = _context.v;
+          if (response.data.success) {
+            incoming = response.data.data || {};
+            setSettings({
+              notification_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.notification_settings), incoming.notification_settings || {}),
+              privacy_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.privacy_settings), incoming.privacy_settings || {}),
+              display_settings: _objectSpread(_objectSpread({}, DEFAULT_SETTINGS.display_settings), incoming.display_settings || {})
+            });
+          }
+          _context.n = 3;
+          break;
+        case 2:
+          _context.p = 2;
+          _t = _context.v;
+          console.error('Failed to load settings:', _t);
+          setError('Unable to load your settings. Please try again.');
+        case 3:
+          _context.p = 3;
+          setLoading(false);
+          return _context.f(3);
+        case 4:
+          return _context.a(2);
+      }
+    }, _callee, null, [[0, 2, 3, 4]]);
+  })), []);
+  var handleSaveSettings = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(section) {
+      var updatePayload, response, _err$response, apiMessage, _t2;
+      return _regenerator().w(function (_context2) {
+        while (1) switch (_context2.p = _context2.n) {
+          case 0:
+            _context2.p = 0;
+            setSaving(true);
+            setError('');
+            setSuccess('');
+            updatePayload = {};
+            if (section === 'notifications') {
+              updatePayload.notification_settings = settings.notification_settings;
+            } else if (section === 'privacy') {
+              updatePayload.privacy_settings = settings.privacy_settings;
+            } else if (section === 'display') {
+              updatePayload.display_settings = settings.display_settings;
+            }
+            _context2.n = 1;
+            return _api_axios__WEBPACK_IMPORTED_MODULE_2__["default"].put('/patient/settings', updatePayload);
+          case 1:
+            response = _context2.v;
+            if (response.data.success) {
+              setSuccess('Settings saved successfully!');
+              setTimeout(function () {
+                return setSuccess('');
+              }, 3000);
+            }
+            _context2.n = 3;
+            break;
+          case 2:
+            _context2.p = 2;
+            _t2 = _context2.v;
+            apiMessage = ((_err$response = _t2.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save settings';
+            setError(apiMessage);
+          case 3:
+            _context2.p = 3;
+            setSaving(false);
+            return _context2.f(3);
+          case 4:
+            return _context2.a(2);
+        }
+      }, _callee2, null, [[0, 2, 3, 4]]);
+    }));
+    return function handleSaveSettings(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var handleToggle = function handleToggle(section, key) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, !prev[section][key]))));
+    });
+  };
+  var handleSelectChange = function handleSelectChange(section, key, value) {
+    setSettings(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, section, _objectSpread(_objectSpread({}, prev[section]), {}, _defineProperty({}, key, value))));
+    });
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(function () {
+    loadSettings();
+  }, [loadSettings]);
+  if (loading) {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+      className: "patient-settings-tab patient-dashboard__placeholder",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+        children: "Loading settings..."
+      })
+    });
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+    className: "patient-settings-tab",
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+      className: "settings-container",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+        className: "settings-sidebar",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("nav", {
+          className: "settings-nav",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'notifications' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('notifications');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83D\uDD14"
+            }), "Notifications"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'privacy' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('privacy');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83D\uDD12"
+            }), "Privacy"]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("button", {
+            className: "settings-nav__item ".concat(activeSection === 'display' ? 'settings-nav__item--active' : ''),
+            onClick: function onClick() {
+              return setActiveSection('display');
+            },
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+              className: "settings-nav__icon",
+              children: "\uD83C\uDFA8"
+            }), "Display"]
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+        className: "settings-content",
+        children: [error && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+          className: "alert alert--error",
+          role: "alert",
+          children: error
+        }), success && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+          className: "alert alert--success",
+          role: "alert",
+          children: success
+        }), activeSection === 'notifications' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Notification Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Choose how you'd like to receive appointment updates."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_reminder,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_reminder');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment reminders"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Receive email notifications before your appointments."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.email_appointment_status_update,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'email_appointment_status_update');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Email appointment status updates"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Get notified when your appointment status changes."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.sms_appointment_reminder,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'sms_appointment_reminder');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "SMS appointment reminders"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Receive text message reminders for upcoming appointments."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.notification_settings.sms_appointment_status_update,
+                onChange: function onChange() {
+                  return handleToggle('notification_settings', 'sms_appointment_status_update');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "SMS appointment status updates"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Get SMS notifications when your appointment status changes."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('notifications');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'privacy' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Privacy Settings"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Control how your information is shared and displayed."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "profile_visibility",
+              className: "settings-label",
+              children: "Profile Visibility"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "profile_visibility",
+              className: "settings-select",
+              value: settings.privacy_settings.profile_visibility,
+              onChange: function onChange(e) {
+                return handleSelectChange('privacy_settings', 'profile_visibility', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "private",
+                children: "Private (Only visible to doctors)"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "public",
+                children: "Public (Visible to all)"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Control who can see your profile in the system."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("label", {
+              className: "settings-checkbox",
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("input", {
+                type: "checkbox",
+                checked: settings.privacy_settings.share_contact_with_staff,
+                onChange: function onChange() {
+                  return handleToggle('privacy_settings', 'share_contact_with_staff');
+                }
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("span", {
+                className: "settings-checkbox__label",
+                children: "Share contact information with staff"
+              })]
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+              className: "settings-description",
+              children: "Allow medical staff to use your contact information for appointments and follow-ups."
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('privacy');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        }), activeSection === 'display' && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("section", {
+          className: "settings-section",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("h3", {
+            className: "settings-section__title",
+            children: "Display Preferences"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
+            className: "settings-section__description",
+            children: "Customize how content is displayed in the application."
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "theme",
+              className: "settings-label",
+              children: "Theme"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "theme",
+              className: "settings-select",
+              value: settings.display_settings.theme,
+              onChange: function onChange(e) {
+                return handleSelectChange('display_settings', 'theme', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "light",
+                children: "Light"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "dark",
+                children: "Dark"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "language",
+              className: "settings-label",
+              children: "Language"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "language",
+              className: "settings-select",
+              value: settings.display_settings.language,
+              onChange: function onChange(e) {
+                return handleSelectChange('display_settings', 'language', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "en",
+                children: "English"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "es",
+                children: "Espa\xF1ol"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "fr",
+                children: "Fran\xE7ais"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "date_format",
+              className: "settings-label",
+              children: "Date Format"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "date_format",
+              className: "settings-select",
+              value: settings.display_settings.date_format,
+              onChange: function onChange(e) {
+                return handleSelectChange('display_settings', 'date_format', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "MM/DD/YYYY",
+                children: "MM/DD/YYYY"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "DD/MM/YYYY",
+                children: "DD/MM/YYYY"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "YYYY-MM-DD",
+                children: "YYYY-MM-DD"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("div", {
+            className: "settings-group",
+            children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("label", {
+              htmlFor: "time_format",
+              className: "settings-label",
+              children: "Time Format"
+            }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)("select", {
+              id: "time_format",
+              className: "settings-select",
+              value: settings.display_settings.time_format,
+              onChange: function onChange(e) {
+                return handleSelectChange('display_settings', 'time_format', e.target.value);
+              },
+              children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "12h",
+                children: "12-Hour (AM/PM)"
+              }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("option", {
+                value: "24h",
+                children: "24-Hour"
+              })]
+            })]
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("button", {
+            className: "button button--primary",
+            onClick: function onClick() {
+              return handleSaveSettings('display');
+            },
+            disabled: saving,
+            children: saving ? 'Saving...' : 'Save Preferences'
+          })]
+        })]
+      })]
+    })
+  });
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PatientSettingsTab);
 
 /***/ },
 
@@ -8072,17 +13330,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router/dist/development/chunk-LFPYN7LY.mjs");
 /* harmony import */ var _context_AuthContext_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./context/AuthContext.js */ "./resources/js/context/AuthContext.js");
-/* harmony import */ var _components_Auth_Login_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/Auth/Login.js */ "./resources/js/components/Auth/Login.js");
-/* harmony import */ var _components_Auth_Register_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/Auth/Register.js */ "./resources/js/components/Auth/Register.js");
-/* harmony import */ var _components_Patient_PatientDashboard_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/Patient/PatientDashboard.js */ "./resources/js/components/Patient/PatientDashboard.js");
-/* harmony import */ var _components_Patient_PatientProfileSetup_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/Patient/PatientProfileSetup.js */ "./resources/js/components/Patient/PatientProfileSetup.js");
-/* harmony import */ var _components_Patient_BookAppointment_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/Patient/BookAppointment.js */ "./resources/js/components/Patient/BookAppointment.js");
-/* harmony import */ var _components_Doctor_DoctorDashboard_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/Doctor/DoctorDashboard.js */ "./resources/js/components/Doctor/DoctorDashboard.js");
-/* harmony import */ var _components_Doctor_DoctorSchedule_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/Doctor/DoctorSchedule.js */ "./resources/js/components/Doctor/DoctorSchedule.js");
-/* harmony import */ var _components_Doctor_DoctorArchive_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/Doctor/DoctorArchive.js */ "./resources/js/components/Doctor/DoctorArchive.js");
-/* harmony import */ var _components_Admin_AdminDashboard_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/Admin/AdminDashboard.js */ "./resources/js/components/Admin/AdminDashboard.js");
-/* harmony import */ var _components_Admin_AdminArchive_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components/Admin/AdminArchive.js */ "./resources/js/components/Admin/AdminArchive.js");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+/* harmony import */ var _components_Common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/Common */ "./resources/js/components/Common/index.js");
+/* harmony import */ var _components_Auth_Login_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/Auth/Login.js */ "./resources/js/components/Auth/Login.js");
+/* harmony import */ var _components_Auth_Register_js__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/Auth/Register.js */ "./resources/js/components/Auth/Register.js");
+/* harmony import */ var _components_Patient_PatientDashboard_js__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/Patient/PatientDashboard.js */ "./resources/js/components/Patient/PatientDashboard.js");
+/* harmony import */ var _components_Patient_PatientProfileSetup_js__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/Patient/PatientProfileSetup.js */ "./resources/js/components/Patient/PatientProfileSetup.js");
+/* harmony import */ var _components_Patient_BookAppointment_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/Patient/BookAppointment.js */ "./resources/js/components/Patient/BookAppointment.js");
+/* harmony import */ var _components_Doctor_DoctorDashboard_js__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/Doctor/DoctorDashboard.js */ "./resources/js/components/Doctor/DoctorDashboard.js");
+/* harmony import */ var _components_Doctor_DoctorSchedule_js__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/Doctor/DoctorSchedule.js */ "./resources/js/components/Doctor/DoctorSchedule.js");
+/* harmony import */ var _components_Doctor_DoctorArchive_js__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/Doctor/DoctorArchive.js */ "./resources/js/components/Doctor/DoctorArchive.js");
+/* harmony import */ var _components_Admin_AdminDashboard_js__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components/Admin/AdminDashboard.js */ "./resources/js/components/Admin/AdminDashboard.js");
+/* harmony import */ var _components_Admin_AdminArchive_js__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components/Admin/AdminArchive.js */ "./resources/js/components/Admin/AdminArchive.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+
 
 
 
@@ -8099,11 +13359,6 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-/**
- * Protected Route Component
- * Wraps routes that require authentication and role-based access
- */
-
 function ProtectedRoute(_ref) {
   var children = _ref.children,
     allowedRoles = _ref.allowedRoles;
@@ -8111,22 +13366,19 @@ function ProtectedRoute(_ref) {
     user = _useAuth.user,
     loading = _useAuth.loading;
   if (loading) {
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)("div", {
-      style: {
-        padding: '20px',
-        textAlign: 'center'
-      },
-      children: "Loading..."
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Common__WEBPACK_IMPORTED_MODULE_3__.LoadingSpinner, {
+      size: "lg",
+      message: "Loading..."
     });
   }
   if (!user) {
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
       to: "/login",
       replace: true
     });
   }
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
       to: "/login",
       replace: true
     });
@@ -8148,15 +13400,15 @@ var routes = [
 // Public Routes
 {
   path: '/login',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Auth_Login_js__WEBPACK_IMPORTED_MODULE_3__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Auth_Login_js__WEBPACK_IMPORTED_MODULE_4__["default"], {}),
   isPublic: true
 }, {
   path: '/register',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Auth_Register_js__WEBPACK_IMPORTED_MODULE_4__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Auth_Register_js__WEBPACK_IMPORTED_MODULE_5__["default"], {}),
   isPublic: true
 }, {
   path: '/',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Navigate, {
     to: "/login",
     replace: true
   }),
@@ -8165,39 +13417,39 @@ var routes = [
 // Patient Routes
 {
   path: '/patient/dashboard',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Patient_PatientDashboard_js__WEBPACK_IMPORTED_MODULE_5__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Patient_PatientDashboard_js__WEBPACK_IMPORTED_MODULE_6__["default"], {}),
   allowedRoles: ['patient']
 }, {
   path: '/patient/setup',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Patient_PatientProfileSetup_js__WEBPACK_IMPORTED_MODULE_6__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Patient_PatientProfileSetup_js__WEBPACK_IMPORTED_MODULE_7__["default"], {}),
   allowedRoles: ['patient']
 }, {
   path: '/patient/book-appointment',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Patient_BookAppointment_js__WEBPACK_IMPORTED_MODULE_7__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Patient_BookAppointment_js__WEBPACK_IMPORTED_MODULE_8__["default"], {}),
   allowedRoles: ['patient']
 },
 // Doctor Routes
 {
   path: '/doctor/dashboard',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Doctor_DoctorDashboard_js__WEBPACK_IMPORTED_MODULE_8__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Doctor_DoctorDashboard_js__WEBPACK_IMPORTED_MODULE_9__["default"], {}),
   allowedRoles: ['doctor']
 }, {
   path: '/doctor/schedule',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Doctor_DoctorSchedule_js__WEBPACK_IMPORTED_MODULE_9__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Doctor_DoctorSchedule_js__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
   allowedRoles: ['doctor']
 }, {
   path: '/doctor/archive',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Doctor_DoctorArchive_js__WEBPACK_IMPORTED_MODULE_10__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Doctor_DoctorArchive_js__WEBPACK_IMPORTED_MODULE_11__["default"], {}),
   allowedRoles: ['doctor']
 },
 // Admin Routes
 {
   path: '/admin/dashboard',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Admin_AdminDashboard_js__WEBPACK_IMPORTED_MODULE_11__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Admin_AdminDashboard_js__WEBPACK_IMPORTED_MODULE_12__["default"], {}),
   allowedRoles: ['admin']
 }, {
   path: '/admin/archive',
-  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(_components_Admin_AdminArchive_js__WEBPACK_IMPORTED_MODULE_12__["default"], {}),
+  element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(_components_Admin_AdminArchive_js__WEBPACK_IMPORTED_MODULE_13__["default"], {}),
   allowedRoles: ['admin']
 }];
 
@@ -8208,14 +13460,14 @@ var routes = [
 function renderRoutes() {
   return routes.map(function (route, index) {
     if (route.isPublic) {
-      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
+      return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
         path: route.path,
         element: route.element
       }, index);
     }
-    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
+    return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(react_router_dom__WEBPACK_IMPORTED_MODULE_1__.Route, {
       path: route.path,
-      element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_13__.jsx)(ProtectedRoute, {
+      element: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_14__.jsx)(ProtectedRoute, {
         allowedRoles: route.allowedRoles,
         children: route.element
       })

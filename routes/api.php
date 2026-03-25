@@ -9,6 +9,9 @@ use App\Http\Controllers\API\AppointmentController;
 use App\Http\Controllers\API\DoctorScheduleController;
 use App\Http\Controllers\API\AdminController;
 use App\Http\Controllers\API\SpecializationController;
+use App\Http\Controllers\API\PatientSettingsController;
+use App\Http\Controllers\API\DoctorSettingsController;
+use App\Http\Controllers\API\AdminSettingsController;
 
 // Public routes
 Route::post('/register', [AuthController::class, 'register']);
@@ -36,6 +39,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/appointments/{id}', [AppointmentController::class, 'destroy']);
         Route::get('/dashboard', [PatientController::class, 'dashboard']);
         Route::put('/profile', [PatientController::class, 'updateProfile']);
+        Route::get('/settings', [PatientSettingsController::class, 'getSettings']);
+        Route::put('/settings', [PatientSettingsController::class, 'updateSettings']);
     });
     
     // Doctor routes (for doctors only)
@@ -43,8 +48,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/appointments', [DoctorController::class, 'appointments']);
         Route::put('/appointments/{id}/status', [DoctorController::class, 'updateAppointmentStatus']);
         Route::put('/appointments/{id}/archive', [DoctorController::class, 'archiveAppointment']);
+        Route::put('/appointments/{id}/archieve', [DoctorController::class, 'archiveAppointment']);
         Route::get('/dashboard', [DoctorController::class, 'dashboard']);
         Route::put('/profile', [DoctorController::class, 'updateProfile']);
+        Route::get('/settings', [DoctorSettingsController::class, 'getSettings']);
+        Route::put('/settings', [DoctorSettingsController::class, 'updateSettings']);
     });
     
     // Doctor Schedule routes (for doctors only)
@@ -65,11 +73,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
         Route::get('/appointments', [AdminController::class, 'getAppointments']);
         Route::put('/appointments/{id}/archive', [AdminController::class, 'archiveAppointment']);
+        Route::put('/appointments/{id}/archieve', [AdminController::class, 'archiveAppointment']);
         Route::put('/appointments/{id}/unarchive', [AdminController::class, 'unarchiveAppointment']);
         Route::put('/appointments/{id}/approve', [AdminController::class, 'approveAppointment']);
         Route::get('/reports', [AdminController::class, 'getReports']);
         Route::post('/specializations', [SpecializationController::class, 'store']);
         Route::put('/specializations/{id}', [SpecializationController::class, 'update']);
         Route::delete('/specializations/{id}', [SpecializationController::class, 'destroy']);
+        Route::get('/settings', [AdminSettingsController::class, 'getSettings']);
+        Route::put('/settings', [AdminSettingsController::class, 'updateSettings']);
     });
 });

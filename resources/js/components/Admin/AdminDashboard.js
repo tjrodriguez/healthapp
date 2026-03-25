@@ -1,6 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import Breadcrumbs from '../Common/Breadcrumbs';
+import AdminDashboardTab from './tabs/AdminDashboardTab';
+import AdminActivityLogsTab from './tabs/AdminActivityLogsTab';
+import AdminUsersTab from './tabs/AdminUsersTab';
+import AdminDoctorsTab from './tabs/AdminDoctorsTab';
+import AdminSpecializationsTab from './tabs/AdminSpecializationsTab';
+import AdminAppointmentsTab from './tabs/AdminAppointmentsTab';
+import AdminArchiveTab from './tabs/AdminArchiveTab';
+import AdminReportsTab from './tabs/AdminReportsTab';
+import AdminSettingsTab from './tabs/AdminSettingsTab';
 
 function AdminDashboard() {
     const { user, logout } = useAuth();
@@ -14,6 +24,7 @@ function AdminDashboard() {
     const [specializations, setSpecializations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState('dashboard');
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [userRoleFilter, setUserRoleFilter] = useState('all');
     const [userSort, setUserSort] = useState('newest');
     const [userSearch, setUserSearch] = useState('');
@@ -45,6 +56,11 @@ function AdminDashboard() {
         qualifications: '',
         consultation_fee: ''
     });
+    const [showSpecModal, setShowSpecModal] = useState(false);
+    const [editingSpec, setEditingSpec] = useState(null);
+    const [newSpec, setNewSpec] = useState({ name: '', description: '' });
+    const [specLoading, setSpecLoading] = useState(false);
+    const [specError, setSpecError] = useState('');
 
     const loadDashboard = useCallback(async () => {
         if (isDashboardFetchingRef.current) {
@@ -321,9 +337,11 @@ function AdminDashboard() {
         { key: 'dashboard', label: 'Dashboard' },
         { key: 'users', label: 'Users' },
         { key: 'doctors', label: 'Doctors' },
+        { key: 'specializations', label: 'Specializations' },
         { key: 'appointments', label: 'Appointments' },
         { key: 'archive', label: 'Archive' },
         { key: 'activity-logs', label: 'Activity Logs' },
+        { key: 'reports', label: 'Reports' },
         { key: 'settings', label: 'Settings' },
     ];
 
@@ -331,17 +349,20 @@ function AdminDashboard() {
         dashboard: 'Dashboard',
         users: 'Users',
         doctors: 'Doctors',
+        specializations: 'Specializations',
         appointments: 'Appointments',
         archive: 'Archive',
         'activity-logs': 'Activity Logs',
-        settings: 'Settings',
         reports: 'Reports',
+        settings: 'Settings',
     };
 
     const handleTabChange = (tab) => {
         setActiveTab(tab);
+        setIsSidebarOpen(false);
         if (tab === 'users') loadUsers();
         if (tab === 'doctors') loadDoctors();
+        if (tab === 'specializations') loadSpecializations();
         if (tab === 'appointments') loadAppointments();
         if (tab === 'archive') loadArchivedAppointments();
         if (tab === 'activity-logs') {
@@ -430,6 +451,30 @@ function AdminDashboard() {
                 loadUpcomingAppointments();
             }
         } catch (error) {
+            const status = error?.response?.status;
+            if (status === 404) {
+                try {
+                    await api.put(`/admin/appointments/${appointmentId}/archieve`);
+                    loadDashboard();
+                    loadArchivedAppointmentsCount();
+                    if (activeTab === 'appointments') {
+                        loadAppointments();
+                    }
+                    if (activeTab === 'archive') {
+                        loadArchivedAppointments();
+                    }
+                    if (activeTab === 'dashboard') {
+                        loadCalendarAppointments(calendarMonth);
+                        loadUpcomingAppointments();
+                    }
+                    return;
+                } catch (fallbackError) {
+                    console.error('Failed to archive appointment:', fallbackError);
+                    alert(fallbackError.response?.data?.message || 'Failed to archive appointment');
+                    return;
+                }
+            }
+
             console.error('Failed to archive appointment:', error);
             alert(error.response?.data?.message || 'Failed to archive appointment');
         }
@@ -448,6 +493,76 @@ function AdminDashboard() {
             alert(error.response?.data?.message || 'Failed to restore appointment');
         }
     };
+
+    const handleCreateSpecialization = async (e) => {
+        e.preventDefault();
+        if (!newSpec.name.trim()) {
+            setSpecError('Specialization name is required');
+            return;
+        }
+
+        try {
+            await api.post('/admin/specializations', newSpec);
+            loadSpecializations();
+            setNewSpec({ name: '', description: '' });
+            setShowSpecModal(false);
+            setSpecError('');
+        } catch (error) {
+            console.error('Failed to create specialization:', error);
+            setSpecError(error.response?.data?.message || 'Failed to create specialization');
+        }
+    };
+
+    const handleEditSpecialization = async (e) => {
+        e.preventDefault();
+        if (!editingSpec.name.trim()) {
+            setSpecError('Specialization name is required');
+            return;
+        }
+
+        try {
+            await api.put(`/admin/specializations/${editingSpec.id}`, {
+                name: editingSpec.name,
+                description: editingSpec.description || ''
+            });
+            loadSpecializations();
+            setEditingSpec(null);
+            setShowSpecModal(false);
+            setSpecError('');
+        } catch (error) {
+            console.error('Failed to update specialization:', error);
+            setSpecError(error.response?.data?.message || 'Failed to update specialization');
+        }
+    };
+
+    const handleDeleteSpecialization = async (specId) => {
+        if (!confirm('Delete this specialization?')) return;
+
+        try {
+            await api.delete(`/admin/specializations/${specId}`);
+            loadSpecializations();
+        } catch (error) {
+            console.error('Failed to delete specialization:', error);
+            alert(error.response?.data?.message || 'Failed to delete specialization');
+        }
+    };
+
+    const handleOpenSpecForm = (spec = null) => {
+        if (spec) {
+            setEditingSpec({ ...spec });
+        } else {
+            setEditingSpec(null);
+            setNewSpec({ name: '', description: '' });
+        }
+        setSpecError('');
+        setShowSpecModal(true);
+    };
+
+    useEffect(() => {
+        if (activeTab === 'specializations') {
+            loadSpecializations();
+        }
+    }, [activeTab, loadSpecializations]);
 
     if (loading) {
         return <div className="admin-dashboard__loading">Loading...</div>;
@@ -523,570 +638,166 @@ function AdminDashboard() {
 
     return (
         <div className="admin-dashboard">
-            <aside className="admin-dashboard__sidebar">
+            <aside className={`admin-dashboard__sidebar ${isSidebarOpen ? 'admin-dashboard__sidebar--open' : ''}`}>
                 <div className="admin-dashboard__brand">
                     <span className="admin-dashboard__brand-avatar" aria-hidden="true">{brandInitial}</span>
                     <span className="admin-dashboard__brand-name">{user?.name || 'Admin'}</span>
                 </div>
-                <nav className="admin-dashboard__nav">
+                <nav className="admin-dashboard__nav" aria-label="Admin dashboard sections">
                     {navItems.map((tab) => (
                         <button
                             key={tab.key}
+                            type="button"
                             onClick={() => handleTabChange(tab.key)}
                             className={`admin-dashboard__nav-item ${activeTab === tab.key ? 'admin-dashboard__nav-item--active' : ''}`}
+                            aria-current={activeTab === tab.key ? 'page' : undefined}
                         >
                             <span className="admin-dashboard__nav-icon" />
                             {tab.label}
                         </button>
                     ))}
                 </nav>
-                <button onClick={logout} className="admin-dashboard__logout-btn">
+                <button type="button" onClick={logout} className="admin-dashboard__logout-btn" aria-label="Logout from admin account">
                     Logout
                 </button>
             </aside>
 
-            <main className="admin-dashboard__main">
+            <main className="admin-dashboard__main" role="main">
                 <header className="admin-dashboard__topbar">
+                    <button
+                        type="button"
+                        className="admin-dashboard__sidebar-toggle"
+                        aria-label="Toggle admin sidebar navigation"
+                        aria-expanded={isSidebarOpen}
+                        onClick={() => setIsSidebarOpen((prev) => !prev)}
+                    >
+                        ☰
+                    </button>
                     <div>
+                        <Breadcrumbs
+                            items={[
+                                { label: 'Home', to: '/admin/dashboard' },
+                                { label: tabTitleMap[activeTab] || activeTab },
+                            ]}
+                        />
                         <h1>{tabTitleMap[activeTab] || activeTab}</h1>
                         <p>Welcome, {user?.name || 'Admin'}</p>
                     </div>
+                    <span className="care-theme-tag">Healthcare Operations</span>
                 </header>
 
-            {activeTab === 'dashboard' && (
-                <>
-                    <div className="admin-dashboard__stats-grid admin-dashboard__stats-grid--four">
-                        <div className="admin-dashboard__kpi-card">
-                            <div className="admin-dashboard__kpi-title">TOTAL USERS</div>
-                            <div className="admin-dashboard__kpi-value">{formatCompact(stats.total_users)}</div>
-                            <div className="admin-dashboard__kpi-subtitle">Total Users</div>
-                            <div className="admin-dashboard__kpi-footer">
-                                <svg viewBox="0 0 100 24" className="admin-dashboard__sparkline" aria-hidden="true">
-                                    <polyline points="2,20 20,18 36,10 50,14 66,8 84,11 98,4" fill="none" />
-                                </svg>
-                                <span className="admin-dashboard__kpi-trend">+12% last week</span>
-                            </div>
-                        </div>
+                {activeTab === 'dashboard' && (
+                    <AdminDashboardTab
+                        formatCompact={formatCompact}
+                        stats={stats}
+                        archivedAppointmentsCount={archivedAppointmentsCount}
+                        dashboardRows={dashboardRows}
+                        formatDate={formatDate}
+                        getStatusClass={getStatusClass}
+                        handleArchiveAppointment={handleArchiveAppointment}
+                        handleTabChange={handleTabChange}
+                        monthLabel={monthLabel}
+                        setCalendarMonth={setCalendarMonth}
+                        setSelectedCalendarDate={setSelectedCalendarDate}
+                        weekdayLabels={weekdayLabels}
+                        calendarDays={calendarDays}
+                        selectedCalendarDate={selectedCalendarDate}
+                        todayKey={todayKey}
+                        appointmentCountByDate={appointmentCountByDate}
+                        calendarLoading={calendarLoading}
+                        selectedDateAppointments={selectedDateAppointments}
+                        upcomingAppointments={upcomingAppointments}
+                    />
+                )}
 
-                        <div className="admin-dashboard__kpi-card">
-                            <div className="admin-dashboard__kpi-title">PENDING APPOINTMENTS</div>
-                            <div className="admin-dashboard__kpi-value">{stats.pending_appointments || 0}</div>
-                            <div className="admin-dashboard__kpi-subtitle">Pending</div>
-                            <div className="admin-dashboard__kpi-footer">
-                                <svg viewBox="0 0 100 24" className="admin-dashboard__sparkline admin-dashboard__sparkline--orange" aria-hidden="true">
-                                    <polyline points="2,20 22,20 34,11 50,16 66,14 82,10 98,8" fill="none" />
-                                </svg>
-                                <span className="admin-dashboard__kpi-trend admin-dashboard__kpi-trend--orange">+55% last week</span>
-                            </div>
-                        </div>
+                {activeTab === 'activity-logs' && (
+                    <AdminActivityLogsTab activityLogs={activityLogs} formatDateTime={formatDateTime} />
+                )}
 
-                        <div className="admin-dashboard__kpi-card">
-                            <div className="admin-dashboard__kpi-title">COMPLETED APPOINTMENTS</div>
-                            <div className="admin-dashboard__kpi-value">{stats.completed_appointments || 0}</div>
-                            <div className="admin-dashboard__kpi-subtitle">Completed</div>
-                            <div className="admin-dashboard__kpi-footer">
-                                <svg viewBox="0 0 100 24" className="admin-dashboard__sparkline admin-dashboard__sparkline--green" aria-hidden="true">
-                                    <polyline points="2,16 18,18 34,6 50,13 66,10 82,11 98,9" fill="none" />
-                                </svg>
-                                <span className="admin-dashboard__kpi-trend admin-dashboard__kpi-trend--green">+15% last week</span>
-                            </div>
-                        </div>
+                {activeTab === 'users' && (
+                    <AdminUsersTab
+                        setShowUserModal={setShowUserModal}
+                        userSearch={userSearch}
+                        setUserSearch={setUserSearch}
+                        userRoleFilter={userRoleFilter}
+                        setUserRoleFilter={setUserRoleFilter}
+                        userSort={userSort}
+                        setUserSort={setUserSort}
+                        sortedUsers={sortedUsers}
+                        handleOpenEdit={handleOpenEdit}
+                        handleDeleteUser={handleDeleteUser}
+                    />
+                )}
 
-                        <div className="admin-dashboard__kpi-card">
-                            <div className="admin-dashboard__kpi-title">ARCHIVED APPOINTMENTS</div>
-                            <div className="admin-dashboard__kpi-value">{archivedAppointmentsCount}</div>
-                            <div className="admin-dashboard__kpi-subtitle">Admin archive records</div>
-                            <div className="admin-dashboard__kpi-footer">
-                                <svg viewBox="0 0 100 24" className="admin-dashboard__sparkline" aria-hidden="true">
-                                    <polyline points="2,18 22,17 38,15 54,13 70,12 84,10 98,9" fill="none" />
-                                </svg>
-                                <span className="admin-dashboard__kpi-trend">Managed archive</span>
-                            </div>
-                        </div>
-                    </div>
+                {activeTab === 'doctors' && (
+                    <AdminDoctorsTab
+                        doctorSearch={doctorSearch}
+                        setDoctorSearch={setDoctorSearch}
+                        filteredDoctors={filteredDoctors}
+                        formatDate={formatDate}
+                    />
+                )}
 
-                    <div className="admin-dashboard__content-grid">
-                        <section className="admin-dashboard__content-card">
-                            <div className="admin-dashboard__panel-title">RECENT APPOINTMENTS</div>
-                            <div className="admin-dashboard__table-container">
-                                <table className="admin-dashboard__table admin-dashboard__table--dashboard">
-                                    <thead>
-                                        <tr>
-                                            <th>PATIENT NAME</th>
-                                            <th>DOCTOR</th>
-                                            <th>DATE</th>
-                                            <th>TIME</th>
-                                            <th>STATUS</th>
-                                            <th>ACTIONS</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {dashboardRows.length === 0 ? (
-                                            <tr>
-                                                <td colSpan="6" className="admin-dashboard__empty-row">No recent appointments</td>
-                                            </tr>
-                                        ) : (
-                                            dashboardRows.map((apt) => (
-                                                <tr key={apt.id}>
-                                                    <td>{apt.patient?.user?.name || '-'}</td>
-                                                    <td>Dr. {apt.doctor?.user?.name || '-'}</td>
-                                                    <td>{formatDate(apt.appointment_date)}</td>
-                                                    <td>{apt.time || '-'}</td>
-                                                    <td>
-                                                        <span className={getStatusClass(apt.status)}>
-                                                            {apt.status || 'pending'}
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <button type="button" className="admin-dashboard__action-btn">View</button>
-                                                        <button
-                                                            type="button"
-                                                            className="admin-dashboard__action-btn admin-dashboard__action-btn--archive"
-                                                            onClick={() => handleArchiveAppointment(apt.id)}
-                                                        >
-                                                            Archive
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                            ))
-                                        )}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </section>
+                {activeTab === 'specializations' && (
+                    <AdminSpecializationsTab
+                        handleOpenSpecForm={handleOpenSpecForm}
+                        specError={specError}
+                        setSpecError={setSpecError}
+                        specLoading={specLoading}
+                        specializations={specializations}
+                        formatDate={formatDate}
+                        handleDeleteSpecialization={handleDeleteSpecialization}
+                        showSpecModal={showSpecModal}
+                        setShowSpecModal={setShowSpecModal}
+                        editingSpec={editingSpec}
+                        handleEditSpecialization={handleEditSpecialization}
+                        handleCreateSpecialization={handleCreateSpecialization}
+                        setEditingSpec={setEditingSpec}
+                        newSpec={newSpec}
+                        setNewSpec={setNewSpec}
+                    />
+                )}
 
-                        <section className="admin-dashboard__calendar-card">
-                            <div className="admin-dashboard__calendar-header">
-                                <h3>{monthLabel}</h3>
-                                <div className="admin-dashboard__calendar-nav">
-                                    <button
-                                        type="button"
-                                        className="admin-dashboard__calendar-nav-btn"
-                                        onClick={() => setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
-                                    >
-                                        ‹
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="admin-dashboard__calendar-nav-btn"
-                                        onClick={() => {
-                                            const now = new Date();
-                                            setCalendarMonth(new Date(now.getFullYear(), now.getMonth(), 1));
-                                            setSelectedCalendarDate(now.toISOString().slice(0, 10));
-                                        }}
-                                    >
-                                        Today
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="admin-dashboard__calendar-nav-btn"
-                                        onClick={() => setCalendarMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
-                                    >
-                                        ›
-                                    </button>
-                                </div>
-                            </div>
+                {activeTab === 'appointments' && (
+                    <AdminAppointmentsTab
+                        handleTabChange={handleTabChange}
+                        appointmentStatusFilter={appointmentStatusFilter}
+                        setAppointmentStatusFilter={setAppointmentStatusFilter}
+                        loadAppointments={loadAppointments}
+                        appointmentSort={appointmentSort}
+                        setAppointmentSort={setAppointmentSort}
+                        visibleAppointments={visibleAppointments}
+                        formatDate={formatDate}
+                        getStatusClass={getStatusClass}
+                        handleArchiveAppointment={handleArchiveAppointment}
+                    />
+                )}
 
-                            <div className="admin-dashboard__calendar-weekdays">
-                                {weekdayLabels.map((day) => (
-                                    <div key={day} className="admin-dashboard__calendar-weekday">{day}</div>
-                                ))}
-                            </div>
+                {activeTab === 'archive' && (
+                    <AdminArchiveTab
+                        archiveStatusFilter={archiveStatusFilter}
+                        setArchiveStatusFilter={setArchiveStatusFilter}
+                        loadArchivedAppointments={loadArchivedAppointments}
+                        archiveSort={archiveSort}
+                        setArchiveSort={setArchiveSort}
+                        getSortedAppointments={getSortedAppointments}
+                        archivedAppointments={archivedAppointments}
+                        formatDate={formatDate}
+                        getStatusClass={getStatusClass}
+                        handleUnarchiveAppointment={handleUnarchiveAppointment}
+                    />
+                )}
 
-                            <div className="admin-dashboard__calendar-grid">
-                                {calendarDays.map((day) => {
-                                    const isSelected = day.key === selectedCalendarDate;
-                                    const isToday = day.key === todayKey;
-                                    const count = appointmentCountByDate[day.key] || 0;
+                {activeTab === 'reports' && (
+                    <AdminReportsTab
+                        appointments={appointments}
+                        archivedAppointmentsCount={archivedAppointmentsCount}
+                        doctors={doctors}
+                        users={users}
+                    />
+                )}
 
-                                    return (
-                                        <button
-                                            type="button"
-                                            key={day.key}
-                                            onClick={() => setSelectedCalendarDate(day.key)}
-                                            className={`admin-dashboard__calendar-day ${!day.inCurrentMonth ? 'admin-dashboard__calendar-day--outside' : ''} ${isSelected ? 'admin-dashboard__calendar-day--selected' : ''} ${isToday ? 'admin-dashboard__calendar-day--today' : ''} ${count > 0 ? 'admin-dashboard__calendar-day--has-events' : ''}`}
-                                        >
-                                            <span className="admin-dashboard__calendar-day-number">{day.date.getDate()}</span>
-                                            {count > 0 && <span className="admin-dashboard__calendar-day-count">{count}</span>}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            <div className="admin-dashboard__calendar-appointments">
-                                <h4>Appointments on {selectedCalendarDate}</h4>
-                                {calendarLoading ? (
-                                    <p className="admin-dashboard__calendar-empty">Loading appointments...</p>
-                                ) : selectedDateAppointments.length === 0 ? (
-                                    <p className="admin-dashboard__calendar-empty">No appointments for this date.</p>
-                                ) : (
-                                    <ul className="admin-dashboard__calendar-list">
-                                        {selectedDateAppointments.map((appointment) => (
-                                            <li key={appointment.id} className="admin-dashboard__calendar-item">
-                                                <div>
-                                                    <div className="admin-dashboard__calendar-item-time">{appointment.appointment_time || '-'}</div>
-                                                    <div className="admin-dashboard__calendar-item-users">
-                                                        {appointment.patient?.user?.name || '-'} with Dr. {appointment.doctor?.user?.name || '-'}
-                                                    </div>
-                                                </div>
-                                                <span className={getStatusClass(appointment.status)}>
-                                                    {appointment.status || 'pending'}
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-
-                            <div className="admin-dashboard__calendar-upcoming">
-                                <h4>Upcoming</h4>
-                                {upcomingAppointments.length === 0 ? (
-                                    <p className="admin-dashboard__calendar-empty">No upcoming appointments.</p>
-                                ) : (
-                                    <ul className="admin-dashboard__calendar-list">
-                                        {upcomingAppointments.map((appointment) => (
-                                            <li key={`upcoming-${appointment.id}`} className="admin-dashboard__calendar-item">
-                                                <div>
-                                                    <div className="admin-dashboard__calendar-item-time">
-                                                        {formatDate(appointment.appointment_date)} {appointment.appointment_time || ''}
-                                                    </div>
-                                                    <div className="admin-dashboard__calendar-item-users">
-                                                        {appointment.patient?.user?.name || '-'} with Dr. {appointment.doctor?.user?.name || '-'}
-                                                    </div>
-                                                </div>
-                                                <span className={getStatusClass(appointment.status)}>
-                                                    {appointment.status || 'pending'}
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
-                        </section>
-                    </div>
-
-                </>
-            )}
-
-            {activeTab === 'activity-logs' && (
-                <section className="admin-dashboard__content-card">
-                    <div className="admin-dashboard__panel-title">ACTIVITY LOGS</div>
-                    {activityLogs.length === 0 ? (
-                        <p className="admin-dashboard__calendar-empty">No recent activity.</p>
-                    ) : (
-                        <ul className="admin-dashboard__activity-list">
-                            {activityLogs.slice(0, 10).map((entry) => (
-                                <li key={entry.id} className="admin-dashboard__activity-item">
-                                    <span className={`admin-dashboard__activity-dot admin-dashboard__activity-dot--${entry.type}`} />
-                                    <div className="admin-dashboard__activity-content">
-                                        <p>{entry.message}</p>
-                                        <small>{formatDateTime(entry.createdAt)}</small>
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </section>
-            )}
-
-            {activeTab === 'users' && (
-                <div className="admin-dashboard__content-card">
-                    <div className="admin-dashboard__content-header">
-                        <h3>Users Management</h3>
-                        <button onClick={() => setShowUserModal(true)} className="admin-dashboard__btn-add">
-                            + Add User
-                        </button>
-                    </div>
-                    <div className="admin-dashboard__filters-row">
-                        <input
-                            type="text"
-                            value={userSearch}
-                            onChange={(e) => setUserSearch(e.target.value)}
-                            className="admin-dashboard__filter-input"
-                            placeholder="Search by name or email"
-                        />
-                        <select
-                            value={userRoleFilter}
-                            onChange={(e) => setUserRoleFilter(e.target.value)}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="all">All (Patients + Doctors)</option>
-                            <option value="patient">Patients only</option>
-                            <option value="doctor">Doctors only</option>
-                        </select>
-                        <select
-                            value={userSort}
-                            onChange={(e) => setUserSort(e.target.value)}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="newest">Newest first</option>
-                            <option value="oldest">Oldest first</option>
-                            <option value="name_asc">Name A-Z</option>
-                            <option value="name_desc">Name Z-A</option>
-                        </select>
-                    </div>
-                    <div className="admin-dashboard__table-container">
-                        <table className="admin-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Role</th>
-                                    <th>Phone</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {sortedUsers.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="5" className="admin-dashboard__empty-row">No users found</td>
-                                    </tr>
-                                ) : (
-                                    sortedUsers.map(user => (
-                                        <tr key={user.id}>
-                                            <td>{user.name}</td>
-                                            <td>{user.email}</td>
-                                            <td style={{ textTransform: 'capitalize' }}>{user.role}</td>
-                                            <td>{user.phone || 'N/A'}</td>
-                                            <td>
-                                                <button
-                                                    onClick={() => handleOpenEdit(user)}
-                                                    className="admin-dashboard__btn-edit"
-                                                >
-                                                    Edit
-                                                </button>
-                                                <button
-                                                    onClick={() => handleDeleteUser(user.id)}
-                                                    className="admin-dashboard__btn-delete"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === 'doctors' && (
-                <div className="admin-dashboard__content-card">
-                    <div className="admin-dashboard__content-header">
-                        <h3>Doctors</h3>
-                        <input
-                            type="text"
-                            value={doctorSearch}
-                            onChange={(e) => setDoctorSearch(e.target.value)}
-                            className="admin-dashboard__filter-input"
-                            placeholder="Search doctor by name or email"
-                        />
-                    </div>
-                    <div className="admin-dashboard__table-container">
-                        <table className="admin-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Joined</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {filteredDoctors.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="4" className="admin-dashboard__empty-row">No doctors found</td>
-                                    </tr>
-                                ) : (
-                                    filteredDoctors.map((doctorItem) => (
-                                        <tr key={doctorItem.id}>
-                                            <td>{doctorItem.name}</td>
-                                            <td>{doctorItem.email}</td>
-                                            <td>{doctorItem.phone || 'N/A'}</td>
-                                            <td>{formatDate(doctorItem.created_at)}</td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === 'appointments' && (
-                <div className="admin-dashboard__content-card">
-                    <div className="admin-dashboard__content-header">
-                        <h3>Appointments</h3>
-                        <button
-                            type="button"
-                            className="admin-dashboard__btn-add"
-                            onClick={() => handleTabChange('archive')}
-                        >
-                            Open Archive
-                        </button>
-                    </div>
-                    <div className="admin-dashboard__filters-row">
-                        <select
-                            value={appointmentStatusFilter}
-                            onChange={(e) => {
-                                const value = e.target.value;
-                                setAppointmentStatusFilter(value);
-                                loadAppointments(value);
-                            }}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="all">All statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="confirmed">Confirmed</option>
-                            <option value="completed">Completed</option>
-                            <option value="cancelled">Cancelled</option>
-                            <option value="rescheduled">Rescheduled</option>
-                        </select>
-                        <select
-                            value={appointmentSort}
-                            onChange={(e) => setAppointmentSort(e.target.value)}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="date_desc">Date newest</option>
-                            <option value="date_asc">Date oldest</option>
-                            <option value="status_asc">Status A-Z</option>
-                            <option value="status_desc">Status Z-A</option>
-                        </select>
-                    </div>
-                    <div className="admin-dashboard__table-container">
-                        <table className="admin-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Patient</th>
-                                    <th>Doctor</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {visibleAppointments.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="6" className="admin-dashboard__empty-row">No appointments found</td>
-                                    </tr>
-                                ) : (
-                                    visibleAppointments.map((appointment) => (
-                                        <tr key={appointment.id}>
-                                            <td>{appointment.patient?.user?.name || '-'}</td>
-                                            <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
-                                            <td>{formatDate(appointment.appointment_date)}</td>
-                                            <td>{appointment.appointment_time || '-'}</td>
-                                            <td>
-                                                <span className={getStatusClass(appointment.status)}>
-                                                    {appointment.status || 'pending'}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="admin-dashboard__action-btn admin-dashboard__action-btn--archive"
-                                                    onClick={() => handleArchiveAppointment(appointment.id)}
-                                                >
-                                                    Archive
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-
-            {activeTab === 'archive' && (
-                <div className="admin-dashboard__content-card">
-                    <div className="admin-dashboard__content-header">
-                        <h3>Archived Appointments</h3>
-                    </div>
-                    <div className="admin-dashboard__filters-row">
-                        <select
-                            value={archiveStatusFilter}
-                            onChange={(e) => {
-                                const value = e.target.value;
-                                setArchiveStatusFilter(value);
-                                loadArchivedAppointments(value);
-                            }}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="all">All statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="confirmed">Confirmed</option>
-                            <option value="completed">Completed</option>
-                            <option value="cancelled">Cancelled</option>
-                            <option value="rescheduled">Rescheduled</option>
-                        </select>
-                        <select
-                            value={archiveSort}
-                            onChange={(e) => setArchiveSort(e.target.value)}
-                            className="admin-dashboard__filter-select"
-                        >
-                            <option value="date_desc">Date newest</option>
-                            <option value="date_asc">Date oldest</option>
-                            <option value="status_asc">Status A-Z</option>
-                            <option value="status_desc">Status Z-A</option>
-                        </select>
-                    </div>
-                    <div className="admin-dashboard__table-container">
-                        <table className="admin-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Patient</th>
-                                    <th>Doctor</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {getSortedAppointments(archivedAppointments, archiveSort).length === 0 ? (
-                                    <tr>
-                                        <td colSpan="6" className="admin-dashboard__empty-row">No archived appointments found</td>
-                                    </tr>
-                                ) : (
-                                    getSortedAppointments(archivedAppointments, archiveSort).map((appointment) => (
-                                        <tr key={`archived-${appointment.id}`}>
-                                            <td>{appointment.patient?.user?.name || '-'}</td>
-                                            <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
-                                            <td>{formatDate(appointment.appointment_date)}</td>
-                                            <td>{appointment.appointment_time || '-'}</td>
-                                            <td>
-                                                <span className={getStatusClass(appointment.status)}>
-                                                    {appointment.status || 'pending'}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="admin-dashboard__action-btn"
-                                                    onClick={() => handleUnarchiveAppointment(appointment.id)}
-                                                >
-                                                    Restore
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            )}
-
-            {(activeTab === 'settings' || activeTab === 'reports') && (
-                <div className="admin-dashboard__placeholder">
-                    <h3>{activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}</h3>
-                    <p>This section is available in your admin panel.</p>
-                </div>
-            )}
+                {activeTab === 'settings' && <AdminSettingsTab />}
             </main>
 
             {/* Edit User Modal */}

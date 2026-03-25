@@ -1,0 +1,151 @@
+/**
+ * Doctor Card Component Styles
+ * Display doctor profile with qualifications and availability
+ */
+
+.care-doctor-card {
+    background-color: $white;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: all $transition;
+
+    &:hover {
+        box-shadow: $shadow-lg;
+        border-color: $primary-color;
+    }
+
+    // Profile Section
+    &__profile {
+        display: flex;
+        gap: $spacing-md;
+        padding: $spacing-lg;
+        border-bottom: 1px solid $gray-200;
+
+        @include respond-to('sm') {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &__image {
+        width: 100px;
+        height: 100px;
+        border-radius: $border-radius-md;
+        object-fit: cover;
+        flex-shrink: 0;
+        background-color: $gray-100;
+        border: 2px solid $gray-200;
+    }
+
+    &__header {
+        flex: 1;
+    }
+
+    &__name {
+        margin: 0 0 $spacing-xs 0;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $dark-color;
+    }
+
+    &__specialization {
+        margin: 0;
+        font-size: $font-size-sm;
+        color: $primary-color;
+        font-weight: $font-weight-medium;
+    }
+
+    &__experience {
+        margin: $spacing-xs 0 0 0;
+        font-size: $font-size-xs;
+        color: $gray-500;
+    }
+
+    // Rating Section
+    &__rating {
+        padding: $spacing-md $spacing-lg;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        background-color: $light-color;
+        border-bottom: 1px solid $gray-200;
+    }
+
+    &__stars {
+        font-size: $font-size-lg;
+        color: $warning-color;
+        letter-spacing: 1px;
+    }
+
+    &__rating-value {
+        font-size: $font-size-xs;
+        color: $gray-500;
+        font-weight: $font-weight-medium;
+    }
+
+    // Details Section
+    &__details {
+        padding: $spacing-md $spacing-lg;
+        font-size: $font-size-sm;
+        color: $gray-600;
+        border-bottom: 1px solid $gray-200;
+        flex: 1;
+
+        p {
+            margin: 0 0 $spacing-sm 0;
+            line-height: 1.6;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            strong {
+                color: $dark-color;
+                display: block;
+                font-size: $font-size-xs;
+                font-weight: $font-weight-bold;
+                margin-bottom: $spacing-xs;
+            }
+        }
+    }
+
+    // Availability Badge
+    &__availability {
+        padding: $spacing-md $spacing-lg;
+        border-bottom: 1px solid $gray-200;
+    }
+
+    // Actions
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        padding: $spacing-lg;
+
+        .care-button {
+            width: 100%;
+        }
+    }
+}
+
+// Doctor List Grid
+.care-doctor-grid {
+    @include grid-auto-fit(280px);
+
+    @include respond-to('sm') {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+
+    @include respond-to('md') {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+
+    @include respond-to('lg') {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}

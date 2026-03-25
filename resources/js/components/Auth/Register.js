@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import { Card, Button, Alert, FormField } from '../Common';
 
 function Register() {
     const navigate = useNavigate();
@@ -85,45 +86,79 @@ function Register() {
     };
 
     return (
-        <div className="login-page">
-            <div className="login-page__container" style={{ maxWidth: '500px' }}>
-                <div className="login-page__header">
-                    <h1>Healthcare Appointment System</h1>
+        <div className="auth-screen">
+            <Card variant="elevated" className="auth-screen__card auth-screen__card--md">
+                <div className="auth-screen__header">
+                    <h1>HealthCare</h1>
                     <p>Create a new account</p>
                 </div>
 
-                {error && <div className="login-page__error">{error}</div>}
+                {error && (
+                    <Alert variant="danger" closeable onClose={() => setError('')}>
+                        {error}
+                    </Alert>
+                )}
 
-                <form onSubmit={handleSubmit} className="login-page__form">
-                    <div className="login-page__form-group">
-                        <label>Username</label>
-                        <input type="text" name="name" value={formData.name} onChange={handleChange} required placeholder="Choose a username" />
-                    </div>
-                    <div className="login-page__form-group">
-                        <label>Password</label>
-                        <input type="password" name="password" value={formData.password} onChange={handleChange} required />
-                    </div>
-                    <div className="login-page__form-group">
-                        <label>Confirm Password</label>
-                        <input type="password" name="password_confirmation" value={formData.password_confirmation} onChange={handleChange} required />
-                    </div>
-                    <div className="login-page__form-group">
-                        <label>Role</label>
-                        <select name="role" value={formData.role} onChange={handleChange}>
+                <form onSubmit={handleSubmit} className="auth-screen__form" aria-label="Registration form">
+                    <FormField
+                        label="Username"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Choose a username"
+                        required
+                    />
+
+                    <FormField
+                        label="Password"
+                        type="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <FormField
+                        label="Confirm Password"
+                        type="password"
+                        name="password_confirmation"
+                        value={formData.password_confirmation}
+                        onChange={handleChange}
+                        required
+                    />
+
+                    <div className="auth-screen__select-group">
+                        <label className="auth-screen__select-label">Role</label>
+                        <select
+                            name="role"
+                            value={formData.role}
+                            onChange={handleChange}
+                            className="auth-screen__select"
+                        >
                             <option value="patient">Patient</option>
                             <option value="doctor">Doctor</option>
                         </select>
                     </div>
-                    <div className="login-page__form-group">
-                        <label>Phone</label>
-                        <input type="tel" name="phone" value={formData.phone} onChange={handleChange} />
-                    </div>
+
+                    <FormField
+                        label="Phone"
+                        type="tel"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                    />
 
                     {/* Patient-specific fields */}
                     {formData.role === 'patient' && (
-                        <div className="login-page__form-group">
-                            <label>Blood Group</label>
-                            <select name="blood_group" value={formData.blood_group} onChange={handleChange}>
+                        <div className="auth-screen__select-group">
+                            <label className="auth-screen__select-label">Blood Group</label>
+                            <select
+                                name="blood_group"
+                                value={formData.blood_group}
+                                onChange={handleChange}
+                                className="auth-screen__select"
+                            >
                                 <option value="">Select Blood Group</option>
                                 {['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(bg => (
                                     <option key={bg} value={bg}>{bg}</option>
@@ -135,39 +170,67 @@ function Register() {
                     {/* Doctor-specific fields */}
                     {formData.role === 'doctor' && (
                         <>
-                            <div className="login-page__form-group">
-                                <label>Specialization *</label>
-                                <select name="specialization_id" value={formData.specialization_id} onChange={handleChange} required>
+                            <div className="auth-screen__select-group">
+                                <label className="auth-screen__select-label">Specialization *</label>
+                                <select
+                                    name="specialization_id"
+                                    value={formData.specialization_id}
+                                    onChange={handleChange}
+                                    required
+                                    className="auth-screen__select"
+                                >
                                     <option value="">Select Specialization</option>
                                     {specializations.map(spec => (
                                         <option key={spec.id} value={spec.id}>{spec.name}</option>
                                     ))}
                                 </select>
                             </div>
-                            <div className="login-page__form-group">
-                                <label>License Number *</label>
-                                <input type="text" name="license_number" value={formData.license_number} onChange={handleChange} required />
-                            </div>
-                            <div className="login-page__form-group">
-                                <label>Years of Experience</label>
-                                <input type="number" name="years_of_experience" min="0" value={formData.years_of_experience} onChange={handleChange} />
-                            </div>
-                            <div className="login-page__form-group">
-                                <label>Consultation Fee</label>
-                                <input type="number" name="consultation_fee" min="0" step="0.01" value={formData.consultation_fee} onChange={handleChange} />
-                            </div>
+                            <FormField
+                                label="License Number *"
+                                type="text"
+                                name="license_number"
+                                value={formData.license_number}
+                                onChange={handleChange}
+                                required
+                            />
+                            <FormField
+                                label="Years of Experience"
+                                type="number"
+                                name="years_of_experience"
+                                value={formData.years_of_experience}
+                                onChange={handleChange}
+                            />
+                            <FormField
+                                label="Consultation Fee"
+                                type="number"
+                                name="consultation_fee"
+                                value={formData.consultation_fee}
+                                onChange={handleChange}
+                            />
                         </>
                     )}
 
-                    <button type="submit" disabled={loading} className="login-page__submit">
+                    <Button
+                        type="submit"
+                        variant="primary"
+                        size="lg"
+                        fullWidth
+                        loading={loading}
+                        disabled={loading}
+                    >
                         {loading ? 'Registering...' : 'Register'}
-                    </button>
+                    </Button>
                 </form>
 
-                <div className="login-page__footer">
-                    <p>Already have an account? <Link to="/login">Login here</Link></p>
+                <div className="auth-screen__footer">
+                    <p>
+                        Already have an account?{' '}
+                        <Link to="/login" className="auth-screen__link">
+                            Login here
+                        </Link>
+                    </p>
                 </div>
-            </div>
+            </Card>
         </div>
     );
 }

@@ -1,0 +1,115 @@
+/**
+ * Card Component Styles
+ * Flexible container with Support for multiple variants and states
+ */
+
+.care-card {
+    @include card;
+    background-color: $white;
+    border: 1px solid $gray-300;
+    padding: $spacing-lg;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow $transition, transform $transition;
+
+    // Variants
+    &--default {
+        border: 1px solid $gray-300;
+        box-shadow: $shadow-sm;
+    }
+
+    &--elevated {
+        border: none;
+        box-shadow: $shadow-md;
+        
+        &:hover {
+            box-shadow: $shadow-lg;
+        }
+    }
+
+    &--outlined {
+        border: 2px solid $primary-color;
+        box-shadow: none;
+        background-color: transparent;
+    }
+
+    &--success {
+        border-left: 4px solid $success-color;
+        background-color: rgba($success-color, 0.02);
+    }
+
+    &--warning {
+        border-left: 4px solid $warning-color;
+        background-color: rgba($warning-color, 0.02);
+    }
+
+    &--danger {
+        border-left: 4px solid $danger-color;
+        background-color: rgba($danger-color, 0.02);
+    }
+
+    // Interactive State
+    &--interactive {
+        cursor: pointer;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: $shadow-md;
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    // Compact Variant
+    &--compact {
+        padding: $spacing-md;
+    }
+
+    // Header Styles
+    &__header {
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-md;
+        border-bottom: 1px solid $gray-200;
+
+        &:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+    }
+
+    &__title {
+        margin: 0 0 $spacing-xs 0;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $dark-color;
+    }
+
+    &__subtitle {
+        margin: 0;
+        font-size: $font-size-sm;
+        color: $gray-500;
+        font-weight: $font-weight-normal;
+    }
+
+    // Content Styles
+    &__content {
+        flex: 1;
+        margin-bottom: $spacing-md;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // Footer Styles
+    &__footer {
+        margin-top: $spacing-md;
+        padding-top: $spacing-md;
+        border-top: 1px solid $gray-200;
+    }
+}

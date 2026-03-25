@@ -1,0 +1,159 @@
+/**
+ * Modal Component Styles
+ * Dialog and overlay for focused user interactions
+ */
+
+// Modal Overlay/Backdrop
+.care-modal__overlay {
+    @include modal-overlay;
+    animation: fadeIn 0.2s ease;
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+}
+
+// Modal Dialog
+.care-modal {
+    position: relative;
+    background-color: $white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-lg;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    animation: slideUp 0.3s ease;
+    z-index: 1001;
+    width: 90%;
+    max-width: 500px;
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @include respond-to('md') {
+        width: auto;
+    }
+
+    // Sizes
+    &--sm {
+        max-width: 300px;
+    }
+
+    &--md {
+        max-width: 500px;
+    }
+
+    &--lg {
+        max-width: 700px;
+    }
+
+    &--xl {
+        max-width: 900px;
+    }
+
+    // Header
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacing-lg;
+        padding: $spacing-lg;
+        border-bottom: 1px solid $gray-200;
+        flex-shrink: 0;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $dark-color;
+    }
+
+    // Close Button
+    &__close {
+        background: none;
+        border: none;
+        font-size: $font-size-xl;
+        cursor: pointer;
+        color: $gray-500;
+        padding: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: $border-radius;
+        transition: all $transition;
+        flex-shrink: 0;
+
+        &:hover {
+            background-color: $gray-100;
+            color: $dark-color;
+        }
+
+        &:focus {
+            outline: 2px solid $primary-color;
+            outline-offset: 1px;
+        }
+    }
+
+    // Content
+    &__content {
+        flex: 1;
+        overflow-y: auto;
+        padding: $spacing-lg;
+    }
+
+    // Footer
+    &__footer {
+        padding: $spacing-lg;
+        border-top: 1px solid $gray-200;
+        display: flex;
+        gap: $spacing-md;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+
+        .care-button {
+            flex: 1;
+            min-width: 100px;
+
+            @include respond-to('md') {
+                flex: none;
+            }
+        }
+    }
+}
+
+// Scrollbar styling for modal content
+.care-modal__content {
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $gray-100;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $gray-300;
+        border-radius: 3px;
+
+        &:hover {
+            background: $gray-400;
+        }
+    }
+}

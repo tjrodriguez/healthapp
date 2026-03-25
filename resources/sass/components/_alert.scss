@@ -1,0 +1,127 @@
+/**
+ * Alert Component Styles
+ * Important notification message display
+ */
+
+.care-alert {
+    padding: $spacing-md;
+    border-radius: $border-radius-md;
+    border-left: 4px solid;
+    animation: slideIn 0.3s ease;
+
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    // Variants
+    &--info {
+        background-color: lighten($info-color, 40%);
+        color: darken($info-color, 20%);
+        border-left-color: $info-color;
+
+        .care-alert__icon {
+            color: $info-color;
+        }
+    }
+
+    &--success {
+        background-color: lighten($success-color, 40%);
+        color: darken($success-color, 20%);
+        border-left-color: $success-color;
+
+        .care-alert__icon {
+            color: $success-color;
+        }
+    }
+
+    &--warning {
+        background-color: lighten($warning-color, 30%);
+        color: darken($warning-color, 30%);
+        border-left-color: $warning-color;
+
+        .care-alert__icon {
+            color: $warning-color;
+        }
+    }
+
+    &--danger {
+        background-color: lighten($danger-color, 40%);
+        color: darken($danger-color, 20%);
+        border-left-color: $danger-color;
+
+        .care-alert__icon {
+            color: $danger-color;
+        }
+    }
+
+    // Container
+    &__container {
+        @include flex-between;
+        gap: $spacing-md;
+    }
+
+    // Icon
+    &__icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        @include flex-center;
+        font-weight: $font-weight-bold;
+        font-size: 1.1em;
+    }
+
+    // Content
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        margin: 0 0 $spacing-xs 0;
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+    }
+
+    &__message {
+        margin: 0;
+        font-size: $font-size-sm;
+        line-height: 1.5;
+    }
+
+    // Close Button
+    &__close {
+        flex-shrink: 0;
+        background: none;
+        border: none;
+        font-size: $font-size-lg;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity $transition;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        @include flex-center;
+
+        &:hover {
+            opacity: 1;
+        }
+
+        &:focus {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
+}
+
+// Alert List
+.care-alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}

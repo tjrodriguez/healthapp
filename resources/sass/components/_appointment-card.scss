@@ -1,0 +1,110 @@
+/**
+ * Appointment Card Component Styles
+ * Display appointment information in organized card format
+ */
+
+.care-appointment-card {
+    background-color: $white;
+    border: 1px solid $gray-300;
+    border-radius: $border-radius-md;
+    padding: $spacing-lg;
+    transition: box-shadow $transition, transform $transition;
+
+    &:hover {
+        box-shadow: $shadow-md;
+    }
+
+    // Header with doctor info and status
+    &__header {
+        @include flex-between;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-md;
+        border-bottom: 1px solid $gray-200;
+        gap: $spacing-md;
+
+        @include respond-to('sm') {
+            flex-direction: row;
+            align-items: flex-start;
+        }
+    }
+
+    &__info {
+        flex: 1;
+    }
+
+    &__doctor {
+        margin: 0;
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $dark-color;
+    }
+
+    &__specialization {
+        margin: $spacing-xs 0 0 0;
+        font-size: $font-size-sm;
+        color: $gray-500;
+    }
+
+    // Details Section
+    &__details {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-md;
+        border-bottom: 1px solid $gray-200;
+    }
+
+    &__slot {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: $spacing-md;
+
+        @include respond-to('sm') {
+            grid-template-columns: 150px 1fr;
+        }
+    }
+
+    &__label {
+        font-weight: $font-weight-bold;
+        color: $gray-600;
+        font-size: $font-size-sm;
+    }
+
+    &__value {
+        color: $dark-color;
+        font-size: $font-size-sm;
+        line-height: 1.5;
+    }
+
+    // Actions
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+
+        @include respond-to('md') {
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+        }
+
+        .care-button {
+            flex: 1;
+
+            @include respond-to('md') {
+                flex: none;
+            }
+        }
+    }
+}
+
+// Appointment Status Indicator (standalone utility)
+.care-appointment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-pill;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+}

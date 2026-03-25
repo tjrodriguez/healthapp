@@ -1,0 +1,236 @@
+.admin-reports-tab {
+    --admin-reports-success: #2c8a63;
+    --admin-reports-info: #3d6f9f;
+    --admin-reports-warning: #b97a18;
+    --admin-reports-danger: #c45145;
+    --admin-reports-muted: #8091a3;
+
+    display: block;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: $shadow;
+
+    &__title {
+        margin: 0 0 24px;
+        font-size: 22px;
+        color: #445568;
+        font-weight: $font-weight-bold;
+    }
+
+    &__stats-grid {
+        margin-bottom: 24px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    &__metric-value {
+        &--neutral {
+            color: #445568;
+        }
+
+        &--success {
+            color: var(--admin-reports-success);
+        }
+
+        &--warning {
+            color: var(--admin-reports-warning);
+        }
+
+        &--info {
+            color: var(--admin-reports-info);
+        }
+    }
+
+    .admin-dashboard__stat-card {
+        background: #fff;
+        border: 1px solid #dde6ef;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .admin-dashboard__stat-label {
+        margin-bottom: 8px;
+        color: #7f8c98;
+        font-size: 13px;
+        font-weight: $font-weight-medium;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .admin-dashboard__stat-value {
+        font-size: 32px;
+        font-weight: $font-weight-bold;
+    }
+
+    .admin-dashboard__report-section {
+        background: #fff;
+        border: 1px solid #dde6ef;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+        h4 {
+            margin: 0 0 16px;
+            color: #445568;
+            font-size: 14px;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    .admin-dashboard__status-breakdown {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .admin-dashboard__status-row {
+        display: grid;
+        grid-template-columns: 80px 1fr 80px;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .admin-dashboard__status-name {
+        font-size: 13px;
+        color: #445568;
+        font-weight: $font-weight-medium;
+    }
+
+    .admin-dashboard__status-bar {
+        height: 8px;
+        background: #e5eef7;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .admin-dashboard__status-bar-fill {
+        height: 100%;
+        transition: width 0.3s ease;
+    }
+
+    .admin-dashboard__status-percent {
+        font-size: 12px;
+        color: #7f8c98;
+        text-align: right;
+    }
+
+    .admin-dashboard__top-doctors {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-dashboard__doctor-row {
+        display: grid;
+        grid-template-columns: 30px 1fr 140px;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        background: #f9fbfd;
+        border-radius: 6px;
+        border: 1px solid #dde6ef;
+    }
+
+    .admin-dashboard__rank {
+        font-size: 14px;
+        font-weight: $font-weight-bold;
+        color: #7aa2db;
+    }
+
+    .admin-dashboard__doctor-name {
+        font-size: 13px;
+        color: #445568;
+        font-weight: $font-weight-medium;
+    }
+
+    .admin-dashboard__doctor-count {
+        font-size: 12px;
+        color: #7f8c98;
+        text-align: right;
+    }
+
+    .admin-dashboard__user-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .admin-dashboard__user-stat-item {
+        background: #f9fbfd;
+        border: 1px solid #dde6ef;
+        border-radius: 6px;
+        padding: 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-dashboard__user-stat-label {
+        font-size: 12px;
+        color: #7f8c98;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: $font-weight-medium;
+    }
+
+    .admin-dashboard__user-stat-value {
+        font-size: 24px;
+        color: #445568;
+        font-weight: $font-weight-bold;
+    }
+
+    .admin-dashboard__empty-note {
+        margin: 0;
+        color: #7a8b9d;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .admin-reports-tab {
+        &__stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .admin-dashboard__user-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-reports-tab {
+        padding: 14px;
+
+        &__stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .admin-dashboard__status-row {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .admin-dashboard__status-percent {
+            text-align: left;
+        }
+
+        .admin-dashboard__doctor-row {
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .admin-dashboard__doctor-count {
+            text-align: left;
+        }
+
+        .admin-dashboard__user-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+}

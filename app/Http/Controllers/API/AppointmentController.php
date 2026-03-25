@@ -8,10 +8,14 @@ use App\Models\Doctor;
 use App\Models\DoctorSchedule;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class AppointmentController extends Controller
 {
+    private const SCHEDULING_TIMEZONE = 'Asia/Manila';
+    private const STANDARD_CONSULTATION_INTERVALS = [15, 30, 60];
+
     /**
      * Get patient's appointments.
      */
@@ -80,7 +84,6 @@ class AppointmentController extends Controller
             ], 422);
         }
 
-        // Check if doctor is available
         $doctor = Doctor::find($request->doctor_id);
         if (!$doctor->is_available) {
             return response()->json([
@@ -89,35 +92,42 @@ class AppointmentController extends Controller
             ], 400);
         }
 
-        if (!$this->isValidAvailableSlot($doctor, $request->appointment_date, $request->appointment_time)) {
+        $slotValidation = $this->validateSlotAvailability($doctor, $request->appointment_date, $request->appointment_time);
+
+        if (!$slotValidation['valid']) {
             return response()->json([
                 'success' => false,
-                'message' => 'Selected appointment slot is not available for this doctor'
+                'message' => $slotValidation['message']
             ], 400);
         }
 
-        // Check if time slot is already booked
-        $existingAppointment = Appointment::where('doctor_id', $request->doctor_id)
-            ->where('appointment_date', $request->appointment_date)
-            ->where('appointment_time', $request->appointment_time)
-            ->whereIn('status', ['pending', 'confirmed'])
-            ->exists();
+        $appointment = DB::transaction(function () use ($patient, $request, $doctor) {
+            $conflict = $this->hasConflictingAppointment(
+                $doctor,
+                $request->appointment_date,
+                $request->appointment_time
+            );
 
-        if ($existingAppointment) {
+            if ($conflict) {
+                return null;
+            }
+
+            return Appointment::create([
+                'patient_id' => $patient->id,
+                'doctor_id' => $request->doctor_id,
+                'appointment_date' => $request->appointment_date,
+                'appointment_time' => $request->appointment_time,
+                'reason' => $request->reason,
+                'status' => 'pending'
+            ]);
+        });
+
+        if (!$appointment) {
             return response()->json([
                 'success' => false,
-                'message' => 'This time slot is already booked'
-            ], 400);
+                'message' => 'Selected slot is already occupied by another appointment'
+            ], 409);
         }
-
-        $appointment = Appointment::create([
-            'patient_id' => $patient->id,
-            'doctor_id' => $request->doctor_id,
-            'appointment_date' => $request->appointment_date,
-            'appointment_time' => $request->appointment_time,
-            'reason' => $request->reason,
-            'status' => 'pending'
-        ]);
 
         return response()->json([
             'success' => true,
@@ -197,25 +207,29 @@ class AppointmentController extends Controller
 
             $doctor = Doctor::find($appointment->doctor_id);
 
-            if (!$doctor || !$doctor->is_available || !$this->isValidAvailableSlot($doctor, $date, $time)) {
+            if (!$doctor || !$doctor->is_available) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Selected appointment slot is not available for this doctor'
+                    'message' => 'Doctor is not currently available'
                 ], 400);
             }
 
-            $existingAppointment = Appointment::where('doctor_id', $appointment->doctor_id)
-                ->where('appointment_date', $date)
-                ->where('appointment_time', $time)
-                ->whereIn('status', ['pending', 'confirmed'])
-                ->where('id', '!=', $id)
-                ->exists();
+            $slotValidation = $this->validateSlotAvailability($doctor, $date, $time);
+
+            if (!$slotValidation['valid']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $slotValidation['message']
+                ], 400);
+            }
+
+            $existingAppointment = $this->hasConflictingAppointment($doctor, $date, $time, (int) $appointment->id);
 
             if ($existingAppointment) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'This time slot is already booked'
-                ], 400);
+                    'message' => 'Selected slot conflicts with an existing appointment'
+                ], 409);
             }
 
             $appointment->status = 'rescheduled';
@@ -264,9 +278,9 @@ class AppointmentController extends Controller
         ]);
     }
 
-    private function isValidAvailableSlot(Doctor $doctor, string $appointmentDate, string $appointmentTime): bool
+    private function validateSlotAvailability(Doctor $doctor, string $appointmentDate, string $appointmentTime): array
     {
-        $date = Carbon::parse($appointmentDate);
+        $date = Carbon::parse($appointmentDate, self::SCHEDULING_TIMEZONE);
         $dayOfWeek = $date->format('l');
 
         $schedule = DoctorSchedule::where('doctor_id', $doctor->id)
@@ -275,18 +289,24 @@ class AppointmentController extends Controller
             ->first();
 
         if (!$schedule) {
-            return false;
+            return [
+                'valid' => false,
+                'message' => 'Selected date does not match the doctor\'s available weekday schedule'
+            ];
         }
 
-        $slotDuration = 90;
-        $requestedTime = Carbon::createFromFormat('H:i', Carbon::parse($appointmentTime)->format('H:i'));
-        $windowStart = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->start_time);
-        $windowEnd = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->end_time);
+        $slotDuration = $this->getConsultationDurationMinutes($doctor);
+        $requestedTime = Carbon::createFromFormat('H:i', Carbon::parse($appointmentTime, self::SCHEDULING_TIMEZONE)->format('H:i'), self::SCHEDULING_TIMEZONE);
+        $windowStart = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->start_time, self::SCHEDULING_TIMEZONE);
+        $windowEnd = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->end_time, self::SCHEDULING_TIMEZONE);
 
-        $slotTime = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $requestedTime->format('H:i:s'));
+        $slotTime = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $requestedTime->format('H:i:s'), self::SCHEDULING_TIMEZONE);
 
         if ($slotTime->lt($windowStart) || $slotTime->copy()->addMinutes($slotDuration)->gt($windowEnd)) {
-            return false;
+            return [
+                'valid' => false,
+                'message' => 'Selected time is outside the doctor\'s configured schedule range'
+            ];
         }
 
         $cursor = $windowStart->copy();
@@ -301,6 +321,56 @@ class AppointmentController extends Controller
             $cursor->addMinutes($slotDuration);
         }
 
-        return $matchesTemplate;
+        if (!$matchesTemplate) {
+            return [
+                'valid' => false,
+                'message' => 'Selected time does not match an available time slot for this doctor'
+            ];
+        }
+
+        return [
+            'valid' => true,
+            'message' => ''
+        ];
+    }
+
+    private function hasConflictingAppointment(Doctor $doctor, string $appointmentDate, string $appointmentTime, ?int $ignoreAppointmentId = null): bool
+    {
+        $slotDuration = $this->getConsultationDurationMinutes($doctor);
+
+        $slotStart = Carbon::parse($appointmentDate . ' ' . Carbon::parse($appointmentTime, self::SCHEDULING_TIMEZONE)->format('H:i:s'), self::SCHEDULING_TIMEZONE);
+        $slotEnd = $slotStart->copy()->addMinutes($slotDuration);
+
+        $query = Appointment::where('doctor_id', $doctor->id)
+            ->whereDate('appointment_date', $slotStart->toDateString())
+            ->whereIn('status', ['pending', 'confirmed', 'rescheduled']);
+
+        if ($ignoreAppointmentId) {
+            $query->where('id', '!=', $ignoreAppointmentId);
+        }
+
+        $appointments = $query->lockForUpdate()->get();
+
+        foreach ($appointments as $existingAppointment) {
+            $existingStart = Carbon::parse(
+                $existingAppointment->appointment_date->format('Y-m-d') . ' ' . Carbon::parse($existingAppointment->appointment_time, self::SCHEDULING_TIMEZONE)->format('H:i:s'),
+                self::SCHEDULING_TIMEZONE
+            );
+
+            $existingEnd = $existingStart->copy()->addMinutes($slotDuration);
+
+            if ($slotStart->lt($existingEnd) && $slotEnd->gt($existingStart)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private function getConsultationDurationMinutes(Doctor $doctor): int
+    {
+        $duration = (int) ($doctor->consultation_duration ?? 30);
+
+        return in_array($duration, self::STANDARD_CONSULTATION_INTERVALS, true) ? $duration : 30;
     }
 }

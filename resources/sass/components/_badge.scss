@@ -1,0 +1,119 @@
+/**
+ * Badge Component Styles
+ * Small inline component for labels and status indicators
+ */
+
+.care-badge {
+    @include status-badge($gray-200, $dark-color);
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: 4px 10px;
+    border-radius: $border-radius-md;
+    font-weight: $font-weight-medium;
+
+    // Variants
+    &--default {
+        background-color: $gray-200;
+        color: $gray-600;
+        border: 1px solid $gray-300;
+    }
+
+    &--primary {
+        background-color: rgba($primary-color, 0.1);
+        color: darken($primary-color, 20%);
+        border: 1px solid $primary-color;
+    }
+
+    &--secondary {
+        background-color: rgba($secondary-color, 0.1);
+        color: $secondary-color;
+        border: 1px solid $secondary-color;
+    }
+
+    &--success {
+        background-color: lighten($success-color, 35%);
+        color: darken($success-color, 20%);
+        border: 1px solid $success-color;
+    }
+
+    &--pending {
+        background-color: $status-pending;
+        color: $status-pending-text;
+        border: 1px solid darken($status-pending, 15%);
+    }
+
+    &--confirmed {
+        background-color: $status-confirmed;
+        color: $status-confirmed-text;
+        border: 1px solid darken($status-confirmed, 15%);
+    }
+
+    &--completed {
+        background-color: $status-completed;
+        color: $status-completed-text;
+        border: 1px solid darken($status-completed, 15%);
+    }
+
+    &--danger {
+        background-color: lighten($danger-color, 35%);
+        color: darken($danger-color, 20%);
+        border: 1px solid $danger-color;
+    }
+
+    &--warning {
+        background-color: lighten($warning-color, 30%);
+        color: darken($warning-color, 30%);
+        border: 1px solid $warning-color;
+    }
+
+    &--info {
+        background-color: lighten($info-color, 35%);
+        color: darken($info-color, 20%);
+        border: 1px solid $info-color;
+    }
+
+    // Sizes
+    &--sm {
+        padding: 2px 6px;
+        font-size: $font-size-xs;
+    }
+
+    &--md {
+        padding: 4px 10px;
+        font-size: $font-size-xs;
+    }
+
+    &--lg {
+        padding: 6px 12px;
+        font-size: $font-size-sm;
+    }
+
+    // Shapes
+    &--rounded {
+        border-radius: $border-radius-md;
+    }
+
+    &--pill {
+        border-radius: $border-radius-pill;
+    }
+
+    // Icon
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        font-size: 1.1em;
+    }
+
+    &__text {
+        flex: 1;
+    }
+}
+
+// Badge Group
+.care-badge-group {
+    display: flex;
+    gap: $spacing-xs;
+    flex-wrap: wrap;
+    align-items: center;
+}

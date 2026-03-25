@@ -1,0 +1,60 @@
+.care-breadcrumbs {
+    margin-bottom: 8px;
+
+    &__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    &__item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #6d7e90;
+    }
+
+    &__link {
+        color: #4f7cae;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    &__current {
+        color: #3f4f63;
+        font-weight: 600;
+    }
+
+    &__separator {
+        color: #9aabbb;
+    }
+}
+
+.care-theme-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #c8d8eb;
+    background: #edf4fb;
+    color: #3d638f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+
+    &::before {
+        content: '✚';
+        font-size: 10px;
+    }
+}

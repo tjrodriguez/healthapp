@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/axios';
+import Breadcrumbs from '../Common/Breadcrumbs';
+import { Badge, LoadingSpinner, Button } from '../Common';
 
 function AdminArchive() {
     const navigate = useNavigate();
@@ -96,66 +98,74 @@ function AdminArchive() {
             <main className="admin-dashboard__main">
                 <header className="admin-dashboard__topbar">
                     <div>
+                        <Breadcrumbs
+                            items={[
+                                { label: 'Home', to: '/admin/dashboard' },
+                                { label: 'Archive' },
+                            ]}
+                        />
                         <h1>Appointment Archive</h1>
                         <p>Admin-managed archive list with restore control.</p>
                     </div>
+                    <span className="care-theme-tag">Governance</span>
                 </header>
 
                 <div className="admin-dashboard__content-card">
                     <div className="admin-dashboard__content-header">
                         <h3>Archived Appointments</h3>
-                        <button type="button" className="admin-dashboard__btn-add" onClick={loadArchivedAppointments}>
-                            Refresh
-                        </button>
+                        <Button type="button" variant="primary" onClick={loadArchivedAppointments} disabled={loading}>
+                            {loading ? 'Loading...' : 'Refresh'}
+                        </Button>
                     </div>
 
                     <div className="admin-dashboard__table-container">
-                        <table className="admin-dashboard__table">
-                            <thead>
-                                <tr>
-                                    <th>Patient</th>
-                                    <th>Doctor</th>
-                                    <th>Date</th>
-                                    <th>Time</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {loading ? (
+                        {loading ? (
+                            <div style={{ padding: '40px', textAlign: 'center' }}>
+                                <LoadingSpinner size="lg" message="Loading archived appointments..." />
+                            </div>
+                        ) : appointments.length === 0 ? (
+                            <div style={{ padding: '40px', textAlign: 'center', color: '#666' }}>
+                                No archived appointments found.
+                            </div>
+                        ) : (
+                            <table className="admin-dashboard__table">
+                                <thead>
                                     <tr>
-                                        <td colSpan="6" className="admin-dashboard__empty-row">Loading archived appointments...</td>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
                                     </tr>
-                                ) : appointments.length === 0 ? (
-                                    <tr>
-                                        <td colSpan="6" className="admin-dashboard__empty-row">No archived appointments found.</td>
-                                    </tr>
-                                ) : (
-                                    appointments.map((appointment) => (
+                                </thead>
+                                <tbody>
+                                    {appointments.map((appointment) => (
                                         <tr key={appointment.id}>
                                             <td>{appointment.patient?.user?.name || '-'}</td>
                                             <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
                                             <td>{formatDate(appointment.appointment_date)}</td>
                                             <td>{formatTime12Hour(appointment.appointment_time)}</td>
                                             <td>
-                                                <span className={getStatusClass(appointment.status)}>
+                                                <Badge variant={appointment.status === 'completed' ? 'success' : appointment.status === 'cancelled' ? 'danger' : appointment.status === 'confirmed' ? 'info' : 'warning'}>
                                                     {appointment.status || 'pending'}
-                                                </span>
+                                                </Badge>
                                             </td>
                                             <td>
-                                                <button
+                                                <Button
                                                     type="button"
-                                                    className="admin-dashboard__action-btn"
+                                                    variant="secondary"
+                                                    size="sm"
                                                     onClick={() => handleUnarchiveAppointment(appointment.id)}
                                                 >
                                                     Restore
-                                                </button>
+                                                </Button>
                                             </td>
                                         </tr>
-                                    ))
-                                )}
-                            </tbody>
-                        </table>
+                                    ))}
+                                </tbody>
+                            </table>
+                        )}
                     </div>
                 </div>
             </main>

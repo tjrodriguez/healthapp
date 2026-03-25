@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.js';
+import { LoadingSpinner } from './components/Common';
 
 // Components
 import Login from './components/Auth/Login.js';
@@ -14,15 +15,11 @@ import DoctorArchive from './components/Doctor/DoctorArchive.js';
 import AdminDashboard from './components/Admin/AdminDashboard.js';
 import AdminArchive from './components/Admin/AdminArchive.js';
 
-/**
- * Protected Route Component
- * Wraps routes that require authentication and role-based access
- */
 export function ProtectedRoute({ children, allowedRoles }) {
     const { user, loading } = useAuth();
 
     if (loading) {
-        return <div style={{ padding: '20px', textAlign: 'center' }}>Loading...</div>;
+        return <LoadingSpinner size="lg" message="Loading..." />;
     }
 
     if (!user) {

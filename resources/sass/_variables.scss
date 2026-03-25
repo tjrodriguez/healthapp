@@ -1,31 +1,32 @@
 // Color Palette
-$primary-color: #007bff;
-$secondary-color: #6c757d;
-$success-color: #28a745;
-$danger-color: #dc3545;
-$warning-color: #ffc107;
-$info-color: #17a2b8;
-$light-color: #f8f9fa;
-$dark-color: #343a40;
+$primary-color: #2A7FFF;
+$secondary-color: #2EC4B6;
+$accent-color: #6C63FF;
+$success-color: #28C76F;
+$danger-color: #EA5455;
+$warning-color: #FF9F43;
+$info-color: #2A7FFF;
+$light-color: #F5F9FF;
+$dark-color: #1F2D3D;
 
 // Status Colors
-$status-pending: #fff3cd;
-$status-pending-text: #856404;
-$status-confirmed: #d4edda;
-$status-confirmed-text: #155724;
-$status-completed: #d1ecf1;
-$status-completed-text: #0c5460;
-$status-cancelled: #f8d7da;
-$status-cancelled-text: #721c24;
+$status-pending: #FFF4E8;
+$status-pending-text: #B06016;
+$status-confirmed: #EAF9F7;
+$status-confirmed-text: #0F766E;
+$status-completed: #E9F8F0;
+$status-completed-text: #1E8E53;
+$status-cancelled: #FDECED;
+$status-cancelled-text: #B7383C;
 
 // Neutral Colors
 $white: #ffffff;
-$gray-100: #f5f5f5;
-$gray-200: #e0e0e0;
-$gray-300: #dee2e6;
-$gray-400: #ddd;
-$gray-500: #666;
-$gray-600: #333;
+$gray-100: #F5F9FF;
+$gray-200: #E7EEF9;
+$gray-300: #D8E3F2;
+$gray-400: #C4D2E6;
+$gray-500: #6B7A90;
+$gray-600: #1F2D3D;
 
 // Spacing
 $spacing-xs: 5px;
@@ -54,7 +55,7 @@ $transition: 0.2s ease;
 $transition-slow: 0.3s ease;
 
 // Typography
-$font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 $font-size-xs: 12px;
 $font-size-sm: 14px;
 $font-size-base: 16px;

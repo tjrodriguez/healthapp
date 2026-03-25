@@ -65,6 +65,11 @@ class User extends Authenticatable
         return $this->hasOne(Patient::class);
     }
 
+    public function preferences()
+    {
+        return $this->hasOne(UserPreferences::class);
+    }
+
     public function isAdmin()
     {
         return $this->role === 'admin';

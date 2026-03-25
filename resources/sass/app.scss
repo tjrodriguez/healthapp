@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Poppins:wght@400;500;700&display=swap');
+
 // Import Variables and Mixins
 @import 'variables';
 @import 'mixins';
@@ -12,7 +14,7 @@ body {
     margin: 0;
     padding: 0;
     color: $gray-600;
-    background-color: $gray-100;
+    background-color: $light-color;
 }
 
 #app {
@@ -20,9 +22,42 @@ body {
 }
 
 // Import Component Styles
+// Core UI Components
+@import 'components/card';
+@import 'components/button';
+@import 'components/badge';
+@import 'components/alert';
+@import 'components/form-field';
+@import 'components/modal';
+@import 'components/loading-spinner';
+@import 'components/tabs';
+
+// Healthcare-specific Components
+@import 'components/appointment-card';
+@import 'components/doctor-card';
+
+// Feature Components
 @import 'components/admin-dashboard';
+@import 'components/admin-dashboard-tab';
+@import 'components/admin-activity-logs-tab';
+@import 'components/admin-users-tab';
+@import 'components/admin-doctors-tab';
+@import 'components/admin-specializations-tab';
+@import 'components/admin-appointments-tab';
+@import 'components/admin-archive-tab';
+@import 'components/admin-reports-tab';
+@import 'components/admin-settings-tab';
+@import 'components/settings';
 @import 'components/patient-dashboard';
+@import 'components/patient-overview-tab';
+@import 'components/patient-booking-tab';
+@import 'components/patient-profile-tab';
 @import 'components/doctor-dashboard';
+@import 'components/doctor-overview-tab';
+@import 'components/doctor-patient-records-tab';
+@import 'components/doctor-reports-tab';
+@import 'components/doctor-archive-tab';
 @import 'components/auth';
+@import 'components/breadcrumbs';
 @import 'components/book-appointment';
 @import 'components/doctor-schedule';

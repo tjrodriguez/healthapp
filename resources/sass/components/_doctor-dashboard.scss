@@ -3,16 +3,18 @@
     gap: 16px;
     min-height: 100vh;
     padding: 14px;
-    background: linear-gradient(130deg, #d7dce1 0%, #bcc7d1 100%);
+    background: linear-gradient(160deg, $light-color 0%, rgba($primary-color, 0.08) 58%, rgba($secondary-color, 0.12) 100%);
+    position: relative;
 
     &__sidebar {
         width: 200px;
-        background: rgba(255, 255, 255, 0.86);
+        background: rgba(255, 255, 255, 0.92);
         border-radius: 10px;
         box-shadow: $shadow;
         display: flex;
         flex-direction: column;
         padding: 12px 8px;
+        transition: transform $transition-slow, opacity $transition;
     }
 
     &__brand {
@@ -31,7 +33,7 @@
         width: 30px;
         height: 30px;
         border-radius: 50%;
-        background: #7aa2db;
+        background: linear-gradient(140deg, $primary-color 0%, $accent-color 100%);
         color: #fff;
         display: inline-flex;
         align-items: center;
@@ -84,6 +86,11 @@
             color: #4d6f95;
             font-weight: $font-weight-medium;
         }
+
+        &:focus-visible {
+            outline: 2px solid #7aa2db;
+            outline-offset: 1px;
+        }
     }
 
     &__nav-icon {
@@ -104,6 +111,11 @@
         font-size: 12px;
         padding: 8px;
         cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid #7aa2db;
+            outline-offset: 1px;
+        }
     }
 
     &__main {
@@ -112,6 +124,10 @@
     }
 
     &__topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
         margin-bottom: 10px;
 
         h1 {
@@ -124,6 +140,25 @@
             margin: 4px 0 0;
             font-size: 13px;
             color: #647382;
+        }
+    }
+
+    &__sidebar-toggle {
+        display: none;
+        border: 1px solid rgba($primary-color, 0.25);
+        background: rgba($white, 0.95);
+        color: $primary-color;
+        border-radius: 8px;
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        font-weight: $font-weight-bold;
+        cursor: pointer;
+        box-shadow: $shadow-sm;
+
+        &:focus-visible {
+            outline: 2px solid rgba($primary-color, 0.5);
+            outline-offset: 1px;
         }
     }
 
@@ -556,6 +591,376 @@
         color: #8091a3;
         font-size: 12px;
     }
+
+    &__patients-container {
+        padding: 20px;
+    }
+
+    &__patients-layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 20px;
+        height: 100%;
+    }
+
+    &__patients-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &__patients-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border: 1px solid #dde6ef;
+        border-radius: 8px;
+        background: #f9fbfd;
+    }
+
+    &__patients-label {
+        font-size: 12px;
+        color: #5a6a7c;
+        font-weight: $font-weight-medium;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    &__patients-count {
+        min-width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #e8f1fb;
+        color: #4d6f95;
+        font-size: 12px;
+        font-weight: $font-weight-bold;
+    }
+
+    &__patients-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+        overflow-y: auto;
+        border: 1px solid #dde6ef;
+        border-radius: 8px;
+        padding: 8px;
+        background: #f9fbfd;
+    }
+
+    &__patient-item {
+        border: 1px solid #dde6ef;
+        background: white;
+        border-radius: 6px;
+        padding: 10px 12px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: #7aa2db;
+            background: #eef5fc;
+        }
+
+        &--active {
+            border-color: #7aa2db;
+            background: #d9e8f7;
+            font-weight: $font-weight-medium;
+        }
+    }
+
+    &__patient-name {
+        font-size: 13px;
+        font-weight: $font-weight-bold;
+        color: #445568;
+    }
+
+    &__patient-email {
+        font-size: 11px;
+        color: #7f8c98;
+        margin-top: 4px;
+    }
+
+    &__patient-details {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    &__patient-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #dde6ef;
+
+        h3 {
+            margin: 0;
+            color: #445568;
+            font-size: 18px;
+        }
+    }
+
+    &__patient-info {
+        margin-bottom: 20px;
+        padding: 12px;
+        background: #f9fbfd;
+        border: 1px solid #dde6ef;
+        border-radius: 6px;
+
+        h4 {
+            margin: 0 0 10px 0;
+            color: #445568;
+            font-size: 13px;
+            font-weight: $font-weight-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin: 6px 0;
+            font-size: 13px;
+            color: #5a6a7c;
+            line-height: 1.5;
+
+            strong {
+                color: #445568;
+            }
+        }
+    }
+
+    &__patient-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    &__patient-summary-card {
+        padding: 10px;
+        border: 1px solid #d8e3ef;
+        border-radius: 8px;
+        background: #f5f9fd;
+    }
+
+    &__patient-summary-label {
+        font-size: 11px;
+        color: #6b7f93;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    &__patient-summary-value {
+        font-size: 20px;
+        color: #3f5b78;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+    }
+
+    &__patient-data-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    &__patient-data-item {
+        padding: 10px;
+        border: 1px solid #e1e9f2;
+        border-radius: 8px;
+        background: #ffffff;
+
+        &--full {
+            grid-column: 1 / -1;
+        }
+    }
+
+    &__patient-data-label {
+        display: block;
+        font-size: 11px;
+        color: #6f8295;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin-bottom: 4px;
+    }
+
+    &__patient-data-value {
+        display: block;
+        font-size: 13px;
+        color: #475a6e;
+        line-height: 1.45;
+        word-break: break-word;
+    }
+
+    &__patient-appointments {
+        margin-top: 20px;
+
+        h4 {
+            margin: 0 0 12px 0;
+            color: #445568;
+            font-size: 13px;
+            font-weight: $font-weight-bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    &__empty-note {
+        color: #7f8c98;
+        font-size: 13px;
+        padding: 16px;
+        text-align: center;
+    }
+
+    &__reports-container {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__reports-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    &__report-card {
+        padding: 24px;
+
+        h3 {
+            margin: 0 0 16px 0;
+            color: #445568;
+            font-size: 16px;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    &__report-card-full {
+        padding: 24px;
+        grid-column: 1 / -1;
+
+        h3 {
+            margin: 0 0 20px 0;
+            color: #445568;
+            font-size: 16px;
+            font-weight: $font-weight-bold;
+        }
+    }
+
+    &__report-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    &__report-stat {
+        padding: 12px;
+        background: #f9fbfd;
+        border-radius: 6px;
+        text-align: center;
+    }
+
+    &__report-stat-label {
+        font-size: 12px;
+        color: #7f8c98;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        font-weight: $font-weight-medium;
+    }
+
+    &__report-stat-value {
+        font-size: 28px;
+        font-weight: $font-weight-bold;
+        color: #445568;
+    }
+
+    &__report-metrics {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__metric {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__metric-name {
+        font-size: 13px;
+        color: #5a6a7c;
+        font-weight: $font-weight-medium;
+    }
+
+    &__metric-value {
+        font-size: 24px;
+        font-weight: $font-weight-bold;
+        color: #445568;
+    }
+
+    &__metric-progress {
+        height: 8px;
+        background: #e5eef7;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    &__metric-progress-bar {
+        height: 100%;
+        background: linear-gradient(to right, #2c8a63, #22a451);
+        transition: width 0.3s ease;
+    }
+
+    &__status-distribution {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    &__status-item {
+        display: grid;
+        grid-template-columns: 20px 100px 50px 1fr;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__status-badge {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    &__status-label {
+        font-size: 13px;
+        color: #445568;
+        font-weight: $font-weight-medium;
+    }
+
+    &__status-count {
+        font-size: 16px;
+        font-weight: $font-weight-bold;
+        color: #445568;
+        text-align: right;
+    }
+
+    &__status-bar {
+        height: 8px;
+        background: #e5eef7;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    &__status-bar-fill {
+        height: 100%;
+        transition: width 0.3s ease;
+    }
 }
 
 @media (max-width: 1100px) {
@@ -568,20 +973,53 @@
         &__content-grid {
             grid-template-columns: 1fr;
         }
+
+        &__reports-grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__status-item {
+            grid-template-columns: 20px 80px 1fr;
+        }
+
+        &__status-count {
+            display: none;
+        }
     }
 }
 
 @media (max-width: 768px) {
     .doctor-dashboard {
         flex-direction: column;
+        padding: 10px;
 
         &__sidebar {
-            width: 100%;
+            width: 250px;
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            bottom: 10px;
+            z-index: 999;
+            transform: translateX(-120%);
+            opacity: 0;
+            pointer-events: none;
+
+            &--open {
+                transform: translateX(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
         }
 
         &__nav {
-            flex-direction: row;
-            flex-wrap: wrap;
+            flex-direction: column;
+            flex-wrap: nowrap;
+        }
+
+        &__sidebar-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         &__logout-btn {
@@ -601,6 +1039,48 @@
         &__upcoming-item {
             flex-direction: column;
             align-items: flex-start;
+        }
+
+        &__patients-layout {
+            grid-template-columns: 1fr;
+        }
+
+        &__patients-sidebar {
+            flex-direction: row;
+        }
+
+        &__patients-list {
+            flex-direction: row;
+            flex-wrap: wrap;
+            max-height: 80px;
+        }
+
+        &__patient-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        &__patient-summary-grid,
+        &__patient-data-grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__reports-grid {
+            grid-template-columns: 1fr;
+        }
+
+        &__report-stats {
+            grid-template-columns: 1fr;
+        }
+
+        &__status-item {
+            grid-template-columns: 16px 1fr;
+        }
+
+        &__status-label,
+        &__status-count,
+        &__status-bar {
+            display: none;
         }
     }
 }
