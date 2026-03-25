@@ -8,8 +8,10 @@ function BookAppointment() {
     const [specializations, setSpecializations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
+    const [slotsLoading, setSlotsLoading] = useState(false);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
+    const [availableSlots, setAvailableSlots] = useState([]);
     
     const [formData, setFormData] = useState({
         specialization_id: '',
@@ -19,10 +21,66 @@ function BookAppointment() {
         reason: ''
     });
 
+    const weekDayToIndex = {
+        Sunday: 0,
+        Monday: 1,
+        Tuesday: 2,
+        Wednesday: 3,
+        Thursday: 4,
+        Friday: 5,
+        Saturday: 6
+    };
+
+    const isScheduleAvailable = (schedule) => (
+        schedule?.is_available === true
+        || schedule?.is_available === 1
+        || schedule?.is_available === '1'
+    );
+
+    const getLocalTodayKey = () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
+    const getWeekDayFromDateInput = (dateInput) => {
+        const [year, month, day] = (dateInput || '').split('-').map(Number);
+        if (!year || !month || !day) return null;
+        return new Date(year, month - 1, day).getDay();
+    };
+
+    const formatTime12Hour = (timeValue) => {
+        if (!timeValue) return '-';
+        const [hoursRaw, minutesRaw] = String(timeValue).split(':');
+        const hours = Number(hoursRaw);
+        const minutes = Number(minutesRaw);
+
+        if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+            return timeValue;
+        }
+
+        const meridiem = hours >= 12 ? 'PM' : 'AM';
+        const hour12 = hours % 12 === 0 ? 12 : hours % 12;
+        const minuteText = String(minutes).padStart(2, '0');
+
+        return `${hour12}:${minuteText} ${meridiem}`;
+    };
+
     useEffect(() => {
         loadSpecializations();
         loadDoctors();
     }, []);
+
+    useEffect(() => {
+        if (formData.doctor_id && formData.appointment_date) {
+            loadAvailableSlots(formData.doctor_id, formData.appointment_date);
+            return;
+        }
+
+        setAvailableSlots([]);
+    }, [formData.doctor_id, formData.appointment_date]);
 
     const loadSpecializations = async () => {
         try {
@@ -47,10 +105,76 @@ function BookAppointment() {
         }
     };
 
+    const loadAvailableSlots = async (doctorId, appointmentDate) => {
+        try {
+            setSlotsLoading(true);
+            const response = await api.get(`/doctors/${doctorId}/availability`, {
+                params: { date: appointmentDate }
+            });
+
+            setAvailableSlots(response.data.data || []);
+        } catch (requestError) {
+            console.error('Failed to load available slots:', requestError);
+            setAvailableSlots([]);
+        } finally {
+            setSlotsLoading(false);
+        }
+    };
+
     const handleSpecializationChange = (e) => {
         const specializationId = e.target.value;
-        setFormData({ ...formData, specialization_id: specializationId, doctor_id: '' });
+        setFormData({
+            ...formData,
+            specialization_id: specializationId,
+            doctor_id: '',
+            appointment_time: ''
+        });
+        setAvailableSlots([]);
         loadDoctors(specializationId);
+    };
+
+    const handleDoctorChange = (e) => {
+        setError('');
+        setFormData({
+            ...formData,
+            doctor_id: e.target.value,
+            appointment_date: '',
+            appointment_time: ''
+        });
+        setAvailableSlots([]);
+    };
+
+    const handleDateChange = (e) => {
+        const selectedDate = e.target.value;
+        const selectedDoctor = doctors.find((doctor) => String(doctor.id) === String(formData.doctor_id));
+        const availableDays = (selectedDoctor?.schedules || [])
+            .filter((schedule) => isScheduleAvailable(schedule))
+            .map((schedule) => schedule.day_of_week);
+
+        if (selectedDate && selectedDoctor) {
+            const selectedWeekDay = getWeekDayFromDateInput(selectedDate);
+            const allowedDayIndexes = availableDays
+                .map((dayName) => weekDayToIndex[dayName])
+                .filter((dayIndex) => dayIndex !== undefined);
+
+            if (allowedDayIndexes.length > 0 && !allowedDayIndexes.includes(selectedWeekDay)) {
+                setError('Selected date is outside this doctor\'s weekly schedule. Please choose an available weekday.');
+                setFormData({
+                    ...formData,
+                    appointment_date: '',
+                    appointment_time: ''
+                });
+                setAvailableSlots([]);
+                return;
+            }
+        }
+
+        setError('');
+        setFormData({
+            ...formData,
+            appointment_date: selectedDate,
+            appointment_time: ''
+        });
     };
 
     const handleChange = (e) => {
@@ -82,65 +206,43 @@ function BookAppointment() {
     };
 
     // Get minimum date (today)
-    const today = new Date().toISOString().split('T')[0];
+    const today = getLocalTodayKey();
+    const selectedDoctor = doctors.find((doctor) => String(doctor.id) === String(formData.doctor_id));
+    const availableWeekdays = (selectedDoctor?.schedules || [])
+        .filter((schedule) => isScheduleAvailable(schedule))
+        .map((schedule) => schedule.day_of_week);
 
     return (
-        <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
-            <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '30px'
-            }}>
-                <h1>Book Appointment</h1>
+        <div className="book-appointment">
+            <div className="book-appointment__header">
+                <div className="book-appointment__header-content">
+                    <h1>Book Appointment</h1>
+                    <p>Select only doctor-defined available slots.</p>
+                </div>
                 <button
                     onClick={() => navigate('/patient/dashboard')}
-                    style={{
-                        padding: '10px 20px',
-                        backgroundColor: '#6c757d',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '4px',
-                        cursor: 'pointer'
-                    }}
+                    className="book-appointment__header-back"
                 >
                     Back to Dashboard
                 </button>
             </div>
 
-            <div style={{
-                backgroundColor: 'white',
-                padding: '30px',
-                borderRadius: '8px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-            }}>
+            <div className="book-appointment__form">
                 {error && (
-                    <div style={{
-                        padding: '15px',
-                        backgroundColor: '#ffebee',
-                        color: '#c62828',
-                        borderRadius: '4px',
-                        marginBottom: '20px'
-                    }}>
+                    <div className="book-appointment__alert book-appointment__alert--error">
                         {error}
                     </div>
                 )}
 
                 {success && (
-                    <div style={{
-                        padding: '15px',
-                        backgroundColor: '#d4edda',
-                        color: '#155724',
-                        borderRadius: '4px',
-                        marginBottom: '20px'
-                    }}>
+                    <div className="book-appointment__alert book-appointment__alert--success">
                         {success}
                     </div>
                 )}
 
                 <form onSubmit={handleSubmit}>
-                    <div style={{ marginBottom: '20px' }}>
-                        <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
+                    <div className="book-appointment__form-group">
+                        <label>
                             Specialization
                         </label>
                         <select
@@ -148,13 +250,6 @@ function BookAppointment() {
                             value={formData.specialization_id}
                             onChange={handleSpecializationChange}
                             required
-                            style={{
-                                width: '100%',
-                                padding: '10px',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '14px'
-                            }}
                         >
                             <option value="">Select Specialization</option>
                             {specializations.map(spec => (
@@ -165,24 +260,16 @@ function BookAppointment() {
                         </select>
                     </div>
 
-                    <div style={{ marginBottom: '20px' }}>
-                        <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
+                    <div className="book-appointment__form-group">
+                        <label>
                             Doctor
                         </label>
                         <select
                             name="doctor_id"
                             value={formData.doctor_id}
-                            onChange={handleChange}
+                            onChange={handleDoctorChange}
                             required
                             disabled={!formData.specialization_id || doctors.length === 0}
-                            style={{
-                                width: '100%',
-                                padding: '10px',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '14px',
-                                backgroundColor: !formData.specialization_id || doctors.length === 0 ? '#f5f5f5' : 'white'
-                            }}
                         >
                             <option value="">Select Doctor</option>
                             {doctors.map(doctor => (
@@ -193,55 +280,68 @@ function BookAppointment() {
                             ))}
                         </select>
                         {formData.specialization_id && doctors.length === 0 && (
-                            <p style={{ fontSize: '12px', color: '#666', marginTop: '5px' }}>
+                            <p className="book-appointment__hint">
                                 No doctors available for this specialization
                             </p>
                         )}
                     </div>
 
-                    <div style={{ marginBottom: '20px' }}>
-                        <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
+                    <div className="book-appointment__form-group">
+                        <label>
                             Appointment Date
                         </label>
                         <input
                             type="date"
                             name="appointment_date"
                             value={formData.appointment_date}
-                            onChange={handleChange}
+                            onChange={handleDateChange}
                             min={today}
+                            disabled={!formData.doctor_id}
                             required
-                            style={{
-                                width: '100%',
-                                padding: '10px',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '14px'
-                            }}
                         />
+                        {!!formData.doctor_id && availableWeekdays.length > 0 && (
+                            <p className="book-appointment__hint">
+                                Available weekdays: {availableWeekdays.join(', ')}
+                            </p>
+                        )}
+                        {!!formData.doctor_id && availableWeekdays.length === 0 && (
+                            <p className="book-appointment__hint">
+                                This doctor has no active weekly schedule configured.
+                            </p>
+                        )}
                     </div>
 
-                    <div style={{ marginBottom: '20px' }}>
-                        <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
-                            Preferred Time
+                    <div className="book-appointment__form-group">
+                        <label>
+                            Available Time Slot
                         </label>
-                        <input
-                            type="time"
+                        <select
                             name="appointment_time"
                             value={formData.appointment_time}
                             onChange={handleChange}
                             required
-                            style={{
-                                width: '100%',
-                                padding: '10px',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '14px'
-                            }}
-                        />
+                            disabled={!formData.doctor_id || !formData.appointment_date || slotsLoading || availableSlots.length === 0}
+                        >
+                            <option value="">
+                                {slotsLoading
+                                    ? 'Loading available slots...'
+                                    : 'Select 1 Hour 30 Minutes Time Slot'}
+                            </option>
+                            {availableSlots.map((slot) => (
+                                <option key={slot} value={slot}>
+                                    {formatTime12Hour(slot)}
+                                </option>
+                            ))}
+                        </select>
+                        {!!formData.doctor_id && !!formData.appointment_date && !slotsLoading && availableSlots.length === 0 && (
+                            <p className="book-appointment__hint">
+                                No available slots for the selected doctor and date.
+                            </p>
+                        )}
                     </div>
 
-                    <div style={{ marginBottom: '20px' }}>
-                        <label style={{ display: 'block', marginBottom: '8px', fontWeight: '500' }}>
+                    <div className="book-appointment__form-group">
+                        <label>
                             Reason for Visit
                         </label>
                         <textarea
@@ -250,32 +350,14 @@ function BookAppointment() {
                             onChange={handleChange}
                             required
                             rows="4"
-                            style={{
-                                width: '100%',
-                                padding: '10px',
-                                border: '1px solid #ddd',
-                                borderRadius: '4px',
-                                fontSize: '14px',
-                                resize: 'vertical'
-                            }}
                             placeholder="Please describe your symptoms or reason for consultation..."
                         />
                     </div>
 
                     <button
                         type="submit"
-                        disabled={submitting}
-                        style={{
-                            width: '100%',
-                            padding: '12px',
-                            backgroundColor: submitting ? '#ccc' : '#28a745',
-                            color: 'white',
-                            border: 'none',
-                            borderRadius: '4px',
-                            fontSize: '16px',
-                            fontWeight: '500',
-                            cursor: submitting ? 'not-allowed' : 'pointer'
-                        }}
+                        disabled={submitting || slotsLoading || !formData.appointment_time}
+                        className="book-appointment__btn-submit"
                     >
                         {submitting ? 'Booking...' : 'Book Appointment'}
                     </button>

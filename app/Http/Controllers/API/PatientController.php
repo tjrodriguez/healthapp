@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
+use App\Models\Appointment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -13,6 +14,8 @@ class PatientController extends Controller
      */
     public function dashboard(Request $request)
     {
+        Appointment::autoArchiveInactiveRecords();
+
         $patient = $request->user()->patient;
 
         if (!$patient) {
@@ -25,15 +28,18 @@ class PatientController extends Controller
         $today = now()->toDateString();
         
         $stats = [
-            'total_appointments' => $patient->appointments()->count(),
+            'total_appointments' => $patient->appointments()->activeForDashboards()->count(),
             'upcoming_appointments' => $patient->appointments()
+                ->activeForDashboards()
                 ->whereIn('status', ['pending', 'confirmed'])
                 ->where('appointment_date', '>=', $today)
                 ->count(),
             'completed_appointments' => $patient->appointments()
+                ->activeForDashboards()
                 ->where('status', 'completed')
                 ->count(),
             'cancelled_appointments' => $patient->appointments()
+                ->activeForDashboards()
                 ->where('status', 'cancelled')
                 ->count(),
         ];
@@ -41,6 +47,7 @@ class PatientController extends Controller
         // Get next appointment
         $nextAppointment = $patient->appointments()
             ->with(['doctor.user', 'doctor.specialization'])
+            ->activeForDashboards()
             ->whereIn('status', ['pending', 'confirmed'])
             ->where('appointment_date', '>=', $today)
             ->orderBy('appointment_date')

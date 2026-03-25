@@ -20,6 +20,7 @@ Route::get('/specializations', [SpecializationController::class, 'index']);
 // Get all available doctors (public)
 Route::get('/doctors', [DoctorController::class, 'index']);
 Route::get('/doctors/{id}', [DoctorController::class, 'show']);
+Route::get('/doctors/{id}/availability', [DoctorController::class, 'availableSlots']);
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
@@ -41,6 +42,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('check.role:doctor')->prefix('doctor')->group(function () {
         Route::get('/appointments', [DoctorController::class, 'appointments']);
         Route::put('/appointments/{id}/status', [DoctorController::class, 'updateAppointmentStatus']);
+        Route::put('/appointments/{id}/archive', [DoctorController::class, 'archiveAppointment']);
         Route::get('/dashboard', [DoctorController::class, 'dashboard']);
         Route::put('/profile', [DoctorController::class, 'updateProfile']);
     });
@@ -62,6 +64,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/users/{id}', [AdminController::class, 'updateUser']);
         Route::delete('/users/{id}', [AdminController::class, 'deleteUser']);
         Route::get('/appointments', [AdminController::class, 'getAppointments']);
+        Route::put('/appointments/{id}/archive', [AdminController::class, 'archiveAppointment']);
+        Route::put('/appointments/{id}/unarchive', [AdminController::class, 'unarchiveAppointment']);
         Route::put('/appointments/{id}/approve', [AdminController::class, 'approveAppointment']);
         Route::get('/reports', [AdminController::class, 'getReports']);
         Route::post('/specializations', [SpecializationController::class, 'store']);

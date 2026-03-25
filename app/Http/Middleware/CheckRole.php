@@ -16,11 +16,26 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!$request->user()) {
+        $user = $request->user();
+
+        if (!$user) {
             return response()->json(['message' => 'Unauthenticated'], 401);
         }
 
-        if ($request->user()->role !== $role) {
+        $requiredRole = strtolower(trim($role));
+        $userRole = strtolower(trim((string) $user->role));
+
+        if ($userRole === $requiredRole) {
+            return $next($request);
+        }
+
+        $hasProfileForRequiredRole = match ($requiredRole) {
+            'doctor' => $user->doctor()->exists(),
+            'patient' => $user->patient()->exists(),
+            default => false,
+        };
+
+        if (!$hasProfileForRequiredRole) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 

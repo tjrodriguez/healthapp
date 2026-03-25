@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class AdminController extends Controller
 {
@@ -249,7 +250,24 @@ class AdminController extends Controller
      */
     public function getAppointments(Request $request)
     {
+        Appointment::autoArchiveInactiveRecords();
+
         $query = Appointment::with(['patient.user', 'doctor.user', 'doctor.specialization']);
+        $hasArchiveColumns = $this->hasArchiveColumns();
+
+        if ($request->boolean('archived')) {
+            if ($hasArchiveColumns) {
+                $query->where(function ($archiveQuery) {
+                    $archiveQuery->whereNotNull('archived_by_admin_at')
+                        ->orWhereNotNull('archived_by_doctor_at');
+                });
+            } else {
+                $query->whereRaw('1 = 0');
+            }
+        } elseif ($hasArchiveColumns) {
+            $query->whereNull('archived_by_admin_at')
+                ->whereNull('archived_by_doctor_at');
+        }
 
         // Filter by status
         if ($request->has('status')) {
@@ -282,6 +300,71 @@ class AdminController extends Controller
         return response()->json([
             'success' => true,
             'data' => $appointments
+        ]);
+    }
+
+    /**
+     * Archive an appointment (admin controlled archive).
+     */
+    public function archiveAppointment(string $id)
+    {
+        if (!$this->hasArchiveColumns()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Archive columns are not available yet. Please run database migrations.'
+            ], 400);
+        }
+
+        $appointment = Appointment::find($id);
+
+        if (!$appointment) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Appointment not found'
+            ], 404);
+        }
+
+        $appointment->update([
+            'archived_by_admin_at' => now(),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Appointment archived successfully',
+            'data' => $appointment->load(['patient.user', 'doctor.user', 'doctor.specialization'])
+        ]);
+    }
+
+    /**
+     * Unarchive an appointment (admin only).
+     */
+    public function unarchiveAppointment(string $id)
+    {
+        if (!$this->hasArchiveColumns()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Archive columns are not available yet. Please run database migrations.'
+            ], 400);
+        }
+
+        $appointment = Appointment::find($id);
+
+        if (!$appointment) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Appointment not found'
+            ], 404);
+        }
+
+        $appointment->update([
+            'archived_by_admin_at' => null,
+            'archived_by_doctor_at' => null,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Appointment restored from archive',
+            'data' => $appointment->load(['patient.user', 'doctor.user', 'doctor.specialization'])
         ]);
     }
 
@@ -334,6 +417,12 @@ class AdminController extends Controller
             'success' => true,
             'data' => $report
         ]);
+    }
+
+    private function hasArchiveColumns(): bool
+    {
+        return Schema::hasColumn('appointments', 'archived_by_admin_at')
+            && Schema::hasColumn('appointments', 'archived_by_doctor_at');
     }
 
     private function getDoctorReport()

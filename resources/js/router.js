@@ -10,7 +10,9 @@ import PatientProfileSetup from './components/Patient/PatientProfileSetup.js';
 import BookAppointment from './components/Patient/BookAppointment.js';
 import DoctorDashboard from './components/Doctor/DoctorDashboard.js';
 import DoctorSchedule from './components/Doctor/DoctorSchedule.js';
+import DoctorArchive from './components/Doctor/DoctorArchive.js';
 import AdminDashboard from './components/Admin/AdminDashboard.js';
+import AdminArchive from './components/Admin/AdminArchive.js';
 
 /**
  * Protected Route Component
@@ -90,11 +92,21 @@ export const routes = [
         element: <DoctorSchedule />,
         allowedRoles: ['doctor']
     },
+    {
+        path: '/doctor/archive',
+        element: <DoctorArchive />,
+        allowedRoles: ['doctor']
+    },
     
     // Admin Routes
     {
         path: '/admin/dashboard',
         element: <AdminDashboard />,
+        allowedRoles: ['admin']
+    },
+    {
+        path: '/admin/archive',
+        element: <AdminArchive />,
         allowedRoles: ['admin']
     }
 ];

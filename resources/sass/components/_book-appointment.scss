@@ -36,6 +36,25 @@
         }
     }
 
+    &__alert {
+        padding: $spacing-md;
+        border-radius: $border-radius-sm;
+        margin-bottom: $spacing-lg;
+        font-size: $font-size-sm;
+
+        &--error {
+            background-color: #f4d2cf;
+            color: #c45145;
+            border: 1px solid #e8b5af;
+        }
+
+        &--success {
+            background-color: #d9f0e2;
+            color: #2c8a63;
+            border: 1px solid #b8e0ca;
+        }
+    }
+
     &__form-group {
         margin-bottom: $spacing-lg;
 
@@ -56,6 +75,12 @@
             min-height: 100px;
             resize: vertical;
         }
+    }
+
+    &__hint {
+        margin: $spacing-xs 0 0;
+        font-size: $font-size-sm;
+        color: $gray-500;
     }
 
     &__doctors-grid {
@@ -107,6 +132,11 @@
 
     &__btn-submit {
         @include button($success-color);
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
     }
 
     &__loading {

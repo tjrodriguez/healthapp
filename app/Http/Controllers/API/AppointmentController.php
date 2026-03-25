@@ -5,6 +5,8 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\Doctor;
+use App\Models\DoctorSchedule;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -15,6 +17,8 @@ class AppointmentController extends Controller
      */
     public function index(Request $request)
     {
+        Appointment::autoArchiveInactiveRecords();
+
         $patient = $request->user()->patient;
 
         if (!$patient) {
@@ -24,7 +28,9 @@ class AppointmentController extends Controller
             ], 404);
         }
 
-        $query = $patient->appointments()->with(['doctor.user', 'doctor.specialization']);
+        $query = $patient->appointments()
+            ->with(['doctor.user', 'doctor.specialization'])
+            ->activeForDashboards();
 
         // Filter by status
         if ($request->has('status')) {
@@ -83,6 +89,13 @@ class AppointmentController extends Controller
             ], 400);
         }
 
+        if (!$this->isValidAvailableSlot($doctor, $request->appointment_date, $request->appointment_time)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Selected appointment slot is not available for this doctor'
+            ], 400);
+        }
+
         // Check if time slot is already booked
         $existingAppointment = Appointment::where('doctor_id', $request->doctor_id)
             ->where('appointment_date', $request->appointment_date)
@@ -122,6 +135,7 @@ class AppointmentController extends Controller
 
         $appointment = Appointment::with(['doctor.user', 'doctor.specialization'])
             ->where('patient_id', $patient->id)
+            ->activeForDashboards()
             ->find($id);
 
         if (!$appointment) {
@@ -145,6 +159,7 @@ class AppointmentController extends Controller
         $patient = $request->user()->patient;
 
         $appointment = Appointment::where('patient_id', $patient->id)
+            ->activeForDashboards()
             ->find($id);
 
         if (!$appointment) {
@@ -180,6 +195,15 @@ class AppointmentController extends Controller
             $date = $request->appointment_date ?? $appointment->appointment_date;
             $time = $request->appointment_time ?? $appointment->appointment_time;
 
+            $doctor = Doctor::find($appointment->doctor_id);
+
+            if (!$doctor || !$doctor->is_available || !$this->isValidAvailableSlot($doctor, $date, $time)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Selected appointment slot is not available for this doctor'
+                ], 400);
+            }
+
             $existingAppointment = Appointment::where('doctor_id', $appointment->doctor_id)
                 ->where('appointment_date', $date)
                 ->where('appointment_time', $time)
@@ -214,6 +238,7 @@ class AppointmentController extends Controller
         $patient = $request->user()->patient;
 
         $appointment = Appointment::where('patient_id', $patient->id)
+            ->activeForDashboards()
             ->find($id);
 
         if (!$appointment) {
@@ -237,5 +262,45 @@ class AppointmentController extends Controller
             'success' => true,
             'message' => 'Appointment cancelled successfully'
         ]);
+    }
+
+    private function isValidAvailableSlot(Doctor $doctor, string $appointmentDate, string $appointmentTime): bool
+    {
+        $date = Carbon::parse($appointmentDate);
+        $dayOfWeek = $date->format('l');
+
+        $schedule = DoctorSchedule::where('doctor_id', $doctor->id)
+            ->where('day_of_week', $dayOfWeek)
+            ->where('is_available', true)
+            ->first();
+
+        if (!$schedule) {
+            return false;
+        }
+
+        $slotDuration = 90;
+        $requestedTime = Carbon::createFromFormat('H:i', Carbon::parse($appointmentTime)->format('H:i'));
+        $windowStart = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->start_time);
+        $windowEnd = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $schedule->end_time);
+
+        $slotTime = Carbon::createFromFormat('Y-m-d H:i:s', $date->toDateString() . ' ' . $requestedTime->format('H:i:s'));
+
+        if ($slotTime->lt($windowStart) || $slotTime->copy()->addMinutes($slotDuration)->gt($windowEnd)) {
+            return false;
+        }
+
+        $cursor = $windowStart->copy();
+        $matchesTemplate = false;
+
+        while ($cursor->copy()->addMinutes($slotDuration)->lte($windowEnd)) {
+            if ($cursor->format('H:i') === $slotTime->format('H:i')) {
+                $matchesTemplate = true;
+                break;
+            }
+
+            $cursor->addMinutes($slotDuration);
+        }
+
+        return $matchesTemplate;
     }
 }
