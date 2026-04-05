@@ -461,7 +461,7 @@ function DoctorSchedule() {
                                                 return (
                                                     <div
                                                         key={idx}
-                                                        onClick={() => date && setSelectedDateDetail(date)}
+                                                        onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => date && setSelectedDateDetail(date)} role="button" tabIndex={0}
                                                         onMouseEnter={() => dateKey && setHoveredDateCell(dateKey)}
                                                         onMouseLeave={() => setHoveredDateCell(null)}
                                                         style={{

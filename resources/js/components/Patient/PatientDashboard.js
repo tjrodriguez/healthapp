@@ -71,7 +71,7 @@ function PatientDashboard() {
         return validationErrors || apiMessage || fallbackMessage;
     };
 
-    const formatTime12Hour = (timeValue) => {
+    const formatTime12Hour = React.useCallback((timeValue) => {
         if (!timeValue) return '-';
         const [hoursRaw, minutesRaw] = String(timeValue).split(':');
         const hours = Number(hoursRaw);
@@ -86,21 +86,21 @@ function PatientDashboard() {
         const minuteText = String(minutes).padStart(2, '0');
 
         return `${hour12}:${minuteText} ${meridiem}`;
-    };
+    }, []);
 
-    const isScheduleAvailable = (schedule) => (
+    const isScheduleAvailable = React.useCallback((schedule) => (
         schedule?.is_available === true
         || schedule?.is_available === 1
         || schedule?.is_available === '1'
-    );
+    ), []);
 
-    const getLocalDateKey = (date) => {
+    const getLocalDateKey = React.useCallback((date) => {
         if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         return `${year}-${month}-${day}`;
-    };
+    }, []);
 
     const redirectByRole = useCallback((role) => {
         if (role === 'doctor') {
@@ -293,7 +293,7 @@ function PatientDashboard() {
         loadCalendarAvailability();
     }, [activeTab, bookingCalendarMonth, doctors, bookingForm.specialization_id]);
 
-    const handleCancelAppointment = async (appointmentId) => {
+    const handleCancelAppointment = React.useCallback(async (appointmentId) => {
         if (!confirm('Are you sure you want to cancel this appointment?')) return;
 
         try {
@@ -304,21 +304,21 @@ function PatientDashboard() {
         } catch (error) {
             console.error('Failed to cancel appointment:', error);
             setBookingSuccess('');
-            setBookingError(getApiErrorMessage(error, 'Failed to cancel appointment. Please try again.'));
+            setBookingError('Failed to cancel appointment. It may have already been processed.');
         }
-    };
+    }, [loadDashboardData]);
 
-    const handleBookAppointment = () => {
+    const handleBookAppointment = React.useCallback(() => {
         setActiveTab('booking');
-    };
+    }, []);
 
-    const handleProfileFieldChange = (field, value) => {
+    const handleProfileFieldChange = React.useCallback((field, value) => {
         setProfileData(prev => ({ ...prev, [field]: value }));
         setProfileError('');
         setProfileSuccess('');
-    };
+    }, []);
 
-    const handleProfileSubmit = async (e) => {
+    const handleProfileSubmit = React.useCallback(async (e) => {
         e.preventDefault();
         setProfileLoading(true);
         setProfileError('');
@@ -335,9 +335,9 @@ function PatientDashboard() {
         } finally {
             setProfileLoading(false);
         }
-    };
+    }, [profileData, loadDashboardData]);
 
-    const resetBookingForm = (preserveFeedback = false) => {
+    const resetBookingForm = React.useCallback((preserveFeedback = false) => {
         setEditingBookingId(null);
         setBookingForm({
             specialization_id: '',
@@ -352,9 +352,9 @@ function PatientDashboard() {
             setBookingSuccess('');
         }
         setIsCalendarSlotLocked(false);
-    };
+    }, []);
 
-    const handleBookingSpecializationChange = async (value) => {
+    const handleBookingSpecializationChange = React.useCallback(async (value) => {
         setBookingError('');
         setBookingSuccess('');
         setBookingForm((prev) => ({ ...prev, specialization_id: value, doctor_id: '', appointment_date: '', appointment_time: '' }));
@@ -362,9 +362,9 @@ function PatientDashboard() {
         setCalendarAvailabilityByDate({});
         setIsCalendarSlotLocked(false);
         await loadDoctors(value || null);
-    };
+    }, [loadDoctors]);
 
-    const handleBookingFieldChange = (field, value) => {
+    const handleBookingFieldChange = React.useCallback((field, value) => {
         if (field === 'doctor_id' || field === 'appointment_date' || field === 'appointment_time') {
             setIsCalendarSlotLocked(false);
         }
@@ -378,14 +378,14 @@ function PatientDashboard() {
             }
             return { ...prev, [field]: value };
         });
-    };
+    }, []);
 
-    const handleBookingDateSelect = (dateKey) => {
+    const handleBookingDateSelect = React.useCallback((dateKey) => {
         setBookingError('');
         handleBookingFieldChange('appointment_date', dateKey);
-    };
+    }, [handleBookingFieldChange]);
 
-    const handleAvailableSlotClick = (slot) => {
+    const handleAvailableSlotClick = React.useCallback((slot) => {
         setBookingError('');
         setIsCalendarSlotLocked(true);
 
@@ -395,11 +395,11 @@ function PatientDashboard() {
             appointment_date: prev.appointment_date || '',
             appointment_time: slot.time,
         }));
-    };
+    }, []);
 
-    const handleUnlockSlotSelection = () => {
+    const handleUnlockSlotSelection = React.useCallback(() => {
         setIsCalendarSlotLocked(false);
-    };
+    }, []);
 
     const loadCalendarAvailability = async () => {
         try {
@@ -472,20 +472,20 @@ function PatientDashboard() {
         }
     };
 
-    const handleRefreshBookingSlots = () => {
+    const handleRefreshBookingSlots = React.useCallback(() => {
         if (!bookingForm.doctor_id || !bookingForm.appointment_date) {
             return;
         }
 
         lastSlotsParamsRef.current = '';
         loadBookingAvailableSlots(bookingForm.doctor_id, bookingForm.appointment_date);
-    };
+    }, [bookingForm.doctor_id, bookingForm.appointment_date, loadBookingAvailableSlots]);
 
-    const handleRefreshCalendarAvailability = () => {
+    const handleRefreshCalendarAvailability = React.useCallback(() => {
         loadCalendarAvailability();
-    };
+    }, [loadCalendarAvailability]);
 
-    const handleBookingSubmit = async (e) => {
+    const handleBookingSubmit = React.useCallback(async (e) => {
         e.preventDefault();
         setBookingError('');
         setBookingSuccess('');
@@ -516,7 +516,7 @@ function PatientDashboard() {
         } finally {
             setBookingSubmitting(false);
         }
-    };
+    }, [editingBookingId, bookingForm, loadDashboardData, resetBookingForm]);
 
     const handleEditBooking = async (appointment) => {
         const specializationId = `${appointment.doctor?.specialization_id || ''}`;
@@ -534,17 +534,19 @@ function PatientDashboard() {
         setBookingSuccess('');
     };
 
-    const filteredAppointments = appointments.filter((appointment) => {
-        if (filter === 'all') return true;
-        return appointment.status === filter;
-    });
+    const filteredAppointments = React.useMemo(() => {
+        return appointments.filter((appointment) => {
+            if (filter === 'all') return true;
+            return appointment.status === filter;
+        });
+    }, [appointments, filter]);
 
-    const viewDetails = (appointment) => {
+    const viewDetails = React.useCallback((appointment) => {
         setSelectedAppointment(appointment);
         setShowDetails(true);
-    };
+    }, []);
 
-    const formatDate = (dateValue) => {
+    const formatDate = React.useCallback((dateValue) => {
         if (!dateValue) return '-';
         if (typeof dateValue === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dateValue)) {
             return dateValue.slice(0, 10);
@@ -552,16 +554,18 @@ function PatientDashboard() {
         const parsedDate = new Date(dateValue);
         if (Number.isNaN(parsedDate.getTime())) return '-';
         return getLocalDateKey(parsedDate);
-    };
+    }, [getLocalDateKey]);
 
-    const upcomingAppointments = [...appointments]
-        .filter((appointment) => ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase()))
-        .sort((a, b) => {
-            const aDate = new Date(`${formatDate(a.appointment_date)}T${a.appointment_time || '00:00:00'}`);
-            const bDate = new Date(`${formatDate(b.appointment_date)}T${b.appointment_time || '00:00:00'}`);
-            return aDate - bDate;
-        })
-        .slice(0, 6);
+    const upcomingAppointments = React.useMemo(() => {
+        return [...appointments]
+            .filter((appointment) => ['pending', 'confirmed', 'rescheduled'].includes((appointment.status || '').toLowerCase()))
+            .sort((a, b) => {
+                const aDate = new Date(`${formatDate(a.appointment_date)}T${a.appointment_time || '00:00:00'}`);
+                const bDate = new Date(`${formatDate(b.appointment_date)}T${b.appointment_time || '00:00:00'}`);
+                return aDate - bDate;
+            })
+            .slice(0, 6);
+    }, [appointments, formatDate]);
 
     const brandInitial = (user?.name || 'P').trim().charAt(0).toUpperCase();
     const topTitle = activeTab === 'booking' ? 'Booking' : activeTab === 'profile' ? 'Profile' : activeTab === 'settings' ? 'Settings' : 'Patient Dashboard';
@@ -581,43 +585,64 @@ function PatientDashboard() {
         : [{ label: 'Home', to: '/patient/dashboard' }, { label: 'Dashboard' }];
 
     const todayDateKey = getLocalDateKey(new Date());
-    const selectedBookingDoctor = doctors.find((doctor) => String(doctor.id) === String(bookingForm.doctor_id));
-    const availableBookingWeekdayNames = (selectedBookingDoctor?.schedules || [])
-        .filter((schedule) => isScheduleAvailable(schedule))
-        .map((schedule) => schedule.day_of_week);
+    const selectedBookingDoctor = React.useMemo(() => {
+        return doctors.find((doctor) => String(doctor.id) === String(bookingForm.doctor_id));
+    }, [doctors, bookingForm.doctor_id]);
+
+    const availableBookingWeekdayNames = React.useMemo(() => {
+        return (selectedBookingDoctor?.schedules || [])
+            .filter((schedule) => isScheduleAvailable(schedule))
+            .map((schedule) => schedule.day_of_week);
+    }, [selectedBookingDoctor]);
 
     const bookingMonthLabel = bookingCalendarMonth.toLocaleDateString(undefined, {
         month: 'long',
         year: 'numeric',
     });
 
-    const availableAppointmentCountByDate = Object.keys(calendarAvailabilityByDate).reduce((acc, key) => {
-        acc[key] = (calendarAvailabilityByDate[key] || []).length;
-        return acc;
-    }, {});
+    const availableAppointmentCountByDate = React.useMemo(() => {
+        return Object.keys(calendarAvailabilityByDate).reduce((acc, key) => {
+            acc[key] = (calendarAvailabilityByDate[key] || []).length;
+            return acc;
+        }, {});
+    }, [calendarAvailabilityByDate]);
 
-    const bookingFirstDayOfMonth = new Date(bookingCalendarMonth.getFullYear(), bookingCalendarMonth.getMonth(), 1);
-    const bookingGridStartDate = new Date(bookingFirstDayOfMonth);
-    bookingGridStartDate.setDate(bookingFirstDayOfMonth.getDate() - bookingFirstDayOfMonth.getDay());
+    const bookingCalendarDays = React.useMemo(() => {
+        const bookingFirstDayOfMonth = new Date(bookingCalendarMonth.getFullYear(), bookingCalendarMonth.getMonth(), 1);
+        const bookingGridStartDate = new Date(bookingFirstDayOfMonth);
+        bookingGridStartDate.setDate(bookingFirstDayOfMonth.getDate() - bookingFirstDayOfMonth.getDay());
 
-    const bookingCalendarDays = Array.from({ length: 42 }, (_, index) => {
-        const date = new Date(bookingGridStartDate);
-        date.setDate(bookingGridStartDate.getDate() + index);
-        const key = getLocalDateKey(date);
-        return {
-            date,
-            key,
-            inCurrentMonth: date.getMonth() === bookingCalendarMonth.getMonth(),
-            isPast: key < todayDateKey,
-        };
-    });
+        return Array.from({ length: 42 }, (_, index) => {
+            const date = new Date(bookingGridStartDate);
+            date.setDate(bookingGridStartDate.getDate() + index);
+            const key = getLocalDateKey(date);
+            return {
+                date,
+                key,
+                inCurrentMonth: date.getMonth() === bookingCalendarMonth.getMonth(),
+                isPast: key < todayDateKey,
+            };
+        });
+    }, [bookingCalendarMonth, todayDateKey]);
 
-    const availableAppointmentsOnSelectedBookingDate = (calendarAvailabilityByDate[bookingForm.appointment_date] || []);
+    const availableAppointmentsOnSelectedBookingDate = React.useMemo(() => {
+        return calendarAvailabilityByDate[bookingForm.appointment_date] || [];
+    }, [calendarAvailabilityByDate, bookingForm.appointment_date]);
 
     return (
         <div className="patient-dashboard">
             <aside className={`patient-dashboard__sidebar ${isSidebarOpen ? 'patient-dashboard__sidebar--open' : ''}`}>
-                <div className="patient-dashboard__brand">
+                <div 
+                    className="patient-dashboard__brand"
+                    onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => {
+                        setActiveTab('profile');
+                        setIsSidebarOpen(false);
+                    }}
+                    style={{ cursor: 'pointer' }}
+                    role="button"
+                    tabIndex={0}
+                    title="View Profile & Settings"
+                >
                     <span className="patient-dashboard__brand-avatar" aria-hidden="true">{brandInitial}</span>
                     <span className="patient-dashboard__brand-name">{user?.name || 'Patient'}</span>
                 </div>
@@ -647,30 +672,6 @@ function PatientDashboard() {
                         <span className="patient-dashboard__nav-icon" />
                         Booking
                     </button>
-                    <button
-                        type="button"
-                        className={`patient-dashboard__nav-item ${activeTab === 'profile' ? 'patient-dashboard__nav-item--active' : ''}`}
-                        onClick={() => {
-                            setActiveTab('profile');
-                            setIsSidebarOpen(false);
-                        }}
-                        aria-current={activeTab === 'profile' ? 'page' : undefined}
-                    >
-                        <span className="patient-dashboard__nav-icon" />
-                        Profile
-                    </button>
-                        <button
-                            type="button"
-                            className={`patient-dashboard__nav-item ${activeTab === 'settings' ? 'patient-dashboard__nav-item--active' : ''}`}
-                            onClick={() => {
-                                setActiveTab('settings');
-                                setIsSidebarOpen(false);
-                            }}
-                            aria-current={activeTab === 'settings' ? 'page' : undefined}
-                        >
-                            <span className="patient-dashboard__nav-icon" />
-                            Settings
-                        </button>
                 </nav>
 
                 <button type="button" onClick={logout} className="patient-dashboard__logout-btn" aria-label="Logout from patient account">Logout</button>
@@ -692,7 +693,7 @@ function PatientDashboard() {
                         <h1>{topTitle}</h1>
                         <p>{topSubtitle}</p>
                     </div>
-                    <span className="care-theme-tag">Patient Care</span>
+                        <span className="care-theme-tag">Patient Care</span>
                 </header>
 
                 {activeTab === 'dashboard' && (
@@ -769,8 +770,8 @@ function PatientDashboard() {
             </main>
 
             {showDetails && selectedAppointment && (
-                <div className="modal__overlay" onClick={() => setShowDetails(false)}>
-                    <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal__overlay" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => setShowDetails(false)} role="button" tabIndex={0}>
+                    <div className="modal__content" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={(e) => e.stopPropagation()} role="button" tabIndex={0}>
                         <h3>Appointment Details</h3>
                         <div className="patient-dashboard__modal-details">
                             <p><strong>Doctor:</strong> Dr. {selectedAppointment.doctor?.user?.name}</p>
@@ -792,3 +793,7 @@ function PatientDashboard() {
 }
 
 export default PatientDashboard;
+
+
+
+

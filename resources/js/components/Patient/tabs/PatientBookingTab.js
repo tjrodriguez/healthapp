@@ -355,4 +355,4 @@ function PatientBookingTab({
     );
 }
 
-export default PatientBookingTab;
+export default React.memo(PatientBookingTab);

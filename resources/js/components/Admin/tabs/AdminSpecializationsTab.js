@@ -70,8 +70,8 @@ function AdminSpecializationsTab({
             )}
 
             {showSpecModal && (
-                <div className="modal__overlay" onClick={() => setShowSpecModal(false)}>
-                    <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal__overlay" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => setShowSpecModal(false)} role="button" tabIndex={0}>
+                    <div className="modal__content" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={(e) => e.stopPropagation()} role="button" tabIndex={0}>
                         <h3>{editingSpec ? 'Edit Specialization' : 'New Specialization'}</h3>
                         <form onSubmit={editingSpec ? handleEditSpecialization : handleCreateSpecialization}>
                             <div className="modal__form-group">

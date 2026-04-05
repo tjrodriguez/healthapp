@@ -24,6 +24,7 @@ function AdminDashboard() {
     const [specializations, setSpecializations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeTab, setActiveTab] = useState('dashboard');
+    const [globalMessage, setGlobalMessage] = useState('');
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [userRoleFilter, setUserRoleFilter] = useState('all');
     const [userSort, setUserSort] = useState('newest');
@@ -342,7 +343,6 @@ function AdminDashboard() {
         { key: 'archive', label: 'Archive' },
         { key: 'activity-logs', label: 'Activity Logs' },
         { key: 'reports', label: 'Reports' },
-        { key: 'settings', label: 'Settings' },
     ];
 
     const tabTitleMap = {
@@ -381,7 +381,7 @@ function AdminDashboard() {
         e.preventDefault();
         try {
             await api.post('/admin/users', newUser);
-            alert('User created successfully');
+            setGlobalMessage('User created successfully');
             setShowUserModal(false);
             setNewUser({ 
                 name: '', email: '', password: '', role: 'patient', phone: '',
@@ -402,7 +402,7 @@ function AdminDashboard() {
         if (!confirm('Are you sure you want to delete this user?')) return;
         try {
             await api.delete(`/admin/users/${userId}`);
-            alert('User deleted successfully');
+            setGlobalMessage('User deleted successfully');
             loadUsers();
         } catch (error) {
             console.error('Failed to delete user:', error);
@@ -421,7 +421,7 @@ function AdminDashboard() {
             const payload = { name: editUser.name, email: editUser.email, phone: editUser.phone };
             if (editUser.password) payload.password = editUser.password;
             await api.put(`/admin/users/${editUser.id}`, payload);
-            alert('User updated successfully');
+            setGlobalMessage('User updated successfully');
             setShowEditModal(false);
             loadUsers();
         } catch (error) {
@@ -639,9 +639,19 @@ function AdminDashboard() {
     return (
         <div className="admin-dashboard">
             <aside className={`admin-dashboard__sidebar ${isSidebarOpen ? 'admin-dashboard__sidebar--open' : ''}`}>
-                <div className="admin-dashboard__brand">
+                <div 
+                    className="admin-dashboard__brand"
+                    onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => handleTabChange('settings')}
+                    style={{ cursor: 'pointer' }}
+                    role="button"
+                    tabIndex={0}
+                    title="Profile & Settings"
+                >
                     <span className="admin-dashboard__brand-avatar" aria-hidden="true">{brandInitial}</span>
-                    <span className="admin-dashboard__brand-name">{user?.name || 'Admin'}</span>
+                    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', marginLeft: '8px'}}>
+                        <span className="admin-dashboard__brand-name" style={{fontWeight: 'bold', color: '#333'}}>{user?.name || 'Admin'}</span>
+                        <span className="admin-dashboard__brand-role" style={{fontSize: '11px', color: '#888'}}>Administrator</span>
+                    </div>
                 </div>
                 <nav className="admin-dashboard__nav" aria-label="Admin dashboard sections">
                     {navItems.map((tab) => (
@@ -653,7 +663,8 @@ function AdminDashboard() {
                             aria-current={activeTab === tab.key ? 'page' : undefined}
                         >
                             <span className="admin-dashboard__nav-icon" />
-                            {tab.label}
+                            <span style={{flex: 1}}>{tab.label}</span>
+                            {activeTab === tab.key && <span style={{marginLeft: 'auto', fontWeight: 'bold'}}>{'>'}</span>}
                         </button>
                     ))}
                 </nav>
@@ -683,15 +694,16 @@ function AdminDashboard() {
                         <h1>{tabTitleMap[activeTab] || activeTab}</h1>
                         <p>Welcome, {user?.name || 'Admin'}</p>
                     </div>
-                    <span className="care-theme-tag">Healthcare Operations</span>
+                    <button className="btn btn--primary" style={{ borderRadius: '20px', padding: '10px 20px', backgroundColor: '#2A7FFF', color: '#fff', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>+ Healthcare Operations</button>
                 </header>
+                {globalMessage && (<div className="alert alert--success" role="button" tabIndex={0} onKeyDown={(e)=>{if(e.key==='Enter') setGlobalMessage('');}} onClick={() => setGlobalMessage('')} style={{margin:'1rem', cursor: 'pointer'}}>{globalMessage}</div>)}
 
                 {activeTab === 'dashboard' && (
-                    <AdminDashboardTab
+                        <AdminDashboardTab
                         formatCompact={formatCompact}
                         stats={stats}
                         archivedAppointmentsCount={archivedAppointmentsCount}
-                        dashboardRows={dashboardRows}
+                        dashboardRows={recentAppointments}
                         formatDate={formatDate}
                         getStatusClass={getStatusClass}
                         handleArchiveAppointment={handleArchiveAppointment}
@@ -802,8 +814,8 @@ function AdminDashboard() {
 
             {/* Edit User Modal */}
             {showEditModal && (
-                <div className="modal__overlay" onClick={() => setShowEditModal(false)}>
-                    <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal__overlay" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => setShowEditModal(false)} role="button" tabIndex={0}>
+                    <div className="modal__content" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={(e) => e.stopPropagation()} role="button" tabIndex={0}>
                         <h3>Edit User</h3>
                         <form onSubmit={handleEditUser}>
                             <div className="modal__form-group">
@@ -864,8 +876,8 @@ function AdminDashboard() {
 
             {/* Create User Modal */}
             {showUserModal && (
-                <div className="modal__overlay" onClick={() => setShowUserModal(false)}>
-                    <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal__overlay" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => setShowUserModal(false)} role="button" tabIndex={0}>
+                    <div className="modal__content" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={(e) => e.stopPropagation()} role="button" tabIndex={0}>
                         <h3>Create New User</h3>
                         <form onSubmit={handleCreateUser}>
                             <div className="modal__form-group">
@@ -991,3 +1003,5 @@ function AdminDashboard() {
 }
 
 export default AdminDashboard;
+
+

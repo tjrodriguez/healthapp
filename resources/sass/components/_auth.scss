@@ -9,7 +9,7 @@
         border-radius: $border-radius-md;
         box-shadow: $shadow-lg;
         width: 100%;
-        max-width: 400px;
+        max-width: 25rem;
         margin: $spacing-lg;
     }
 
@@ -48,7 +48,7 @@
 
         input {
             @include input-field;
-            padding: 12px;
+            padding: 0.75rem;
         }
     }
 
@@ -60,7 +60,7 @@
 
     &__submit {
         @include button($primary-color);
-        padding: 12px;
+        padding: 0.75rem;
         font-size: $font-size-base;
         width: 100%;
         margin-top: $spacing-sm;
@@ -93,22 +93,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 1.25rem;
     background: linear-gradient(160deg, $light-color 0%, rgba($primary-color, 0.08) 58%, rgba($secondary-color, 0.12) 100%);
 
     &__card {
+        border: 1px solid rgba(0, 0, 0, 0.03);
         width: 100%;
 
         &--sm {
-            max-width: 420px;
-        }
+            max-width: 26.25rem;
+        
+        transition: transform $transition, box-shadow $transition, border-color $transition;
+}
+    __card:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-md;
+        border-color: rgba(0, 0, 0, 0.08);
+    }
 
         &--md {
-            max-width: 520px;
+            max-width: 32.5rem;
         }
 
         &--lg {
-            max-width: 640px;
+            max-width: 40rem;
         }
     }
 
@@ -119,14 +127,14 @@
         h1 {
             margin: 0 0 8px;
             color: $dark-color;
-            font-size: 28px;
+            font-size: 1.75rem;
             font-weight: $font-weight-bold;
         }
 
         p {
             margin: 0;
             color: $gray-500;
-            font-size: 14px;
+            font-size: 0.875rem;
         }
 
         &--left {
@@ -137,24 +145,24 @@
     &__form {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 1rem;
     }
 
     &__section-title {
-        margin: 4px 0 8px;
+        margin: 4pxpx 0 8px;
         color: #3f4d5d;
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: $font-weight-bold;
     }
 
     &__select-group {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     &__select-label {
-        font-size: 14px;
+        font-size: 0.875rem;
         font-weight: $font-weight-medium;
         color: $dark-color;
     }
@@ -164,10 +172,10 @@
         width: 100%;
         border: 1px solid #d4dde7;
         border-radius: 8px;
-        padding: 10px 12px;
-        font-size: 14px;
+        padding: 0.625rem 0.75rem;
+        font-size: 0.875rem;
         font-family: $font-family;
-        background: #fff;
+        background: $light-color;
         color: $dark-color;
 
         &:focus-visible {
@@ -178,7 +186,7 @@
 
     &__textarea {
         resize: vertical;
-        min-height: 72px;
+        min-height: 4.5rem;
     }
 
     &__footer {
@@ -189,7 +197,7 @@
 
         p {
             margin: 0 0 12px;
-            font-size: 14px;
+            font-size: 0.875rem;
             color: $gray-500;
         }
     }
@@ -206,10 +214,10 @@
     }
 
     &__details {
-        font-size: 12px;
+        font-size: 0.75rem;
         color: #647382;
         text-align: left;
-        padding: 10px;
+        padding: 0.625rem;
         background: #f7fafc;
         border: 1px solid #e4eaf0;
         border-radius: 8px;
@@ -225,14 +233,14 @@
         font-family: monospace;
 
         p {
-            margin: 4px 0;
-            font-size: 11px;
+            margin: 4pxpx 0;
+            font-size: 0.688rem;
         }
     }
 
     &__actions {
         display: flex;
-        gap: 12px;
+        gap: 0.75rem;
         margin-top: 8px;
 
         &--split {
@@ -247,12 +255,12 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .auth-screen {
         padding: 14px;
 
         &__header h1 {
-            font-size: 24px;
+            font-size: 1.5rem;
         }
 
         &__actions {

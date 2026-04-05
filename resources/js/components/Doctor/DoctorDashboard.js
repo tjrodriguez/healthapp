@@ -215,7 +215,17 @@ function DoctorDashboard() {
     return (
         <div className="doctor-dashboard">
             <aside className={`doctor-dashboard__sidebar ${isSidebarOpen ? 'doctor-dashboard__sidebar--open' : ''}`}>
-                <div className="doctor-dashboard__brand">
+                <div 
+                    className="doctor-dashboard__brand"
+                    onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => {
+                        setActiveTab('settings');
+                        setIsSidebarOpen(false);
+                    }}
+                    style={{ cursor: 'pointer' }}
+                    role="button"
+                    tabIndex={0}
+                    title="Profile & Settings"
+                >
                     <span className="doctor-dashboard__brand-avatar" aria-hidden="true">{brandInitial}</span>
                     <span className="doctor-dashboard__brand-name">Dr. {user?.name || 'Doctor'}</span>
                 </div>
@@ -273,18 +283,6 @@ function DoctorDashboard() {
                         <span className="doctor-dashboard__nav-icon" />
                         Archive
                     </button>
-                        <button
-                            type="button"
-                            className={`doctor-dashboard__nav-item ${activeTab === 'settings' ? 'doctor-dashboard__nav-item--active' : ''}`}
-                            onClick={() => {
-                                setActiveTab('settings');
-                                setIsSidebarOpen(false);
-                            }}
-                            aria-current={activeTab === 'settings' ? 'page' : undefined}
-                        >
-                            <span className="doctor-dashboard__nav-icon" />
-                            Settings
-                        </button>
                 </nav>
 
                 <button type="button" onClick={logout} className="doctor-dashboard__logout-btn" aria-label="Logout from doctor account">

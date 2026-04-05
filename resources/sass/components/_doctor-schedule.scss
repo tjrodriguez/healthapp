@@ -1,6 +1,6 @@
 .doctor-schedule {
     padding: $spacing-lg;
-    max-width: 1200px;
+    max-width: 75rem;
     margin: 0 auto;
     background-color: $gray-100;
     min-height: 100vh;
@@ -59,7 +59,14 @@
         &--unavailable {
             opacity: 0.6;
             background-color: $gray-100;
-        }
+        
+        transition: transform $transition, box-shadow $transition, border-color $transition;
+}
+    __schedule-card:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-md;
+        border-color: rgba(0, 0, 0, 0.08);
+    }
     }
 
     &__schedule-row {
@@ -93,13 +100,13 @@
 
     &__btn-edit {
         @include button($primary-color);
-        padding: 6px 12px;
+        padding: 0.375rem 0.75rem;
         font-size: $font-size-xs;
     }
 
     &__btn-delete {
         @include button($danger-color);
-        padding: 6px 12px;
+        padding: 0.375rem 0.75rem;
         font-size: $font-size-xs;
     }
 

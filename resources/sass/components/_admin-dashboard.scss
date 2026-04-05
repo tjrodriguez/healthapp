@@ -1,19 +1,21 @@
 .admin-dashboard {
     display: flex;
-    gap: 16px;
+    gap: 1rem;
     min-height: 100vh;
-    padding: 14px;
+    padding: 0.875rem;
     background: linear-gradient(160deg, $light-color 0%, rgba($primary-color, 0.08) 58%, rgba($secondary-color, 0.12) 100%);
     position: relative;
 
     &__sidebar {
-        width: 200px;
-        background: rgba(255, 255, 255, 0.92);
+        width: 12.5rem;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-radius: 10px;
         box-shadow: $shadow;
         display: flex;
         flex-direction: column;
-        padding: 12px 8px;
+        padding: 0.75rem 0.5rem;
         transition: transform $transition-slow, opacity $transition;
     }
 
@@ -21,30 +23,30 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: 8px;
+        gap: 0.5rem;
         color: #6f7b88;
         font-size: $font-size-sm;
         font-weight: $font-weight-medium;
-        margin: 8px 0 18px;
-        padding: 2px 6px;
+        margin: 0.5rem 0 18px;
+        padding: 2pxpx 0.375rem;
     }
 
     &__brand-avatar {
-        width: 30px;
-        height: 30px;
+        width: 1.875rem;
+        height: 1.875rem;
         border-radius: 50%;
         background: linear-gradient(140deg, $primary-color 0%, $accent-color 100%);
-        color: #fff;
+        color: $light-color;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 13px;
+        font-size: 0.813rem;
         font-weight: $font-weight-bold;
         flex-shrink: 0;
     }
 
     &__brand-name {
-        max-width: 140px;
+        max-width: 8.75rem;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -60,21 +62,22 @@
     &__nav {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 0.375rem;
     }
 
     &__nav-item {
         border: none;
         background: transparent;
-        color: #7f8c98;
-        font-size: 13px;
+        color: #555;
+        font-size: 0.813rem;
         text-align: left;
         border-radius: 7px;
-        padding: 10px 8px;
+        padding: 0.625rem 0.5rem;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 0.5rem;
         cursor: pointer;
+    transition: all 0.3s ease;
 
         &:hover {
             background: rgba(111, 162, 219, 0.12);
@@ -94,8 +97,8 @@
     }
 
     &__nav-icon {
-        width: 12px;
-        height: 12px;
+        width: 0.75rem;
+        height: 0.75rem;
         border-radius: 3px;
         border: 1px solid currentColor;
         display: inline-block;
@@ -108,9 +111,10 @@
         background: $white;
         color: $gray-600;
         border-radius: 7px;
-        font-size: 12px;
-        padding: 8px;
+        font-size: 0.75rem;
+        padding: 0.5rem;
         cursor: pointer;
+    transition: all 0.3s ease;
 
         &:focus-visible {
             outline: 2px solid #7aa2db;
@@ -127,18 +131,18 @@
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
-        gap: 10px;
+        gap: 0.625rem;
         margin-bottom: 10px;
 
         h1 {
             margin: 0;
-            font-size: 20px;
+            font-size: 1.25rem;
             color: #3f4d5d;
         }
 
         p {
-            margin: 4px 0 0;
-            font-size: 13px;
+            margin: 4pxpx 0 0;
+            font-size: 0.813rem;
             color: #647382;
         }
     }
@@ -149,11 +153,12 @@
         background: rgba($white, 0.95);
         color: $primary-color;
         border-radius: 8px;
-        width: 38px;
-        height: 38px;
-        font-size: 18px;
+        width: 2.375rem;
+        height: 2.375rem;
+        font-size: 1.125rem;
         font-weight: $font-weight-bold;
         cursor: pointer;
+    transition: all 0.3s ease;
         box-shadow: $shadow-sm;
 
         &:focus-visible {
@@ -164,7 +169,7 @@
 
     &__stats-grid {
         display: grid;
-        gap: 12px;
+        gap: 0.75rem;
         margin-bottom: 14px;
 
         &--three {
@@ -177,23 +182,32 @@
     }
 
     &__kpi-card {
-        background: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.55);
         box-shadow: $shadow;
-        padding: 14px;
+        padding: 0.875rem;
+    
+        transition: transform $transition, box-shadow $transition, border-color $transition;
+}
+    __kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-md;
+        border-color: rgba(0, 0, 0, 0.08);
     }
 
     &__kpi-title {
         color: #5f6e7f;
-        font-size: 11px;
+        font-size: 0.688rem;
         font-weight: $font-weight-bold;
         letter-spacing: 0.03em;
         margin-bottom: 8px;
     }
 
     &__kpi-value {
-        font-size: 42px;
+        font-size: 2.625rem;
         line-height: 1;
         font-weight: 800;
         color: #243448;
@@ -202,7 +216,7 @@
     &__kpi-subtitle {
         margin-top: 4px;
         color: #96a4b4;
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
     &__kpi-footer {
@@ -210,12 +224,12 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     &__sparkline {
-        width: 85px;
-        height: 24px;
+        width: 5.313rem;
+        height: 1.5rem;
 
         polyline {
             stroke: #5e8dd5;
@@ -227,12 +241,12 @@
         }
 
         &--green polyline {
-            stroke: #58b99a;
+            stroke: $primary-color;
         }
     }
 
     &__kpi-trend {
-        font-size: 11px;
+        font-size: 0.688rem;
         color: #6ea4e1;
         font-weight: $font-weight-medium;
 
@@ -241,51 +255,53 @@
         }
 
         &--green {
-            color: #58b99a;
+            color: $primary-color;
         }
     }
 
     &__content-grid {
         display: grid;
         grid-template-columns: 2fr 1fr;
-        gap: 14px;
+        gap: 0.875rem;
     }
 
     &__content-card,
     &__trend-card,
     &__calendar-card,
     &__placeholder {
-        background: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: $shadow;
-        padding: 14px;
+        padding: 0.875rem;
     }
 
     &__panel-title {
         margin: 0 0 12px;
         color: #424f5d;
-        font-size: 22px;
+        font-size: 1.375rem;
         font-weight: $font-weight-bold;
         letter-spacing: 0.01em;
     }
 
     &__calendar-header {
         @include flex-between;
-        gap: 8px;
+        gap: 0.5rem;
         margin-bottom: 10px;
 
         h3 {
             margin: 0;
             color: #3e4d5c;
-            font-size: 16px;
+            font-size: 1rem;
             font-weight: $font-weight-bold;
         }
     }
 
     &__calendar-nav {
         display: flex;
-        gap: 6px;
+        gap: 0.375rem;
     }
 
     &__calendar-nav-btn {
@@ -293,11 +309,12 @@
         background: #f6f9fc;
         color: #566779;
         border-radius: 6px;
-        min-width: 34px;
-        height: 30px;
+        min-width: 2.125rem;
+        height: 1.875rem;
         padding: 0 10px;
         cursor: pointer;
-        font-size: 13px;
+    transition: all 0.3s ease;
+        font-size: 0.813rem;
 
         &:hover {
             background: #edf3f9;
@@ -308,13 +325,13 @@
     &__calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
-        gap: 6px;
+        gap: 0.375rem;
     }
 
     &__calendar-weekday {
         text-align: center;
         color: #708091;
-        font-size: 11px;
+        font-size: 0.688rem;
         font-weight: $font-weight-bold;
         padding-bottom: 3px;
     }
@@ -323,13 +340,14 @@
         border: 1px solid #dde6ef;
         background: #f9fbfd;
         border-radius: 7px;
-        min-height: 52px;
-        padding: 6px 5px;
+        min-height: 3.25rem;
+        padding: 0.375rem 0.313rem;
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: space-between;
         cursor: pointer;
+    transition: all 0.3s ease;
 
         &:hover {
             background: #f1f6fb;
@@ -354,21 +372,21 @@
     }
 
     &__calendar-day-number {
-        font-size: 12px;
+        font-size: 0.75rem;
         color: #405264;
         font-weight: $font-weight-medium;
     }
 
     &__calendar-day-count {
         align-self: flex-end;
-        min-width: 18px;
-        height: 18px;
+        min-width: 1.125rem;
+        height: 1.125rem;
         padding: 0 5px;
         border-radius: 999px;
         background: #5d89bf;
-        color: #fff;
-        font-size: 10px;
-        line-height: 18px;
+        color: $light-color;
+        font-size: 0.625rem;
+        line-height: 1.125rem;
         text-align: center;
         font-weight: $font-weight-bold;
     }
@@ -379,7 +397,7 @@
         h4 {
             margin: 0 0 8px;
             color: #445568;
-            font-size: 13px;
+            font-size: 0.813rem;
         }
     }
 
@@ -389,14 +407,14 @@
         h4 {
             margin: 0 0 8px;
             color: #445568;
-            font-size: 13px;
+            font-size: 0.813rem;
         }
     }
 
     &__calendar-empty {
         margin: 0;
         color: #7a8b9d;
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 
     &__calendar-list {
@@ -405,39 +423,48 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     &__calendar-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 0.5rem;
         border: 1px solid #e0e8f1;
         background: #f8fbfd;
         border-radius: 8px;
-        padding: 8px;
+        padding: 0.5rem;
     }
 
     &__calendar-item-time {
         color: #3f5061;
-        font-size: 12px;
+        font-size: 0.75rem;
         font-weight: $font-weight-bold;
     }
 
     &__calendar-item-users {
         color: #607182;
-        font-size: 12px;
+        font-size: 0.75rem;
         margin-top: 2px;
     }
 
     &__activity-card {
         margin-top: 14px;
-        background: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-radius: 10px;
         border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: $shadow;
-        padding: 14px;
+        padding: 0.875rem;
+    
+        transition: transform $transition, box-shadow $transition, border-color $transition;
+}
+    __activity-card:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-md;
+        border-color: rgba(0, 0, 0, 0.08);
     }
 
     &__activity-list {
@@ -446,22 +473,22 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     &__activity-item {
         display: flex;
-        gap: 10px;
+        gap: 0.625rem;
         align-items: flex-start;
         border: 1px solid #e0e8f1;
         background: #f8fbfd;
         border-radius: 8px;
-        padding: 8px;
+        padding: 0.5rem;
     }
 
     &__activity-dot {
-        width: 8px;
-        height: 8px;
+        width: 0.5rem;
+        height: 0.5rem;
         border-radius: 50%;
         margin-top: 6px;
 
@@ -470,7 +497,7 @@
         }
 
         &--user {
-            background: #58b99a;
+            background: $primary-color;
         }
     }
 
@@ -478,12 +505,12 @@
         p {
             margin: 0;
             color: #4a5968;
-            font-size: 12px;
+            font-size: 0.75rem;
         }
 
         small {
             color: #8091a3;
-            font-size: 11px;
+            font-size: 0.688rem;
         }
     }
 
@@ -497,18 +524,18 @@
 
         thead th {
             color: #768697;
-            font-size: 11px;
+            font-size: 0.688rem;
             font-weight: $font-weight-bold;
             text-transform: uppercase;
             background: #eef2f6;
-            padding: 10px;
+            padding: 0.625rem;
         }
 
         tbody td {
-            font-size: 13px;
+            font-size: 0.813rem;
             color: #3d4956;
             border-bottom: 1px solid #e5ebf1;
-            padding: 9px 10px;
+            padding: 0.563rem 0.625rem;
         }
 
         tbody tr:last-child td {
@@ -523,17 +550,18 @@
     &__empty-row {
         text-align: center;
         color: #8594a3;
-        padding: 18px 0;
+        padding: 1.125rem 0;
     }
 
     &__action-btn {
         border: 1px solid #cfd8e2;
         background: #f9fbfd;
         color: #5f6f80;
-        font-size: 12px;
+        font-size: 0.75rem;
         border-radius: 5px;
-        padding: 4px 10px;
+        padding: 4pxpx 0.625rem;
         cursor: pointer;
+    transition: all 0.3s ease;
 
         &--archive {
             margin-left: 6px;
@@ -566,7 +594,7 @@
     }
 
     &__trend-chart {
-        height: 190px;
+        height: 11.875rem;
         margin-top: 4px;
 
         svg {
@@ -602,19 +630,19 @@
     &__legend {
         display: flex;
         justify-content: space-between;
-        gap: 8px;
+        gap: 0.5rem;
         color: #6e7f8f;
-        font-size: 12px;
+        font-size: 0.75rem;
 
         span {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 4pxpx;
         }
 
         i {
-            width: 16px;
-            height: 2px;
+            width: 1rem;
+            height: 2pxpx;
             display: inline-block;
         }
 
@@ -634,7 +662,7 @@
     &__content-header {
         @include flex-between;
         margin-bottom: $spacing-lg;
-        gap: 10px;
+        gap: 0.625rem;
 
         h3 {
             margin: 0;
@@ -644,7 +672,7 @@
 
     &__filters-row {
         display: flex;
-        gap: 10px;
+        gap: 0.625rem;
         flex-wrap: wrap;
         margin-bottom: 12px;
     }
@@ -655,19 +683,19 @@
         background: #f8fbfd;
         color: #4d5c6b;
         border-radius: 7px;
-        padding: 8px 10px;
-        font-size: 13px;
-        min-height: 36px;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.813rem;
+        min-height: 2.25rem;
 
         &:focus {
             outline: none;
             border-color: #8ba9cf;
-            background: #fff;
+            background: $light-color;
         }
     }
 
     &__filter-input {
-        min-width: 220px;
+        min-width: 13.75rem;
         flex: 1;
     }
 
@@ -677,14 +705,14 @@
 
     &__btn-edit {
         @include button($warning-color);
-        padding: 6px 12px;
+        padding: 0.375rem 0.75rem;
         font-size: $font-size-xs;
         margin-right: 6px;
     }
 
     &__btn-delete {
         @include button($danger-color);
-        padding: 6px 12px;
+        padding: 0.375rem 0.75rem;
         font-size: $font-size-xs;
     }
 
@@ -699,7 +727,7 @@
         h3 {
             margin-top: 0;
             color: #445363;
-            font-size: 22px;
+            font-size: 1.375rem;
         }
 
         p {
@@ -709,7 +737,7 @@
     }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 68.75rem) {
     .admin-dashboard {
         &__stats-grid--three,
         &__stats-grid--four {
@@ -722,13 +750,13 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48rem) {
     .admin-dashboard {
         flex-direction: column;
-        padding: 10px;
+        padding: 0.625rem;
 
         &__sidebar {
-            width: 250px;
+            width: 15.625rem;
             position: fixed;
             top: 10px;
             left: 10px;
@@ -766,15 +794,15 @@
         }
 
         &__kpi-value {
-            font-size: 32px;
+            font-size: 2rem;
         }
 
         &__panel-title {
-            font-size: 18px;
+            font-size: 1.125rem;
         }
 
         &__calendar-day {
-            min-height: 44px;
+            min-height: 2.75rem;
         }
 
         &__calendar-item {
@@ -803,7 +831,7 @@
         background-color: $white;
         padding: $spacing-xl;
         border-radius: $border-radius-md;
-        max-width: 500px;
+        max-width: 31.25rem;
         width: 90%;
         max-height: 80vh;
         overflow: auto;
@@ -857,3 +885,6 @@
         @include button($primary-color);
     }
 }
+
+
+

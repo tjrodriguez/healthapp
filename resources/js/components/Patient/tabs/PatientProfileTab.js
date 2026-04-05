@@ -84,4 +84,4 @@ function PatientProfileTab({ profileError, setProfileError, profileSuccess, setP
     );
 }
 
-export default PatientProfileTab;
+export default React.memo(PatientProfileTab);

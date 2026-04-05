@@ -85,7 +85,7 @@ function PatientOverviewTab({
                                     </tr>
                                 ) : (
                                     filteredAppointments.map((appointment) => (
-                                        <tr key={appointment.id} onClick={() => viewDetails(appointment)} className="patient-dashboard__table-row-clickable">
+                                        <tr key={appointment.id} onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => viewDetails(appointment)} role="button" tabIndex={0} className="patient-dashboard__table-row-clickable">
                                             <td>Dr. {appointment.doctor?.user?.name || '-'}</td>
                                             <td>{appointment.doctor?.specialization?.name || '-'}</td>
                                             <td>{formatDate(appointment.appointment_date)}</td>
@@ -137,7 +137,7 @@ function PatientOverviewTab({
                     ) : (
                         <ul className="patient-dashboard__upcoming-list">
                             {upcomingAppointments.map((appointment) => (
-                                <li key={`upcoming-${appointment.id}`} className="patient-dashboard__upcoming-item" onClick={() => viewDetails(appointment)}>
+                                <li key={`upcoming-${appointment.id}`} className="patient-dashboard__upcoming-item" onKeyDown={(e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.target.click(); } }} onClick={() => viewDetails(appointment)} role="button" tabIndex={0}>
                                     <div>
                                         <div className="patient-dashboard__upcoming-time">{formatDate(appointment.appointment_date)} {formatTime12Hour(appointment.appointment_time)}</div>
                                         <div className="patient-dashboard__upcoming-doctor">Dr. {appointment.doctor?.user?.name || '-'}</div>
@@ -155,4 +155,4 @@ function PatientOverviewTab({
     );
 }
 
-export default PatientOverviewTab;
+export default React.memo(PatientOverviewTab);

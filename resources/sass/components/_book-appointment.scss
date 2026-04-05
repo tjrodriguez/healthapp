@@ -1,6 +1,6 @@
 .book-appointment {
     padding: $spacing-lg;
-    max-width: 1200px;
+    max-width: 75rem;
     margin: 0 auto;
     background-color: $gray-100;
     min-height: 100vh;
@@ -72,7 +72,7 @@
         }
 
         textarea {
-            min-height: 100px;
+            min-height: 6.25rem;
             resize: vertical;
         }
     }
@@ -101,6 +101,11 @@
             border-color: $primary-color;
             box-shadow: $shadow-md;
         }
+    __doctor-card:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-md;
+        border-color: rgba(0, 0, 0, 0.08);
+    }
 
         &--selected {
             border-color: $primary-color;

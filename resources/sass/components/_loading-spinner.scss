@@ -14,9 +14,9 @@
     // Sizes
     &--sm {
         .care-spinner__circle {
-            width: 24px;
-            height: 24px;
-            border-width: 2px;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-width: 2pxpx;
         }
 
         .care-spinner__message {
@@ -26,9 +26,9 @@
 
     &--md {
         .care-spinner__circle {
-            width: 40px;
-            height: 40px;
-            border-width: 3px;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-width: 3pxpx;
         }
 
         .care-spinner__message {
@@ -38,9 +38,9 @@
 
     &--lg {
         .care-spinner__circle {
-            width: 60px;
-            height: 60px;
-            border-width: 4px;
+            width: 3.75rem;
+            height: 3.75rem;
+            border-width: 4pxpx;
         }
 
         .care-spinner__message {
@@ -76,8 +76,8 @@
 
     // Circle/Spinner Element
     &__circle {
-        width: 40px;
-        height: 40px;
+        width: 2.5rem;
+        height: 2.5rem;
         border: 3px solid rgba($primary-color, 0.3);
         border-top-color: $primary-color;
         border-radius: 50%;
@@ -114,8 +114,8 @@
 // Screen reader only class
 .sr-only {
     position: absolute;
-    width: 1px;
-    height: 1px;
+    width: 1pxpx;
+    height: 1pxpx;
     padding: 0;
     margin: -1px;
     overflow: hidden;

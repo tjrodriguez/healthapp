@@ -39,7 +39,7 @@
     &__input {
         @include input-field;
         width: 100%;
-        padding: 8px 12px;
+        padding: 0.5rem 0.75rem;
         font-size: $font-size-sm;
         transition: all $transition;
 
@@ -113,21 +113,21 @@
     // Sizes
     &--sm {
         .care-form-field__input {
-            padding: 4px 8px;
+            padding: 4pxpx 0.5rem;
             font-size: $font-size-xs;
         }
     }
 
     &--md {
         .care-form-field__input {
-            padding: 8px 12px;
+            padding: 0.5rem 0.75rem;
             font-size: $font-size-sm;
         }
     }
 
     &--lg {
         .care-form-field__input {
-            padding: 12px 16px;
+            padding: 0.75rem 1rem;
             font-size: $font-size-base;
         }
     }
